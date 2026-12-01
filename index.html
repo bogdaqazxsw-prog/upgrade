@@ -1,357 +1,917 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CS2 Upgrader Mini App</title>
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg: #000000;
-            --glass: rgba(255, 255, 255, 0.05);
-            --border: rgba(255, 255, 255, 0.1);
-            --accent: #00f2fe;
-            --success: #00ff88;
-            --fail: #ff4b2b;
-            --gold: #ffcc00;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Case-Battle Upgrader</title>
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  <style>
+    :root {
+      --bg: #111215;
+      --card-bg: #18191e;
+      --card-border: #23252b;
+      --yellow: #fec800;
+      --yellow-hover: #ffd32a;
+      --text: #ffffff;
+      --text-muted: #8b8e99;
+      --success: #00ff88;
+      --fail: #ff3b30;
+    }
 
-        body {
-            background: var(--bg);
-            color: #fff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow: hidden;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
 
-        .app {
-            width: 100%;
-            max-width: 420px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-        }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      padding-bottom: 25px;
+    }
 
-        /* Top Bar */
-        .header {
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 30px;
-            z-index: 10;
-        }
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
 
-        .stat-card {
-            background: var(--glass);
-            border: 1px solid var(--border);
-            padding: 10px 15px;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-        }
+    /* ШАПКА */
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 4px;
+    }
 
-        .stat-label { font-size: 10px; color: rgba(255,255,255,0.5); text-transform: uppercase; }
-        .stat-value { font-size: 16px; font-weight: 800; color: var(--accent); }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
 
-        /* Streak Counter */
-        .streak-box {
-            position: absolute;
-            top: 100px;
-            text-align: center;
-            transition: all 0.3s;
-        }
-        .streak-count { font-size: 40px; font-weight: 900; text-shadow: 0 0 20px var(--gold); color: var(--gold); }
-        .streak-label { font-size: 12px; opacity: 0.7; letter-spacing: 2px; }
+    .logo-icon {
+      color: var(--yellow);
+      display: flex;
+      flex-direction: column;
+      line-height: 0.6;
+      font-size: 14px;
+    }
 
-        /* UPGRADER WHEEL */
-        .wheel-container {
-            position: relative;
-            width: 280px;
-            height: 280px;
-            margin: 40px 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        .wheel-outer {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: conic-gradient(var(--success) 0deg, var(--success) 0deg, #111 0deg);
-            position: relative;
-            box-shadow: 0 0 50px rgba(0,0,0,0.5);
-            transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1);
-        }
+    .streak-badge {
+      background: rgba(254, 200, 0, 0.12);
+      border: 1px solid var(--yellow);
+      color: var(--yellow);
+      padding: 5px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 0 12px rgba(254, 200, 0, 0.2);
+    }
 
-        .wheel-inner {
-            position: absolute;
-            width: 90%;
-            height: 90%;
-            background: var(--bg);
-            border-radius: 50%;
-            top: 5%; left: 5%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 2;
-        }
+    .balance-box {
+      background: #1c1d24;
+      border: 1px solid var(--card-border);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--yellow);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
 
-        .chance-text { font-size: 32px; font-weight: 900; }
+    /* АРЕНА АПГРЕЙДА (ВЕРХНИЙ БЛОК) */
+    .upgrade-arena {
+      display: grid;
+      grid-template-columns: 1fr 140px 1fr;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 14px 10px;
+      position: relative;
+    }
 
-        .arrow {
-            position: absolute;
-            top: -10px;
-            width: 4px;
-            height: 40px;
-            background: #fff;
-            box-shadow: 0 0 15px #fff;
-            border-radius: 2px;
-            z-index: 5;
-        }
+    .slot-card {
+      background: #14151a;
+      border: 1px dashed var(--card-border);
+      border-radius: 14px;
+      min-height: 140px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
 
-        /* Skin Selection */
-        .skins-grid {
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-top: auto;
-            margin-bottom: 20px;
-        }
+    .slot-card.has-item {
+      border-style: solid;
+      border-color: rgba(254, 200, 0, 0.4);
+      background: #1a1c22;
+    }
 
-        .skin-slot {
-            background: var(--glass);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 15px;
-            text-align: center;
-            cursor: pointer;
-            transition: 0.2s;
-        }
+    .slot-title {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
 
-        .skin-slot.active { border-color: var(--accent); background: rgba(0, 242, 254, 0.05); }
+    .empty-chevron {
+      color: var(--yellow);
+      opacity: 0.25;
+      font-size: 26px;
+      line-height: 0.8;
+      margin: 15px 0;
+    }
 
-        .skin-img { width: 80px; height: 60px; object-fit: contain; margin-bottom: 10px; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5)); }
-        .skin-name { font-size: 12px; font-weight: 600; opacity: 0.8; height: 34px; overflow: hidden; }
-        .skin-price { font-size: 14px; font-weight: 800; color: var(--success); margin-top: 5px; }
+    .slot-img {
+      width: 80px;
+      height: 60px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.6));
+    }
 
-        /* Main Action Button */
-        .upgrade-btn {
-            width: 100%;
-            background: #fff;
-            color: #000;
-            border: none;
-            padding: 20px;
-            border-radius: 20px;
-            font-size: 18px;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            box-shadow: 0 10px 30px rgba(255,255,255,0.2);
-            transition: 0.3s;
-        }
+    .slot-name {
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 95px;
+    }
 
-        .upgrade-btn:active { transform: scale(0.95); }
-        .upgrade-btn:disabled { opacity: 0.5; filter: grayscale(1); }
+    .slot-price {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--yellow);
+      margin-top: 2px;
+    }
 
-        /* Liquid Glows */
-        .glow {
-            position: fixed;
-            width: 300px;
-            height: 300px;
-            background: var(--accent);
-            filter: blur(120px);
-            opacity: 0.15;
-            border-radius: 50%;
-            z-index: -1;
-            pointer-events: none;
-        }
+    /* ЦЕНТРАЛЬНЫЙ РАДАР (С КОЛЕСОМ И КРУТЯЩЕЙСЯ СТРЕЛКОЙ) */
+    .radar-box {
+      width: 140px;
+      height: 140px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-        /* Result Modal */
-        #resultToast {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(0.5);
-            opacity: 0;
-            pointer-events: none;
-            z-index: 100;
-            font-size: 50px;
-            font-weight: 900;
-            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        #resultToast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    </style>
+    .gauge-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg); /* старт с 12 часов */
+    }
+
+    .gauge-bg {
+      fill: none;
+      stroke: #252830;
+      stroke-width: 8;
+    }
+
+    .gauge-win-sector {
+      fill: none;
+      stroke: var(--yellow);
+      stroke-width: 8;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 6px rgba(254, 200, 0, 0.8));
+      transition: stroke-dasharray 0.3s ease;
+    }
+
+    .radar-center-data {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .radar-arrows {
+      color: var(--yellow);
+      font-size: 18px;
+      line-height: 0.6;
+      margin-bottom: 4px;
+    }
+
+    .chance-digits {
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .mult-digits {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    /* ВРАЩАЮЩАЯСЯ СТРЕЛКА */
+    .needle-pivot {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 4;
+      pointer-events: none;
+      transition: transform 4s cubic-bezier(0.12, 0.8, 0.18, 1);
+    }
+
+    .needle-arrow {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 14px solid var(--yellow);
+      filter: drop-shadow(0 0 8px var(--yellow));
+    }
+
+    /* БЫСТРЫЕ МНОЖИТЕЛИ И КНОПКА УЛУЧШИТЬ */
+    .multiplier-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .multiplier-bar::-webkit-scrollbar { display: none; }
+
+    .mult-btn {
+      flex: 1;
+      min-width: 52px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 8px 4px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .mult-btn.active, .mult-btn:hover {
+      background: #252832;
+      color: var(--yellow);
+      border-color: var(--yellow);
+    }
+
+    .upgrade-action-btn {
+      width: 100%;
+      background: var(--yellow);
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 900;
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(254, 200, 0, 0.25);
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .upgrade-action-btn:active { transform: scale(0.98); }
+    .upgrade-action-btn:disabled {
+      opacity: 0.4;
+      filter: grayscale(1);
+      cursor: not-allowed;
+    }
+
+    /* НИЖНЯЯ ПАНЕЛЬ: ИНВЕНТАРЬ И МАГАЗИН */
+    .catalog-wrapper {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    /* ВКЛАДКИ КАК НА СКРИНЕ 2 */
+    .tab-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #14151a;
+      border: 1px solid var(--card-border);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: #252832;
+      color: #ffffff;
+      border-color: rgba(254, 200, 0, 0.4);
+    }
+
+    .tab-icon-box {
+      width: 24px;
+      height: 24px;
+      background: #1a1c22;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .tab-btn.active .tab-icon-box {
+      background: var(--yellow);
+      color: #000;
+    }
+
+    /* СЕТКА СКИНОВ */
+    .skins-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .skins-grid::-webkit-scrollbar {
+      width: 4px;
+    }
+    .skins-grid::-webkit-scrollbar-thumb {
+      background: #252832;
+      border-radius: 4px;
+    }
+
+    .item-card {
+      background: #14151a;
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+
+    .item-card:hover { transform: translateY(-2px); }
+    .item-card.selected-source { border-color: var(--yellow); background: rgba(254, 200, 0, 0.05); }
+
+    .item-badge-wear {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      font-size: 8px;
+      font-weight: 900;
+      color: var(--text-muted);
+    }
+
+    .item-card img {
+      width: 65px;
+      height: 48px;
+      object-fit: contain;
+      margin: 8px 0 4px 0;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+    }
+
+    .item-card-title {
+      font-size: 9px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    .item-card-price {
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--yellow);
+      margin-top: 2px;
+    }
+
+    .btn-buy-instant {
+      margin-top: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 3px 6px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .btn-buy-instant:hover { background: var(--yellow); color: #000; }
+
+    /* ОВЕРЛЕЙ РЕЗУЛЬТАТА */
+    .result-toast {
+      position: fixed;
+      top: 35%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.6);
+      background: rgba(18, 19, 24, 0.95);
+      border: 2px solid var(--yellow);
+      backdrop-filter: blur(20px);
+      padding: 16px 28px;
+      border-radius: 20px;
+      font-size: 26px;
+      font-weight: 900;
+      text-align: center;
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+    }
+
+    .result-toast.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  </style>
 </head>
 <body>
 
-    <div class="glow" style="top: -100px; left: -100px;"></div>
-    <div class="glow" style="bottom: -100px; right: -100px; background: #9b51e0;"></div>
+  <div class="result-toast" id="resultToast">УСПЕХ!</div>
 
-    <div id="resultToast">WIN</div>
+  <div class="app-container">
 
-    <div class="app">
-        <div class="header">
-            <div class="stat-card">
-                <div class="stat-label">Баланс</div>
-                <div class="stat-value">∞ $</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-label">Инвентарь</div>
-                <div class="stat-value" id="invValue">0 $</div>
-            </div>
+    <!-- ВЕРХНИЙ БАР -->
+    <header class="top-header">
+      <div class="logo">
+        <div class="logo-icon"><span>▲</span><span>▲</span></div>
+        <span>UPGRADER</span>
+      </div>
+      <div class="header-right">
+        <div class="streak-badge" id="streakBadge">🔥 0</div>
+        <div class="balance-box">
+          <span>∞</span> <span>₽</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- АРЕНА (ЛЕВЫЙ СКИН, РАДАР С КРУТЯЩЕЙСЯ СТРЕЛКОЙ, ЦЕЛЬ) -->
+    <div class="upgrade-arena">
+      
+      <!-- Слот слева: Ваш скин -->
+      <div class="slot-card" id="slotSource" onclick="switchTab('inventory')">
+        <div class="slot-title">Ваш предмет</div>
+        <div id="slotSourceContent">
+          <div class="empty-chevron">▲<br>▲</div>
+          <div style="font-size: 9px; color: var(--text-muted); font-weight: 700;">Выберите из инвентаря</div>
+        </div>
+      </div>
+
+      <!-- Центр: Радар -->
+      <div class="radar-box">
+        <svg class="gauge-svg" viewBox="0 0 120 120">
+          <circle class="gauge-bg" cx="60" cy="60" r="50"></circle>
+          <circle class="gauge-win-sector" id="gaugeSector" cx="60" cy="60" r="50" stroke-dasharray="0 314"></circle>
+        </svg>
+
+        <div class="radar-center-data">
+          <div class="radar-arrows">▲<br>▲</div>
+          <div class="chance-digits" id="chanceText">0.00%</div>
+          <div class="mult-digits" id="multiplierText">x0.0</div>
         </div>
 
-        <div class="streak-box" id="streakContainer" style="opacity: 0;">
-            <div class="streak-count" id="streakNum">0</div>
-            <div class="streak-label">STREAK</div>
+        <!-- Крутящаяся стрелка -->
+        <div class="needle-pivot" id="needlePivot">
+          <div class="needle-arrow"></div>
         </div>
+      </div>
 
-        <div class="wheel-container">
-            <div class="arrow"></div>
-            <div class="wheel-outer" id="wheel"></div>
-            <div class="wheel-inner">
-                <div class="stat-label">Шанс</div>
-                <div class="chance-text" id="chanceVal">0%</div>
-            </div>
+      <!-- Слот справа: Цель -->
+      <div class="slot-card" id="slotTarget" onclick="switchTab('market')">
+        <div class="slot-title">Желаемый предмет</div>
+        <div id="slotTargetContent">
+          <div class="empty-chevron">▲<br>▲</div>
+          <div style="font-size: 9px; color: var(--text-muted); font-weight: 700;">Выберите цель</div>
         </div>
+      </div>
 
-        <div class="skins-grid">
-            <div class="skin-slot" onclick="openPicker('from')">
-                <div class="stat-label">Твой скин</div>
-                <img id="skinFromImg" class="skin-img" src="https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjx2jJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuR946t0Vaw-0VqYm7wLY-QJgVqYV7W_wK6ye_u08S6u56bm3Vguygh4S3cgVXp1it_vbi8">
-                <div class="skin-name" id="skinFromName">AK-47 | Slate</div>
-                <div class="skin-price" id="skinFromPrice">2.50 $</div>
-            </div>
-            <div class="skin-slot active" onclick="openPicker('to')">
-                <div class="stat-label">Цель</div>
-                <img id="skinToImg" class="skin-img" src="https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjx2jJemkV08ykm460m_7zO6-fzj9V7cEojOqS9I_00ALt_0o4ajv1cI-RI1A5M1_Q_gXvyerq1pS_v5vAnHFnuyJ0-z3cyxm-n1gSOWE7mS24">
-                <div class="skin-name" id="skinToName">AK-47 | Redline</div>
-                <div class="skin-price" id="skinToPrice">25.00 $</div>
-            </div>
-        </div>
-
-        <button class="upgrade-btn" id="upgradeBtn" onclick="startUpgrade()">Upgrade</button>
     </div>
 
-    <script>
-        const skins = [
-            { name: "AK-47 | Slate", price: 2.5, img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjx2jJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuR946t0Vaw-0VqYm7wLY-QJgVqYV7W_wK6ye_u08S6u56bm3Vguygh4S3cgVXp1it_vbi8" },
-            { name: "AK-47 | Redline", price: 25, img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjx2jJemkV08ykm460m_7zO6-fzj9V7cEojOqS9I_00ALt_0o4ajv1cI-RI1A5M1_Q_gXvyerq1pS_v5vAnHFnuyJ0-z3cyxm-n1gSOWE7mS24" },
-            { name: "AWP | Asiimov", price: 120, img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJD_9W7m5a0mvLwOq7c2G9X7pYm3L-Y99SgjQO3_0ZqYm_ycNCVclA3aF6Fq1S7xe_v05S-7svMmnRms3Vw4X_D30vgY_p6_fM" },
-            { name: "M4A4 | Howl", price: 5500, img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhjx2jJemkV09_5lpKKqPrxN7LEmyVQ7MEpiLuR946t0Vaw-0VqYm7wLY-QJgVqYV7W_wK6ye_u08S6u56bm3Vguygh4S3cgVXp1it_vbi8" },
-            { name: "AWP | Dragon Lore", price: 12000, img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAZt7PLfYQJS5OOinJ64m_LgP77uun9v5fF3miat8In3jVfkr0A4ZmmgcY-VJwA_YljS8gPrxL_o05S8u5_OznVmv3In-z-DyPAnNfE7" },
-            { name: "Butterfly | Gamma Doppler", price: 2800, img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbSsLQJf1fLEcjVL_8ykm460m_7zO6-fkDgBsZdyi-uXoo_xjVft80ZlZW7yIoaSdVA2YV7W_1C2yeu715Tqup_InHZkuyYj-z-DyFmE-w7h" }
-        ];
+    <!-- МНОЖИТЕЛИ ДЛЯ БЫСТРОГО ВЫБОРА % -->
+    <div class="multiplier-bar">
+      <div class="mult-btn" onclick="applyMultiplier(1.5)">x1.5</div>
+      <div class="mult-btn active" onclick="applyMultiplier(2)">x2</div>
+      <div class="mult-btn" onclick="applyMultiplier(5)">x5</div>
+      <div class="mult-btn" onclick="applyMultiplier(10)">x10</div>
+      <div class="mult-btn" onclick="applyMultiplier(20)">x20</div>
+      <div class="mult-btn" onclick="applyMultiplier(50)">x50</div>
+    </div>
 
-        let currentFrom = skins[0];
-        let currentTo = skins[1];
-        let streak = 0;
-        let invTotal = 0;
-        let isRolling = false;
+    <!-- КНОПКА «УЛУЧШИТЬ» -->
+    <button class="upgrade-action-btn" id="upgradeBtn" onclick="runUpgrade()">
+      <span>▲▲</span> УЛУЧШИТЬ
+    </button>
 
-        function updateUI() {
-            document.getElementById('skinFromName').innerText = currentFrom.name;
-            document.getElementById('skinFromPrice').innerText = currentFrom.price.toFixed(2) + " $";
-            document.getElementById('skinFromImg').src = currentFrom.img;
+    <!-- НИЖНЯЯ ПАНЕЛЬ: ИНВЕНТАРЬ И МАГАЗИН -->
+    <div class="catalog-wrapper">
+      <div class="tab-switcher">
+        <div class="tab-btn active" id="tabInvBtn" onclick="switchTab('inventory')">
+          <div class="tab-icon-box">🗡</div>
+          <span>Мой инвентарь (<span id="invCount">0</span>)</span>
+        </div>
+        <div class="tab-btn" id="tabMarketBtn" onclick="switchTab('market')">
+          <div class="tab-icon-box">🏪</div>
+          <span>Магазин скинов</span>
+        </div>
+      </div>
 
-            document.getElementById('skinToName').innerText = currentTo.name;
-            document.getElementById('skinToPrice').innerText = currentTo.price.toFixed(2) + " $";
-            document.getElementById('skinToImg').src = currentTo.img;
+      <!-- Сетка скинов -->
+      <div class="skins-grid" id="skinsGrid"></div>
+    </div>
 
-            let chance = (currentFrom.price / currentTo.price) * 100;
-            if (chance > 95) chance = 95;
-            
-            document.getElementById('chanceVal').innerText = chance.toFixed(1) + "%";
-            
-            const deg = (chance / 100) * 360;
-            document.getElementById('wheel').style.background = `conic-gradient(var(--success) 0deg, var(--success) ${deg}deg, #111 ${deg}deg)`;
+  </div>
+
+  <script>
+    // WebApp Telegram авто-раскрытие
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+
+    // БАЗА СКИНОВ (Цены в рублях, проверенные прямые ссылки без блокировок)
+    const SKINS_DATABASE = [
+      { id: 1, name: "P250 | Песчаная буря", price: 35, wear: "FT", img: "https://steamcommunity-a.akamaihd.net/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpopujwezhjx2jfcGVO49mykYCOqP_xMq3I2GoBsZZ03brDpdShi1S2_kI5Y2rwLI-WdQ87Y1mEq1Lryeu80ZC1tJTMzXMy6XUk4X3azBCpwUYbQ2-vS70" },
+      { id: 2, name: "USP-S | Закрученный", price: 120, wear: "MW", img: "https://steamcommunity-a.akamaihd.net/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpoo6m1FBRp3_bGcjhQ09-jq5WYh8j_OrrcmWVU5fp8j-3I4IG721Dk-UVkZ2vydYfGJgc8YFnQ-VO2ye251pPqv5mdzXYx6XYk-z-DyL4XFkP4" },
+      { id: 3, name: "M4A4 | Злобный даймё", price: 350, wear: "FN", img: "https://steamcommunity-a.akamaihd.net/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhjx2jfcGVO49mykYCOqP_xMq3I2DtTvcNz27iYptStjgXs-kZsZ272cI-TdwJsaVrZ-Ae8kO_ngp_ovp_KmnRhsiUr4yvVzBCpwUYbAn_i7eI" },
+      { id: 4, name: "AK-47 | Сланец", price: 850, wear: "FT", img: "https://steamcommunity-a.akamaihd.net/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjx2jJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuR946t0Vaw-0VqYm7wLY-QJgVqYV7W_wK6ye_u08S6u56bm3Vguygh4S3cgVXp1it_vbi8" },
+      { id: 5, name: "AWP | Древесная гадюка", price: 1400, wear: "MW", img: "https://steamcommunity-a.akamaihd.net/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FABz7PLfYQJG6d2inL-GkvP9Jrafw2lU6ccp0rqVp4isi1Lsr0I_Z2Hzd9fBegVqZVvR8lm3wb27hsS8uc_MmyA37CY8pSGKGknoVz8" },
+      { id: 6, name: "AK-47 | Красная линия", price: 2400, wear: "FT", img: "https://steamcommunity-a.akamaihd.net/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjx2jJemkV08ykm460m_7zO6-fzj9V7cEojOqS9I_00ALt_0o4ajv1cI-RI1A5M1_Q_gXvyerq1pS_v5vAnHFnuyJ0-z3cyxm-n1gSOWE7mS24" },
+      { id: 7, name: "M4A1-S | Опустошитель", price: 5800, wear: "MW", img: "https://steamcommunity-a.akamaihd.net/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhz2v_Nfz5H_uO1gb-Gw_alIITfn2xV_Pp_jez--YXygED6_UZrMTv7dY-RdAc_MF_W-lC9xOvp1cXtuJvKnXZm73N3t2GdwUI1V5Fm0A" },
+      { id: 8, name: "AWP | Азимов", price: 11500, wear: "FT", img: "https://steamcommunity-a.akamaihd.net/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJD_9W7m5a0mvLwOq7c2G9X7pYm3L-Y99SgjQO3_0ZqYm_ycNCVclA3aF6Fq1S7xe_v05S-7svMmnRms3Vw4X_D30vgY_p6_fM" },
+      { id: 9, name: "Desert Eagle | Пламя", price: 48000, wear: "FN", img: "https://steamcommunity-a.akamaihd.net/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposr-kLAtl7PDdTjlH_9mkgL-OlvD4NoTck29Y_cg_3OqYrIrz2VbsrktoZ2incY-TclNsYFnVq1W_wObnjJHqu8zOnXUxuiY8pSGKq2qA2I4" },
+      { id: 10, name: "★ Нож-бабочка | Волны", price: 180000, wear: "FN", img: "https://steamcommunity-a.akamaihd.net/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbSsLQJf1fLEcjVL_8ykm460m_7zO6-fkDgBsZdyi-uXoo_xjVft80ZlZW7yIoaSdVA2YV7W_1C2yeu715Tqup_InHZkuyYj-z-DyFmE-w7h" },
+      { id: 11, name: "M4A4 | Вой", price: 550000, wear: "FT", img: "https://steamcommunity-a.akamaihd.net/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhjx2jJemkV09_5lpKKqPrxN7LEmyVQ7MEpiLuR946t0Vaw-0VqYm7wLY-QJgVqYV7W_wK6ye_u08S6u56bm3Vguygh4S3cgVXp1it_vbi8" },
+      { id: 12, name: "AWP | История о драконе", price: 1200000, wear: "FN", img: "https://steamcommunity-a.akamaihd.net/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAZt7PLfYQJS5OOinJ64m_LgP77uun9v5fF3miat8In3jVfkr0A4ZmmgcY-VJwA_YljS8gPrxL_o05S8u5_OznVmv3In-z-DyPAnNfE7" }
+    ];
+
+    // НАЧАЛЬНЫЙ ИНВЕНТАРЬ ИГРОКА
+    let playerInventory = [
+      { ...SKINS_DATABASE[0], uid: 101 },
+      { ...SKINS_DATABASE[1], uid: 102 },
+      { ...SKINS_DATABASE[2], uid: 103 },
+      { ...SKINS_DATABASE[3], uid: 104 }
+    ];
+
+    let selectedSource = playerInventory[0]; // Выбранный скин слева
+    let selectedTarget = SKINS_DATABASE[4];   // Выбранный скин справа
+    let activeTab = 'inventory';
+    let currentStreak = 0;
+    let isSpinning = false;
+    let currentNeedleAngle = 0;
+
+    // Звуковой движок Web Audio API (без внешних файлов)
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTick() {
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.frequency.setValueAtTime(550, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.04);
+      } catch(e){}
+    }
+
+    function playSoundWin() {
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.3);
+      } catch(e){}
+    }
+
+    // Инициализация
+    function init() {
+      renderSlots();
+      renderCatalog();
+      calculateChance();
+    }
+
+    // Переключение вкладок Инвентарь / Магазин
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById('tabInvBtn').classList.toggle('active', tab === 'inventory');
+      document.getElementById('tabMarketBtn').classList.toggle('active', tab === 'market');
+      renderCatalog();
+    }
+
+    // Рендер каталога (Инвентарь или Магазин)
+    function renderCatalog() {
+      const grid = document.getElementById('skinsGrid');
+      grid.innerHTML = '';
+      document.getElementById('invCount').innerText = playerInventory.length;
+
+      if (activeTab === 'inventory') {
+        if (playerInventory.length === 0) {
+          grid.innerHTML = `<div style="grid-column: span 3; text-align: center; color: var(--text-muted); font-size: 11px; padding: 20px;">Инвентарь пуст. Купите скины во вкладке Магазин!</div>`;
+          return;
         }
 
-        function openPicker(type) {
-            if (isRolling) return;
-            const randomSkin = skins[Math.floor(Math.random() * skins.length)];
-            if (type === 'from') currentFrom = randomSkin;
-            else currentTo = randomSkin;
-            updateUI();
+        playerInventory.forEach(item => {
+          const isSelected = selectedSource && selectedSource.uid === item.uid;
+          const card = document.createElement('div');
+          card.className = `item-card ${isSelected ? 'selected-source' : ''}`;
+          card.onclick = () => selectSourceItem(item);
+          card.innerHTML = `
+            <div class="item-badge-wear">${item.wear}</div>
+            <img src="${item.img}" referrerpolicy="no-referrer" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'60\' height=\'40\'><rect width=\'100%\' height=\'100%\' fill=\'%23222\'/><text x=\'50%\' y=\'50%\' fill=\'%23fff\' font-size=\'10\' text-anchor=\'middle\' dy=\'.3em\'>CS2</text></svg>'">
+            <div class="item-card-title">${item.name}</div>
+            <div class="item-card-price">${formatRub(item.price)}</div>
+          `;
+          grid.appendChild(card);
+        });
+
+      } else {
+        // МАГАЗИН (Бесконечная покупка)
+        SKINS_DATABASE.forEach(item => {
+          const card = document.createElement('div');
+          card.className = `item-card`;
+          card.innerHTML = `
+            <div class="item-badge-wear">${item.wear}</div>
+            <img src="${item.img}" referrerpolicy="no-referrer" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'60\' height=\'40\'><rect width=\'100%\' height=\'100%\' fill=\'%23222\'/><text x=\'50%\' y=\'50%\' fill=\'%23fff\' font-size=\'10\' text-anchor=\'middle\' dy=\'.3em\'>CS2</text></svg>'">
+            <div class="item-card-title">${item.name}</div>
+            <div class="item-card-price">${formatRub(item.price)}</div>
+            <button class="btn-buy-instant" onclick="buyItemToInventory(event, ${item.id})">+ Взять</button>
+          `;
+          card.onclick = (e) => {
+            if (e.target.tagName !== 'BUTTON') selectTargetItem(item);
+          };
+          grid.appendChild(card);
+        });
+      }
+    }
+
+    // Выбор скина
+    function selectSourceItem(item) {
+      if (isSpinning) return;
+      selectedSource = item;
+      renderSlots();
+      renderCatalog();
+      calculateChance();
+    }
+
+    function selectTargetItem(item) {
+      if (isSpinning) return;
+      selectedTarget = item;
+      renderSlots();
+      calculateChance();
+    }
+
+    function buyItemToInventory(e, skinId) {
+      e.stopPropagation();
+      const skin = SKINS_DATABASE.find(s => s.id === skinId);
+      if (!skin) return;
+
+      const newItem = { ...skin, uid: Date.now() + Math.random() };
+      playerInventory.unshift(newItem);
+      if (!selectedSource) selectedSource = newItem;
+
+      renderCatalog();
+      renderSlots();
+      calculateChance();
+    }
+
+    // Отрисовка левого и правого слота
+    function renderSlots() {
+      const srcBox = document.getElementById('slotSourceContent');
+      const tgtBox = document.getElementById('slotTargetContent');
+
+      if (selectedSource) {
+        document.getElementById('slotSource').classList.add('has-item');
+        srcBox.innerHTML = `
+          <img class="slot-img" src="${selectedSource.img}" referrerpolicy="no-referrer">
+          <div class="slot-name">${selectedSource.name}</div>
+          <div class="slot-price">${formatRub(selectedSource.price)}</div>
+        `;
+      } else {
+        document.getElementById('slotSource').classList.remove('has-item');
+        srcBox.innerHTML = `<div class="empty-chevron">▲<br>▲</div><div style="font-size:9px; color:var(--text-muted); font-weight:700;">Выберите предмет</div>`;
+      }
+
+      if (selectedTarget) {
+        document.getElementById('slotTarget').classList.add('has-item');
+        tgtBox.innerHTML = `
+          <img class="slot-img" src="${selectedTarget.img}" referrerpolicy="no-referrer">
+          <div class="slot-name">${selectedTarget.name}</div>
+          <div class="slot-price">${formatRub(selectedTarget.price)}</div>
+        `;
+      } else {
+        document.getElementById('slotTarget').classList.remove('has-item');
+        tgtBox.innerHTML = `<div class="empty-chevron">▲<br>▲</div><div style="font-size:9px; color:var(--text-muted); font-weight:700;">Выберите цель</div>`;
+      }
+    }
+
+    // Расчет шанса и обновление круговой шкалы
+    function calculateChance() {
+      if (!selectedSource || !selectedTarget) {
+        updateGauge(0, 0);
+        return 0;
+      }
+
+      let chance = (selectedSource.price / selectedTarget.price) * 100;
+      if (chance > 95) chance = 95;
+      if (chance < 0.5) chance = 0.5;
+
+      const multiplier = (selectedTarget.price / selectedSource.price).toFixed(2);
+      updateGauge(chance, multiplier);
+      return chance;
+    }
+
+    function updateGauge(chance, mult) {
+      document.getElementById('chanceText').innerText = chance.toFixed(2) + '%';
+      document.getElementById('multiplierText').innerText = 'x' + mult;
+
+      // Периметр круга r=50 равен 2 * PI * 50 ≈ 314.15
+      const totalCircumference = 314.15;
+      const winLength = (chance / 100) * totalCircumference;
+      document.getElementById('gaugeSector').style.strokeDasharray = `${winLength} ${totalCircumference}`;
+    }
+
+    // Быстрый выбор множителя (x1.5, x2, x5...) — автоматически подбирает скин!
+    function applyMultiplier(mult) {
+      if (!selectedSource || isSpinning) return;
+
+      document.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const targetPrice = selectedSource.price * mult;
+      // Находим ближайший скин по цене
+      let closest = SKINS_DATABASE[0];
+      let minDiff = Infinity;
+
+      SKINS_DATABASE.forEach(s => {
+        const diff = Math.abs(s.price - targetPrice);
+        if (diff < minDiff) {
+          minDiff = diff;
+          closest = s;
+        }
+      });
+
+      selectedTarget = closest;
+      renderSlots();
+      calculateChance();
+    }
+
+    // ЗАПУСК АПГРЕЙДА (ВРАЩЕНИЕ СТРЕЛКИ)
+    function runUpgrade() {
+      if (isSpinning || !selectedSource || !selectedTarget) return;
+
+      const chance = calculateChance();
+      isSpinning = true;
+      document.getElementById('upgradeBtn').disabled = true;
+
+      // 1 оборот = 360 градусов. Победный сектор расположен от 0° до winAngle°
+      const winAngle = (chance / 100) * 360;
+
+      // Случайный результат по шансу
+      const isWin = (Math.random() * 100) <= chance;
+
+      let landAngleInSector = 0;
+      if (isWin) {
+        // Приземляемся строго внутри сектора [2° ... winAngle - 2°]
+        landAngleInSector = 2 + Math.random() * Math.max(1, winAngle - 4);
+      } else {
+        // Приземляемся в зоне поражения [winAngle + 4° ... 356°]
+        landAngleInSector = winAngle + 4 + Math.random() * (356 - (winAngle + 4));
+      }
+
+      // Накручиваем 5–7 полных оборотов
+      const extraSpins = (5 + Math.floor(Math.random() * 3)) * 360;
+      currentNeedleAngle += extraSpins + landAngleInSector;
+
+      const needle = document.getElementById('needlePivot');
+      needle.style.transform = `rotate(${currentNeedleAngle}deg)`;
+
+      // Звуковая трещотка
+      let tickTimer = setInterval(playTick, 80);
+      setTimeout(() => { clearInterval(tickTimer); tickTimer = setInterval(playTick, 180); }, 2200);
+      setTimeout(() => { clearInterval(tickTimer); tickTimer = setInterval(playTick, 340); }, 3200);
+
+      // Остановка и вердикт
+      setTimeout(() => {
+        clearInterval(tickTimer);
+        const toast = document.getElementById('resultToast');
+
+        if (isWin) {
+          playSoundWin();
+          currentStreak++;
+          toast.innerText = 'УСПЕХ!';
+          toast.style.borderColor = 'var(--success)';
+          toast.style.color = 'var(--success)';
+
+          // Заменяем предмет в инвентаре на выигранный
+          const idx = playerInventory.findIndex(x => x.uid === selectedSource.uid);
+          const wonItem = { ...selectedTarget, uid: Date.now() };
+          if (idx !== -1) playerInventory[idx] = wonItem;
+          else playerInventory.unshift(wonItem);
+
+          selectedSource = wonItem; // Выигранный скин встает на место текущего для стрика!
+        } else {
+          currentStreak = 0;
+          toast.innerText = 'НЕУДАЧА';
+          toast.style.borderColor = 'var(--fail)';
+          toast.style.color = 'var(--fail)';
+
+          // Удаляем проигранный предмет
+          playerInventory = playerInventory.filter(x => x.uid !== selectedSource.uid);
+          selectedSource = playerInventory.length > 0 ? playerInventory[0] : null;
         }
 
-        function startUpgrade() {
-            if (isRolling) return;
-            
-            const chance = (currentFrom.price / currentTo.price) * 100;
-            const winDeg = (chance / 100) * 360;
-            
-            isRolling = true;
-            document.getElementById('upgradeBtn').disabled = true;
-            
-            const wheel = document.getElementById('wheel');
-            const randomSpins = 5 + Math.floor(Math.random() * 5);
-            const finalDeg = randomSpins * 360 + Math.floor(Math.random() * 360);
-            
-            wheel.style.transform = `rotate(-${finalDeg}deg)`;
+        document.getElementById('streakBadge').innerText = `🔥 ${currentStreak}`;
+        toast.classList.add('show');
 
-            setTimeout(() => {
-                const normalizedDeg = finalDeg % 360;
-                const toast = document.getElementById('resultToast');
-                
-                if (normalizedDeg <= winDeg) {
-                    // WIN
-                    streak++;
-                    invTotal += currentTo.price;
-                    toast.innerText = "WIN";
-                    toast.style.color = "var(--success)";
-                    currentFrom = currentTo; // Скин заменяется на выигранный
-                } else {
-                    // FAIL
-                    streak = 0;
-                    toast.innerText = "FAIL";
-                    toast.style.color = "var(--fail)";
-                    currentFrom = skins[0]; // Сбрасываем на дефолтный при проигрыше
-                }
+        setTimeout(() => {
+          toast.classList.remove('show');
+          isSpinning = false;
+          document.getElementById('upgradeBtn').disabled = false;
+          renderSlots();
+          renderCatalog();
+          calculateChance();
+        }, 1600);
 
-                toast.classList.add('show');
-                updateStreakUI();
-                document.getElementById('invValue').innerText = invTotal.toFixed(2) + " $";
+      }, 4000);
+    }
 
-                setTimeout(() => {
-                    toast.classList.remove('show');
-                    wheel.style.transition = 'none';
-                    wheel.style.transform = `rotate(-${normalizedDeg}deg)`;
-                    setTimeout(() => {
-                        wheel.style.transition = 'transform 4s cubic-bezier(0.15, 0, 0.15, 1)';
-                        isRolling = false;
-                        document.getElementById('upgradeBtn').disabled = false;
-                        updateUI();
-                    }, 50);
-                }, 1500);
+    function formatRub(val) {
+      return val.toLocaleString('ru-RU') + ' ₽';
+    }
 
-            }, 4000);
-        }
-
-        function updateStreakUI() {
-            const container = document.getElementById('streakContainer');
-            const num = document.getElementById('streakNum');
-            if (streak > 0) {
-                container.style.opacity = "1";
-                num.innerText = streak;
-                container.style.transform = "scale(1.2)";
-                setTimeout(() => container.style.transform = "scale(1)", 200);
-            } else {
-                container.style.opacity = "0";
-            }
-        }
-
-        updateUI();
-    </script>
+    init();
+  </script>
 </body>
 </html>
