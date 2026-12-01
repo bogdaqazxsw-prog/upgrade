@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="referrer" content="no-referrer">
   <title>CS2 Upgrader | Case-Battle & SkinBro</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
@@ -56,30 +57,32 @@
     }
 
     .balance-val {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 900;
       color: #ffb703;
-      text-shadow: 0 0 10px rgba(255, 183, 3, 0.3);
+      text-shadow: 0 0 10px rgba(255, 183, 3, 0.35);
     }
 
+    /* Кнопка сброса (видна ТОЛЬКО если баланс < 100 ₽) */
     .btn-reset-bal {
+      display: none;
       background: #1c222d;
-      border: 1px solid #2d3748;
-      color: #a0aec0;
-      padding: 6px 10px;
+      border: 1px solid #ffb703;
+      color: #ffb703;
+      padding: 6px 12px;
       border-radius: 8px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       transition: all 0.2s;
     }
     .btn-reset-bal:active {
       transform: scale(0.95);
-      border-color: #ffb703;
-      color: #ffb703;
+      background: #ffb703;
+      color: #000;
     }
 
-    /* Баннер стрика */
+    /* Баннер авто-стрика */
     .streak-banner {
       display: none;
       width: 92%;
@@ -109,27 +112,22 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 16px;
+      padding: 12px 16px;
       gap: 12px;
     }
 
     .slot-card {
       flex: 1;
       background: #101318;
-      border: 1px dashed #2a313e;
+      border: 1px solid #1f2530;
       border-radius: 12px;
-      padding: 10px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: 110px;
+      min-height: 125px;
       justify-content: center;
       position: relative;
-      transition: all 0.2s;
-    }
-    .slot-card.filled {
-      border: 1px solid #2d3748;
-      background: linear-gradient(180deg, #131720 0%, #0d1016 100%);
     }
 
     .slot-title {
@@ -140,18 +138,19 @@
       margin-bottom: 4px;
     }
 
-    .slot-icon {
-      width: 50px;
-      height: 35px;
-      margin: 4px 0;
+    .slot-img-wrap {
+      width: 80px;
+      height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin: 2px 0;
     }
-    .slot-icon svg {
-      width: 100%;
-      height: 100%;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.6));
+    .slot-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.8));
     }
 
     .slot-name {
@@ -184,7 +183,7 @@
       position: relative;
       width: 270px;
       height: 270px;
-      margin: 4px auto;
+      margin: 2px auto;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -193,37 +192,34 @@
     .wheel-svg {
       width: 100%;
       height: 100%;
-      transform: rotate(0deg);
     }
 
-    /* Дорожка колеса */
     .gauge-bg {
       fill: none;
-      stroke: #161a23;
+      stroke: #141820;
       stroke-width: 16;
     }
 
-    /* Активная дуга (внизу на 6 часов) */
+    /* Активная дуга внизу */
     .gauge-arc {
       fill: none;
       stroke: #ffaa00;
       stroke-width: 16;
       stroke-linecap: round;
       transition: stroke 0.3s ease, filter 0.3s ease;
-      filter: drop-shadow(0 0 8px rgba(255, 170, 0, 0.4));
+      filter: drop-shadow(0 0 10px rgba(255, 170, 0, 0.45));
     }
 
-    /* Цвета исходов для дуги */
     .gauge-arc.win {
       stroke: #00e676 !important;
-      filter: drop-shadow(0 0 16px rgba(0, 230, 118, 0.85)) !important;
+      filter: drop-shadow(0 0 18px rgba(0, 230, 118, 0.9)) !important;
     }
     .gauge-arc.fail {
       stroke: #ff1744 !important;
-      filter: drop-shadow(0 0 16px rgba(255, 23, 68, 0.85)) !important;
+      filter: drop-shadow(0 0 18px rgba(255, 23, 68, 0.9)) !important;
     }
 
-    /* Значок молнии СкинБро (на 6 часов внизу) */
+    /* Молния СкинБро (на 6 часов внизу) */
     .lightning-badge {
       position: absolute;
       bottom: 6px;
@@ -245,7 +241,7 @@
       fill: #061e12;
     }
 
-    /* НЕОНОВО-ГОЛУБАЯ СТРЕЛКА (НЕ СЛИВАЕТСЯ С ЖЁЛТЫМ) */
+    /* Неоново-голубая стрелка */
     .needle-container {
       position: absolute;
       width: 100%;
@@ -263,7 +259,7 @@
       overflow: visible;
     }
 
-    /* Инфо в центре круга */
+    /* Инфо по центру */
     .wheel-center-info {
       position: absolute;
       display: flex;
@@ -289,14 +285,14 @@
       margin-top: -2px;
     }
 
-    /* Кнопки процентов */
+    /* Кнопки выбора процента */
     .pct-selector {
       width: 100%;
       max-width: 440px;
       display: flex;
       justify-content: center;
       gap: 6px;
-      padding: 8px 16px;
+      padding: 6px 16px;
     }
 
     .btn-pct {
@@ -318,7 +314,7 @@
       box-shadow: 0 0 12px rgba(255, 183, 3, 0.4);
     }
 
-    /* Кнопка действия */
+    /* Кнопка апгрейда */
     .action-btn-wrapper {
       width: 100%;
       max-width: 440px;
@@ -346,17 +342,14 @@
       box-shadow: none;
       cursor: not-allowed;
     }
-    .btn-upgrade:not(:disabled):active {
-      transform: scale(0.98);
-    }
 
-    /* Табы */
+    /* Навигация табов */
     .tabs-nav {
       width: 100%;
       max-width: 440px;
       display: flex;
       border-bottom: 1px solid #1a1f29;
-      margin-top: 10px;
+      margin-top: 8px;
       padding: 0 16px;
     }
 
@@ -386,7 +379,7 @@
       border-radius: 2px;
     }
 
-    /* Фильтр цены для желаемых скинов */
+    /* Фильтр цены */
     .filter-price-box {
       width: 100%;
       max-width: 440px;
@@ -407,14 +400,11 @@
       font-weight: 700;
       outline: none;
     }
-    .filter-input::placeholder {
-      color: #4a5568;
-    }
     .filter-input:focus {
       border-color: #ffb703;
     }
 
-    /* Каталог (СТРОГО 2 КОЛОНКИ) */
+    /* СЕТКА (СТРОГО 2 КОЛОНКИ) */
     .catalog-grid {
       width: 100%;
       max-width: 440px;
@@ -442,7 +432,7 @@
     }
     .skin-card.selected {
       border-color: #ffb703;
-      box-shadow: 0 0 10px rgba(255, 183, 3, 0.2);
+      box-shadow: 0 0 10px rgba(255, 183, 3, 0.25);
     }
 
     .skin-rarity-bar {
@@ -453,18 +443,19 @@
       height: 3px;
     }
 
-    .skin-card-icon {
-      width: 80px;
-      height: 52px;
-      margin: 8px 0;
+    .skin-card-img-wrap {
+      width: 100%;
+      height: 72px;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin: 6px 0;
     }
-    .skin-card-icon svg {
-      width: 100%;
-      height: 100%;
-      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.7));
+    .skin-card-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.8));
     }
 
     .skin-card-name {
@@ -486,18 +477,37 @@
       margin-top: 4px;
     }
 
-    .skin-buy-btn {
+    /* Кнопки действий на карточке */
+    .card-action-btn {
       margin-top: 6px;
       width: 100%;
-      background: #1c2432;
-      border: 1px solid #2b384e;
-      color: #63b3ed;
+      border: none;
       font-size: 10px;
       font-weight: 800;
-      padding: 5px 0;
+      padding: 6px 0;
       border-radius: 6px;
       cursor: pointer;
       text-transform: uppercase;
+      transition: all 0.15s;
+    }
+    .btn-buy-act {
+      background: #1c2432;
+      border: 1px solid #2b384e;
+      color: #63b3ed;
+    }
+    .btn-buy-act:not(:disabled):active {
+      background: #2b6cb0;
+      color: #fff;
+    }
+
+    .btn-sell-act {
+      background: #2d1818;
+      border: 1px solid #4a2020;
+      color: #fc8181;
+    }
+    .btn-sell-act:active {
+      background: #e53e3e;
+      color: #fff;
     }
 
     .empty-state {
@@ -518,7 +528,8 @@
       <span class="balance-label">Баланс:</span>
       <span class="balance-val" id="playerBalance">100 ₽</span>
     </div>
-    <button class="btn-reset-bal" id="btnResetBalance" onclick="resetBalance()">Сбросить на 100 ₽</button>
+    <!-- Кнопка видна ТОЛЬКО если баланс < 100 ₽ -->
+    <button class="btn-reset-bal" id="btnResetBalance" onclick="resetBalanceTo100()">Вернуть 100 ₽</button>
   </div>
 
   <!-- Баннер авто-стрика -->
@@ -526,20 +537,20 @@
     ⚡ СТРИК Х2 АКТИВЕН! ТЕКУЩИЙ СКИН: <span id="streakPriceText">0 ₽</span>
   </div>
 
-  <!-- Блок выбранных скинов (Твой VS Желаемый) -->
+  <!-- Блок выбранных скинов (VS) -->
   <div class="versus-container">
-    <div class="slot-card filled" id="mySlotCard">
+    <div class="slot-card" id="mySlotCard">
       <span class="slot-title">Твой скин</span>
-      <div class="slot-icon" id="mySlotIcon"></div>
+      <div class="slot-img-wrap" id="mySlotIcon"></div>
       <div class="slot-name" id="mySlotName">Выбери скин</div>
       <div class="slot-price" id="mySlotPrice">0 ₽</div>
     </div>
 
     <div class="vs-divider">VS</div>
 
-    <div class="slot-card filled" id="targetSlotCard">
+    <div class="slot-card" id="targetSlotCard">
       <span class="slot-title">Желаемый</span>
-      <div class="slot-icon" id="targetSlotIcon"></div>
+      <div class="slot-img-wrap" id="targetSlotIcon"></div>
       <div class="slot-name" id="targetSlotName">Выбери цель</div>
       <div class="slot-price" id="targetSlotPrice">0 ₽</div>
     </div>
@@ -548,10 +559,7 @@
   <!-- КРУГ АПГРЕЙДА -->
   <div class="wheel-section">
     <svg class="wheel-svg" viewBox="0 0 260 260">
-      <!-- Базовая темная круговая дорожка -->
       <circle class="gauge-bg" cx="130" cy="130" r="105" />
-
-      <!-- Активная дуга внизу (на 6 часов) -->
       <path id="gaugeArc" class="gauge-arc" d="" />
     </svg>
 
@@ -565,17 +573,13 @@
     <!-- Вращающаяся неоново-голубая стрелка -->
     <div class="needle-container" id="needleSpinner">
       <svg class="needle-svg" viewBox="0 0 260 260">
-        <!-- Стрелка: яркий неоновый циан (#00f0ff) с белым центром и свечением -->
         <defs>
           <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">
             <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#00f0ff" flood-opacity="0.9"/>
           </filter>
         </defs>
-        <!-- Наконечник стрелки у внешнего края -->
         <polygon points="130,12 122,34 138,34" fill="#ffffff" stroke="#00f0ff" stroke-width="2.5" filter="url(#cyanGlow)" />
-        <!-- Тело стрелки -->
         <line x1="130" y1="34" x2="130" y2="70" stroke="#00f0ff" stroke-width="3.5" stroke-linecap="round" filter="url(#cyanGlow)" />
-        <!-- Центральная точка крепления -->
         <circle cx="130" cy="130" r="6" fill="#00f0ff" stroke="#ffffff" stroke-width="2" />
       </svg>
     </div>
@@ -601,33 +605,23 @@
     <button class="btn-upgrade" id="btnUpgrade" onclick="startUpgrade()">Крутить апгрейд</button>
   </div>
 
-  <!-- Навигация каталога -->
+  <!-- Табы навигации -->
   <div class="tabs-nav">
     <button class="tab-btn active" id="tabBtnInv" onclick="switchTab('inventory')">Инвентарь (<span id="invCount">1</span>)</button>
-    <button class="tab-btn" id="tabBtnShop" onclick="switchTab('shop')">Магазин (≤100 ₽)</button>
+    <button class="tab-btn" id="tabBtnShop" onclick="switchTab('shop')">Магазин скинов</button>
     <button class="tab-btn" id="tabBtnTarget" onclick="switchTab('target')">Желаемый скин</button>
   </div>
 
-  <!-- Фильтр цен для желаемых скинов -->
-  <div class="filter-price-box" id="targetFilterBox" style="display: none;">
-    <input type="number" class="filter-input" id="filterPriceMin" placeholder="От (₽)" oninput="renderTargetCatalog()">
-    <input type="number" class="filter-input" id="filterPriceMax" placeholder="До (₽)" oninput="renderTargetCatalog()">
+  <!-- Фильтр цен -->
+  <div class="filter-price-box" id="priceFilterBox" style="display: none;">
+    <input type="number" class="filter-input" id="filterPriceMin" placeholder="От (₽)" oninput="renderCurrentCatalog()">
+    <input type="number" class="filter-input" id="filterPriceMax" placeholder="До (₽)" oninput="renderCurrentCatalog()">
   </div>
 
   <!-- Каталог предметов (2 колонки) -->
   <div class="catalog-grid" id="catalogGrid"></div>
 
   <script>
-    // Векторные SVG модели оружия
-    const WEAPON_SVGS = {
-      pistol: `<svg viewBox="0 0 100 60"><path d="M20,15 L75,15 L78,22 L85,22 L85,32 L65,32 L55,55 L38,55 L45,32 L20,32 Z" fill="#90cdf4" opacity="0.9"/></svg>`,
-      deagle: `<svg viewBox="0 0 100 60"><path d="M15,12 L85,12 L88,24 L80,30 L62,30 L52,56 L34,56 L42,30 L15,30 Z" fill="#f6ad55" opacity="0.95"/></svg>`,
-      smg:    `<svg viewBox="0 0 100 60"><path d="M10,20 L80,18 L85,25 L75,28 L58,28 L54,54 L42,54 L46,28 L28,28 L22,45 L12,45 Z" fill="#b794f4" opacity="0.9"/></svg>`,
-      rifle:  `<svg viewBox="0 0 100 60"><path d="M5,22 L40,18 L85,18 L92,26 L78,28 L62,28 L58,48 L46,48 L48,28 L30,28 L15,40 Z" fill="#fc8181" opacity="0.95"/></svg>`,
-      sniper: `<svg viewBox="0 0 100 60"><path d="M2,24 L25,20 L40,12 L55,12 L50,20 L95,20 L98,25 L65,26 L55,42 L42,42 L45,26 L12,32 Z" fill="#68d391" opacity="0.95"/></svg>`,
-      knife:  `<svg viewBox="0 0 100 60"><path d="M20,35 Q40,15 75,18 Q90,20 95,12 Q80,32 55,38 L30,48 Z" fill="#f6e05e" opacity="0.95"/></svg>`
-    };
-
     // Цвета редкостей
     const RARITY_COLORS = {
       milspec: '#4b69ff',
@@ -637,60 +631,65 @@
       gold: '#ffd700'
     };
 
-    // БАЗА СКИНОВ (от 1 ₽ до 7 000 000 ₽)
+    // БАЗА СКИНОВ С НАСТОЯЩИМИ ХЭШАМИ ИЗОБРАЖЕНИЙ STEAM COMMUNITY
+    const STEAM_IMG_BASE = 'https://community.cloudflare.steamstatic.com/economy/image/';
+
     const ALL_SKINS_DB = [
       // 1 - 100 ₽
-      { id: 'p250_sand', name: 'P250 | Песчаная буря', price: 1, type: 'pistol', rarity: 'milspec' },
-      { id: 'mp9_sand', name: 'MP9 | Сухопутный', price: 5, type: 'smg', rarity: 'milspec' },
-      { id: 'nova_pred', name: 'Nova | Хищник', price: 15, type: 'smg', rarity: 'milspec' },
-      { id: 'glock_burn', name: 'Glock-18 | Горелка Бунзена', price: 30, type: 'pistol', rarity: 'restricted' },
-      { id: 'p90_grim', name: 'P90 | Мрачный рипер', price: 50, type: 'smg', rarity: 'restricted' },
-      { id: 'usp_lead', name: 'USP-S | Проводник', price: 75, type: 'pistol', rarity: 'classified' },
-      { id: 'deagle_oxide', name: 'Desert Eagle | Оксидное пламя', price: 100, type: 'deagle', rarity: 'classified' },
+      { id: 'p250_sand', name: 'P250 | Песчаная буря', price: 1, rarity: 'milspec', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpopujwezhjxszYI2gS09-5hpWFkuPxIInBimT1pSpx2ruVptig3FXt-UNvZ2HzI4bAelM4MlrTqVO_lenvgcfpusvInHM2pGB8ssi4_yPZ' },
+      { id: 'mp9_sand', name: 'MP9 | Сухопутный', price: 5, rarity: 'milspec', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou6r8FABz7P7NYShR7924k5O0m_7zO6-fzj9U65Yp2rqT946i3AeyrhY5Ymv0IYecelc_N1qEr1LqkOnqgcW9vpXMzXU2uXQk4XfdmByx0x1IbuFom7XAHqP-E4pI' },
+      { id: 'nova_pred', name: 'Nova | Хищник', price: 15, rarity: 'milspec', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpouLWzKE5f2-r3ZTFB4924k5O0m_7zO6-fxWpT68An3OqSpdit21ftr0BlNWGncIWTJgRsYwvV_wO4yb_rhpbouM7Myid9-n51-FjAAM8' },
+      { id: 'glock_burn', name: 'Glock-18 | Горелка Бунзена', price: 30, rarity: 'restricted', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposbaqKAxf0v73fyhB4Nm3hr-Yksj4OrzZglRd6dd2j6eTpt3231bh-UM5YDz0J4TAIFQ2YFrTr1K6ybrvhJC-uZvNnXE16SZwsirbzUfiiAYMMLLaI0jUOw' },
+      { id: 'p90_grim', name: 'P90 | Мрачный рипер', price: 50, rarity: 'restricted', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpopuP1FAR17P7NYShR7924k5O0m_7zO6-fz25UupYhiLuWpYis3wLmqUJoZmDycYaScQY4NFvT_lK6xbvsgp-5vM7NnCRq63En-z-DyI4j44k6' },
+      { id: 'usp_lead', name: 'USP-S | Проводник', price: 75, rarity: 'classified', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpoo6m1FBRp3_bGcjhQ09-jq5WYh8j_OrfdqWhe5sN4mOTE8I2i21bk-kdoMmD2IYeUcFRqYFzX-Fe3wO3t1sW4vZmdnXRms3U8pSGKkG_V_64' },
+      { id: 'deagle_oxide', name: 'Desert Eagle | Оксидное пламя', price: 100, rarity: 'classified', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposr-kLAtl7PDdTjlH_9mkgL-OlvD4NoTck29Y_cg_2rCYpYms2AGxqEZpYWymdtDEewRtYA6F_lO_xO3th5Tvvp6cyCRkvCJx4XfczR2-gB9IO-E8m7XAHreShVqR' },
 
-      // 100 - 1,000 ₽ (шаг от 100)
-      { id: 'ak_uncharted', name: 'AK-47 | Затерянный в пустоте', price: 250, type: 'rifle', rarity: 'restricted' },
-      { id: 'm4_flash', name: 'M4A1-S | Вспышка', price: 500, type: 'rifle', rarity: 'restricted' },
-      { id: 'awp_pit', name: 'AWP | Гадюка', price: 750, type: 'sniper', rarity: 'restricted' },
-      { id: 'ak_elite', name: 'AK-47 | Элитное снаряжение', price: 1000, type: 'rifle', rarity: 'classified' },
+      // 100 - 1 000 ₽
+      { id: 'ak_uncharted', name: 'AK-47 | Затерянный в пустоте', price: 250, rarity: 'restricted', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuSrYmnjQO3-UdsY2v1LdOTc1dtY1vVqVntk-7phMW06M6fmyE16T5iuyhy6k1I2Q' },
+      { id: 'm4_flash', name: 'M4A1-S | Вспышка', price: 500, rarity: 'restricted', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhz2v_Nfz5H_uO1gb-Gw_alIInfn2xV_Pp8j-3I4IG70ALm-0U_a2umdtDBJAQ8ZVmD-AS4xOur0Me_6MzBy3Q2snUlsSrdnB2-iB1EZ7c716OACQLJ-3Gf2pE' },
+      { id: 'awp_pit', name: 'AWP | Гадюка', price: 750, rarity: 'restricted', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17P7NdTRH-t26q4SZlvD7PYTck29Y_cg_3uuU99ynigS1-ENtZDigcYSSdwZvNAyDqVO6lOi6gcS96MjIyyFq6CE8pSGKOIeP57c' },
+      { id: 'ak_elite', name: 'AK-47 | Элитное снаряжение', price: 1000, rarity: 'classified', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV08u_mpSOhcjnI7TDglRc7cF4n-SPpI2ti1Gy_EdoNWn3coLAewU9NwvR-FW8ku_o15DouMifm3Nh7Scm4XbemB210xhIcKUx0vS9w_pA' },
 
-      // 1,000 - 100,000 ₽ (шаг 1,000)
-      { id: 'ak_redline', name: 'AK-47 | Красная линия', price: 2000, type: 'rifle', rarity: 'classified' },
-      { id: 'm4_hyper', name: 'M4A1-S | Скоростной зверь', price: 4000, type: 'rifle', rarity: 'covert' },
-      { id: 'awp_neo', name: 'AWP | Нео-нуар', price: 8000, type: 'sniper', rarity: 'covert' },
-      { id: 'deagle_print', name: 'Desert Eagle | Поток информации', price: 15000, type: 'deagle', rarity: 'covert' },
-      { id: 'ak_vulcan', name: 'AK-47 | Вулкан', price: 35000, type: 'rifle', rarity: 'covert' },
-      { id: 'knife_bayo', name: 'M9 Bayonet | Дамасская сталь', price: 75000, type: 'knife', rarity: 'gold' },
-      { id: 'knife_karam', name: 'Karambit | Ваниль', price: 100000, type: 'knife', rarity: 'gold' },
+      // 1 000 - 100 000 ₽
+      { id: 'ak_redline', name: 'AK-47 | Красная линия', price: 2000, rarity: 'classified', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV08y5nY6fqPP9ILrDhGpI18h0juDU-MKt0Fex-kI4a2CicYecI1NoYV3T_FW9k-zv1pTu6pTOnXc1pGB8spBEfAAM' },
+      { id: 'm4_hyper', name: 'M4A1-S | Скоростной зверь', price: 4000, rarity: 'covert', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhz2v_Nfz5H_uO1gb-Gw_alIITfn2xV_Pp8j-3I4IG72VaxrxI_am-mcIeWdgdsMl_W_1ntyLi-hpC56snIzXZkpGB8stO40r-1' },
+      { id: 'awp_neo', name: 'AWP | Нео-нуар', price: 8000, rarity: 'covert', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJD_9W7m5a0mvLwOq7cqWdQ-sJ0xOzAot-jiQa2_Us5YDr2cYSUewE2aV2BqVfryevoh8C16czMm3VmuSM8pSGK_k_Hq4M' },
+      { id: 'deagle_print', name: 'Desert Eagle | Поток информации', price: 15000, rarity: 'covert', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposr-kLAtl7PDdTjlH_9mkgL-OlvD4NoTck29Y_cg_3uuUot-g31bjrhdpZ2Ghd4XBdwNtY1CEqVK4k7q-05e8tM7MziRhvHR25XbcnBHin1gSOaI5p4iC' },
+      { id: 'ak_vulcan', name: 'AK-47 | Вулкан', price: 35000, rarity: 'covert', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV092lnYmGmOHLPr7Vn35cpsQm3-nE8I2ii1Lg_UVoYTr2JYHBdQVoY12E_1Lrl-bt05Pt78vAnXFk6yY8pSGK2HByI68' },
+      { id: 'knife_bayo', name: 'M9 Bayonet | Дамасская сталь', price: 75000, rarity: 'gold', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbssyTnfqPn3fD594OO6nYeDg8j5Nr_Yg2YfupQgj72Xo9SgjQ21-xduY2ylLdSTdwJsNArS-gK-kufp0MDqvcubnXthenN253fbnkS1gx4YcKUx0vdnInre' },
+      { id: 'knife_karam', name: 'Karambit | Ваниль', price: 100000, rarity: 'gold', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbssyTnfqPn3fDh84OO7kYyOkvPLPr7Vn35cpsB03-2Wo92m2AG2_kdtam2iLYbAcAdtNV2ErAW2kO_phZDuuZvInXFk6SE8pSGKRAnI1o0' },
 
-      // 100,000 - 7,000,000 ₽ (шаг 100,000)
-      { id: 'knife_butter', name: 'Butterfly Knife | Волны Фаза 2', price: 250000, type: 'knife', rarity: 'gold' },
-      { id: 'm9_ruby', name: 'M9 Bayonet | Рубин Doppler', price: 500000, type: 'knife', rarity: 'gold' },
-      { id: 'awp_gungnir', name: 'AWP | Гунгнир', price: 1000000, type: 'sniper', rarity: 'covert' },
-      { id: 'awp_dlore', name: 'AWP | Dragon Lore (FN)', price: 2500000, type: 'sniper', rarity: 'covert' },
-      { id: 'awp_dlore_souv', name: 'Сувенирный AWP | Dragon Lore', price: 4500000, type: 'sniper', rarity: 'covert' },
-      { id: 'ak_case_blue', name: 'AK-47 | Поверхностная закалка 661', price: 7000000, type: 'rifle', rarity: 'classified' }
+      // 100 000 - 7 000 000 ₽
+      { id: 'knife_butter', name: 'Butterfly Knife | Волны Phase 2', price: 250000, rarity: 'gold', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbssyTnfqPn3fDhb4uO1kYyMhfT2IqnuhG5V18l4jeHVu43zjVbtr0NpZWyicY-ddQZsZQuEqVO2wru-hpDpvM6bynpi6z5iuyiSAt-H0g' },
+      { id: 'm9_ruby', name: 'M9 Bayonet | Рубин Doppler', price: 500000, rarity: 'gold', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbssyTnfqPn3fD594OO6nYeDg8j5Nr_Yg2YfupMp2ruXp9itjVXs_EprZ2yicNSQc1RoaQ7W_Fm8wr_ogpC4u5yInXBkviUj5XfUmUe0n1gSOeVX81_C' },
+      { id: 'awp_gungnir', name: 'AWP | Гунгнир', price: 1000000, rarity: 'covert', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FABz7PLfYQJF7dC_mL-In-L1IbzUklRc7cF4n-SPpI-i31aw_0E_NWincNeScQc9YAnV_FW3w-jphMS9u52cnSQy6CQmsS2InEGy0xhIcKUx0vyG13vS' },
+      { id: 'awp_dlore', name: 'AWP | Dragon Lore', price: 2500000, rarity: 'covert', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FABz7PLfYQJS5NO0m5O0m_7zO6-fzj9V7fp8j-3I4IG72ADk-xBsZ2v6I9SQcFVvNQqF_1m5kOnmhsW_7szNy3djuSIn4H3VnEeyhx1KaeZvm7XAHrT24d6r' },
+      { id: 'ak_case_blue', name: 'AK-47 | Поверхностная закалка Blue Gem', price: 7000000, rarity: 'classified', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV09-5lpKKqPrxN7LEmyUCu50p072VoNmg2w23-kZkamGlLNeTdw86MAnT_FK4yO_o0JW9v8iYySZj6CE8pSGKx6iP_U4' }
     ];
 
     // Игровое состояние
     let playerBalance = 100;
     let inventory = [
-      { id: 'glock_burn', name: 'Glock-18 | Горелка Бунзена', price: 30, type: 'pistol', rarity: 'restricted', uid: 1 }
+      { ...ALL_SKINS_DB[3], uid: 1 } // Glock-18 Горелка Бунзена (30 ₽)
     ];
     let nextUid = 2;
 
     let selectedMySkin = inventory[0];
-    let selectedTargetSkin = ALL_SKINS_DB.find(s => s.price === 60) || ALL_SKINS_DB[4]; // ~60 руб для 50%
+    let selectedTargetSkin = ALL_SKINS_DB[4]; // P90 Мрачный рипер (50 ₽)
+    
+    // Плавная анимация шанса и дуги
     let currentChance = 50.0;
+    let displayedChance = 50.0;
+    let animFrameId = null;
+
     let currentNeedleRotation = 0;
     let isSpinning = false;
     let currentTab = 'inventory';
 
-    // Состояние СкинБро Стрика
+    // Стрик СкинБро
     let streakActive = false;
-    let streakSavedSkin = null; // Скин, который сохраняется при проигрыше в стрике!
+    let streakSavedSkin = null;
 
-    // Инициализация
     window.addEventListener('DOMContentLoaded', () => {
       if (window.Telegram && window.Telegram.WebApp) {
         window.Telegram.WebApp.expand();
@@ -701,21 +700,22 @@
       renderCurrentCatalog();
     });
 
-    // Сброс баланса
-    function resetBalance() {
-      if (isSpinning) return;
+    // Возврат 100 ₽ (доступен ТОЛЬКО при балансе < 100 ₽)
+    function resetBalanceTo100() {
+      if (isSpinning || playerBalance >= 100) return;
       playerBalance = 100;
       updateUI();
+      renderCurrentCatalog();
     }
 
-    // Переключение табов
+    // Переключение вкладок
     function switchTab(tab) {
       currentTab = tab;
       document.getElementById('tabBtnInv').classList.toggle('active', tab === 'inventory');
       document.getElementById('tabBtnShop').classList.toggle('active', tab === 'shop');
       document.getElementById('tabBtnTarget').classList.toggle('active', tab === 'target');
 
-      document.getElementById('targetFilterBox').style.display = (tab === 'target') ? 'flex' : 'none';
+      document.getElementById('priceFilterBox').style.display = (tab === 'shop' || tab === 'target') ? 'flex' : 'none';
       renderCurrentCatalog();
     }
 
@@ -725,14 +725,14 @@
       else if (currentTab === 'target') renderTargetCatalog();
     }
 
-    // Отрисовка инвентаря (2 колонки)
+    // 1. ИНВЕНТАРЬ (с кнопкой ПРОДАТЬ)
     function renderInventory() {
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
       document.getElementById('invCount').innerText = inventory.length;
 
       if (inventory.length === 0) {
-        grid.innerHTML = `<div class="empty-state">Инвентарь пуст. Загляни в магазин новичка (до 100 ₽)!</div>`;
+        grid.innerHTML = `<div class="empty-state">Инвентарь пуст. Загляни в магазин и купи стартовый скин!</div>`;
         return;
       }
 
@@ -743,30 +743,63 @@
         card.onclick = () => selectMySkin(item);
         card.innerHTML = `
           <div class="skin-rarity-bar" style="background: ${RARITY_COLORS[item.rarity]}"></div>
-          <div class="skin-card-icon">${WEAPON_SVGS[item.type]}</div>
+          <div class="skin-card-img-wrap">
+            <img src="${STEAM_IMG_BASE + item.img}/360fx360f" alt="${item.name}">
+          </div>
           <div class="skin-card-name">${item.name}</div>
           <div class="skin-card-price">${formatRub(item.price)} ₽</div>
+          <button class="card-action-btn btn-sell-act" onclick="sellSkin(${item.uid}, event)">
+            Продать за ${formatRub(item.price)} ₽
+          </button>
         `;
         grid.appendChild(card);
       });
     }
 
-    // Отрисовка магазина новичка (строго <= 100 руб)
+    // Продажа скина из инвентаря
+    function sellSkin(uid, event) {
+      event.stopPropagation();
+      if (isSpinning) return;
+
+      const item = inventory.find(i => i.uid === uid);
+      if (!item) return;
+
+      // Баланс пополняется на полную стоимость скина!
+      playerBalance += item.price;
+      inventory = inventory.filter(i => i.uid !== uid);
+
+      if (selectedMySkin && selectedMySkin.uid === uid) {
+        selectedMySkin = inventory.length > 0 ? inventory[0] : null;
+        if (selectedMySkin) autoPickTargetForChance(50);
+        else selectedTargetSkin = null;
+      }
+
+      updateUI();
+      renderCurrentCatalog();
+    }
+
+    // 2. МАГАЗИН (ДОСТУПНЫ ВСЕ СКИНЫ)
     function renderShop() {
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
-      const shopItems = ALL_SKINS_DB.filter(s => s.price <= 100);
 
-      shopItems.forEach(item => {
+      const minVal = parseFloat(document.getElementById('filterPriceMin').value) || 0;
+      const maxVal = parseFloat(document.getElementById('filterPriceMax').value) || 10000000;
+
+      const items = ALL_SKINS_DB.filter(s => s.price >= minVal && s.price <= maxVal);
+
+      items.forEach(item => {
         const canBuy = playerBalance >= item.price;
         const card = document.createElement('div');
         card.className = 'skin-card';
         card.innerHTML = `
           <div class="skin-rarity-bar" style="background: ${RARITY_COLORS[item.rarity]}"></div>
-          <div class="skin-card-icon">${WEAPON_SVGS[item.type]}</div>
+          <div class="skin-card-img-wrap">
+            <img src="${STEAM_IMG_BASE + item.img}/360fx360f" alt="${item.name}">
+          </div>
           <div class="skin-card-name">${item.name}</div>
           <div class="skin-card-price">${formatRub(item.price)} ₽</div>
-          <button class="skin-buy-btn" ${canBuy ? '' : 'disabled style="opacity:0.4"'} onclick="buySkin('${item.id}', event)">
+          <button class="card-action-btn btn-buy-act" ${canBuy ? '' : 'disabled style="opacity:0.4"'} onclick="buySkin('${item.id}', event)">
             ${canBuy ? 'Купить' : 'Мало ₽'}
           </button>
         `;
@@ -778,6 +811,7 @@
     function buySkin(id, event) {
       event.stopPropagation();
       if (isSpinning) return;
+
       const skin = ALL_SKINS_DB.find(s => s.id === id);
       if (!skin || playerBalance < skin.price) return;
 
@@ -787,12 +821,14 @@
 
       if (!selectedMySkin) {
         selectedMySkin = newSkin;
+        autoPickTargetForChance(50);
       }
+
       updateUI();
       switchTab('inventory');
     }
 
-    // Отрисовка целевых скинов с фильтром
+    // 3. ВЫБОР ЖЕЛАЕМОГО СКИНА
     function renderTargetCatalog() {
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
@@ -800,10 +836,10 @@
       const minVal = parseFloat(document.getElementById('filterPriceMin').value) || 0;
       const maxVal = parseFloat(document.getElementById('filterPriceMax').value) || 10000000;
 
-      let filtered = ALL_SKINS_DB.filter(s => s.price >= minVal && s.price <= maxVal);
+      const filtered = ALL_SKINS_DB.filter(s => s.price >= minVal && s.price <= maxVal);
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">Скинов в диапазоне от ${minVal} до ${maxVal} ₽ не найдено.</div>`;
+        grid.innerHTML = `<div class="empty-state">Скинов в диапазоне не найдено.</div>`;
         return;
       }
 
@@ -814,7 +850,9 @@
         card.onclick = () => selectTargetSkinManually(item);
         card.innerHTML = `
           <div class="skin-rarity-bar" style="background: ${RARITY_COLORS[item.rarity]}"></div>
-          <div class="skin-card-icon">${WEAPON_SVGS[item.type]}</div>
+          <div class="skin-card-img-wrap">
+            <img src="${STEAM_IMG_BASE + item.img}/360fx360f" alt="${item.name}">
+          </div>
           <div class="skin-card-name">${item.name}</div>
           <div class="skin-card-price">${formatRub(item.price)} ₽</div>
         `;
@@ -827,7 +865,6 @@
       if (isSpinning || streakActive) return;
       selectedMySkin = skin;
 
-      // Если была активна процентная кнопка — пересчитываем цель под этот процент
       const activeBtn = document.querySelector('.btn-pct.active');
       if (activeBtn) {
         const pct = parseFloat(activeBtn.getAttribute('data-pct'));
@@ -839,7 +876,7 @@
       renderCurrentCatalog();
     }
 
-    // Клик по кнопке процента: автоподбор целевого скина
+    // Клик по фиксированному проценту (автоподбор)
     function handlePresetClick(pct) {
       if (isSpinning || streakActive) return;
 
@@ -851,15 +888,11 @@
       updateUI();
     }
 
-    // Автоматический поиск скина под выбранный процент
     function autoPickTargetForChance(pct) {
       if (!selectedMySkin) return;
       currentChance = pct;
 
-      // targetPrice = myPrice / (pct / 100)
       const idealPrice = selectedMySkin.price / (pct / 100);
-
-      // Ищем ближайший скин из базы
       let closest = ALL_SKINS_DB[0];
       let minDiff = Infinity;
 
@@ -874,45 +907,75 @@
       });
 
       selectedTargetSkin = closest;
+      smoothTransitionChance(pct);
     }
 
-    // Ручной выбор целевого скина из каталога: честный математический шанс!
+    // Ручной выбор скина: честный математический расчет
     function selectTargetSkinManually(targetSkin) {
       if (isSpinning || streakActive) return;
       selectedTargetSkin = targetSkin;
 
-      // Снимаем выбор с фиксированных кнопок
       document.querySelectorAll('.btn-pct').forEach(b => b.classList.remove('active'));
-
       calculateRealCustomChance();
       updateUI();
       renderCurrentCatalog();
     }
 
-    // Расчет реального шанса без фейков
     function calculateRealCustomChance() {
       if (!selectedMySkin || !selectedTargetSkin) return;
 
       if (selectedTargetSkin.price <= selectedMySkin.price) {
         currentChance = 80.0;
       } else {
-        // Честная математическая формула апгрейда
         let calc = (selectedMySkin.price / selectedTargetSkin.price) * 100;
-        // Ограничиваем максимальный шанс в 80% (стандарт кейс-батла)
         if (calc > 80) calc = 80;
-        // Минимальный отображаемый шанс 0.001%
         if (calc < 0.001) calc = 0.001;
         currentChance = calc;
       }
+      smoothTransitionChance(currentChance);
+    }
+
+    // ПЛАВНАЯ АНИМАЦИЯ ИЗМЕНЕНИЯ ПРОЦЕНТА И ДУГИ (60 FPS LERP)
+    function smoothTransitionChance(target) {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+
+      function step() {
+        const diff = target - displayedChance;
+        if (Math.abs(diff) > 0.01) {
+          displayedChance += diff * 0.18; // Плавное скольжение
+          drawBottomGaugeArc(displayedChance);
+          renderChanceNumbers(displayedChance);
+          animFrameId = requestAnimationFrame(step);
+        } else {
+          displayedChance = target;
+          drawBottomGaugeArc(displayedChance);
+          renderChanceNumbers(displayedChance);
+          animFrameId = null;
+        }
+      }
+      step();
+    }
+
+    function renderChanceNumbers(val) {
+      let txt = '';
+      if (val < 0.01) txt = val.toFixed(4) + '%';
+      else if (val < 1) txt = val.toFixed(3) + '%';
+      else txt = val.toFixed(2) + '%';
+      document.getElementById('chanceDisplay').innerText = txt;
     }
 
     // Обновление интерфейса
     function updateUI() {
+      // Баланс
       document.getElementById('playerBalance').innerText = `${formatRub(playerBalance)} ₽`;
 
-      // Слот "Твой скин"
+      // КНОПКА «Вернуть 100 ₽» ВИДНА ТОЛЬКО КОГДА БАЛАНС < 100 ₽
+      const resetBtn = document.getElementById('btnResetBalance');
+      resetBtn.style.display = (playerBalance < 100) ? 'block' : 'none';
+
+      // Слот Твой скин
       if (selectedMySkin) {
-        document.getElementById('mySlotIcon').innerHTML = WEAPON_SVGS[selectedMySkin.type];
+        document.getElementById('mySlotIcon').innerHTML = `<img src="${STEAM_IMG_BASE + selectedMySkin.img}/360fx360f" alt="">`;
         document.getElementById('mySlotName').innerText = selectedMySkin.name;
         document.getElementById('mySlotPrice').innerText = `${formatRub(selectedMySkin.price)} ₽`;
       } else {
@@ -921,9 +984,9 @@
         document.getElementById('mySlotPrice').innerText = '0 ₽';
       }
 
-      // Слот "Желаемый скин"
+      // Слот Желаемый скин
       if (selectedTargetSkin) {
-        document.getElementById('targetSlotIcon').innerHTML = WEAPON_SVGS[selectedTargetSkin.type];
+        document.getElementById('targetSlotIcon').innerHTML = `<img src="${STEAM_IMG_BASE + selectedTargetSkin.img}/360fx360f" alt="">`;
         document.getElementById('targetSlotName').innerText = selectedTargetSkin.name;
         document.getElementById('targetSlotPrice').innerText = `${formatRub(selectedTargetSkin.price)} ₽`;
       } else {
@@ -931,17 +994,6 @@
         document.getElementById('targetSlotName').innerText = 'Выбери цель';
         document.getElementById('targetSlotPrice').innerText = '0 ₽';
       }
-
-      // Отображение шанса
-      let chanceText = '';
-      if (currentChance < 0.01) {
-        chanceText = currentChance.toFixed(4) + '%';
-      } else if (currentChance < 1) {
-        chanceText = currentChance.toFixed(3) + '%';
-      } else {
-        chanceText = currentChance.toFixed(2) + '%';
-      }
-      document.getElementById('chanceDisplay').innerText = chanceText;
 
       // Множитель xN
       if (selectedMySkin && selectedTargetSkin && selectedMySkin.price > 0) {
@@ -951,29 +1003,20 @@
         document.getElementById('multiplierDisplay').innerText = `x${(100 / currentChance).toFixed(2)}`;
       }
 
-      // Отрисовка дуги колеса на 6 часов
-      drawBottomGaugeArc(currentChance);
-
       // Кнопка крутить
       const btn = document.getElementById('btnUpgrade');
       btn.disabled = isSpinning || !selectedMySkin || !selectedTargetSkin;
-      if (streakActive) {
-        btn.innerText = '⚡ АВТО-СТРИК КРУТИТ...';
-      } else {
-        btn.innerText = 'Крутить апгрейд';
-      }
+      btn.innerText = streakActive ? '⚡ АВТО-СТРИК КРУТИТ...' : 'Крутить апгрейд';
     }
 
-    // Построение дуги колеса строго внизу (центр на 6 часов = 90° в экранной системе)
+    // Отрисовка дуги строго внизу (на 6 часов = 90° по экрану)
     function drawBottomGaugeArc(chance) {
       const arcPath = document.getElementById('gaugeArc');
       const cx = 130, cy = 130, r = 105;
 
-      // chance: 0..100% -> угол: 0..360°
       let angleSpan = (chance / 100) * 360;
-      if (angleSpan < 1.5) angleSpan = 1.5; // Чтобы даже при 0.003% была видна микро-засечка
+      if (angleSpan < 1.5) angleSpan = 1.5;
 
-      // Центр дуги строго на 6 часах (90° по стандартной тригонометрии экрана, где Y вниз)
       const centerAngle = 90;
       const startAngle = centerAngle - (angleSpan / 2);
       const endAngle = centerAngle + (angleSpan / 2);
@@ -995,91 +1038,69 @@
       isSpinning = true;
       updateUI();
 
-      // Сброс цвета дуги в дефолтный желтый
       const arc = document.getElementById('gaugeArc');
       arc.classList.remove('win', 'fail');
 
-      // Математический исход
       const roll = Math.random() * 100;
       const isWin = roll < currentChance;
 
-      // Проверка на молнию СкинБро (только если не внутри активного авто-стрика)
-      // Шанс попасть на значок молнии при победе: 25% (или если стрелка летит ровно в центр 6 часов)
       let hitLightningStreak = false;
       if (!streakActive && isWin && Math.random() < 0.25) {
         hitLightningStreak = true;
       }
 
-      // Расчет финального угла остановки
-      // В нашей системе 6 часов (низ) — это угол 180° вращения стрелки (стрелка изначально смотрит вверх на 12 часов = 0°)
       const bottomAngle = 180;
       const halfSpan = (currentChance / 100) * 180;
 
       let finalAngle = 0;
 
       if (hitLightningStreak) {
-        // Ровно на зеленую молнию внизу (+- 3 градуса)
         finalAngle = bottomAngle + (Math.random() * 6 - 3);
       } else if (isWin) {
-        // Случайная точка внутри зеленой/желтой победной дуги
         const offset = (Math.random() * 2 - 1) * (halfSpan * 0.88);
         finalAngle = bottomAngle + offset;
       } else {
-        // Точка СТРОГО ВНЕ дуги (гарантированный визуальный луз)
         const deadZoneStart = bottomAngle + halfSpan + 8;
         const deadZoneEnd = bottomAngle - halfSpan - 8 + 360;
         finalAngle = deadZoneStart + Math.random() * (deadZoneEnd - deadZoneStart);
       }
 
-      // Нормализация угла и добавление оборотов
       finalAngle = (finalAngle % 360 + 360) % 360;
-      const fullSpins = 5 + Math.floor(Math.random() * 2); // 5-6 полных кругов
+      const fullSpins = 5 + Math.floor(Math.random() * 2);
       const targetRotation = currentNeedleRotation + (360 - (currentNeedleRotation % 360)) + (fullSpins * 360) + finalAngle;
 
-      // Анимация вращения стрелки
       const spinner = document.getElementById('needleSpinner');
       spinner.style.transition = 'transform 3.8s cubic-bezier(0.12, 0.8, 0.15, 1)';
       spinner.style.transform = `rotate(${targetRotation}deg)`;
       currentNeedleRotation = targetRotation;
 
-      // Окончание прокрутки
       setTimeout(() => {
         isSpinning = false;
 
         if (isWin) {
-          // Победа: дуга подсвечивается зеленым
           arc.classList.add('win');
 
           if (hitLightningStreak) {
-            // ВРУБАЕТСЯ РЕЖИМ СКИНБРО!
             triggerSkinBroStreak();
           } else if (streakActive) {
-            // Успешный шаг в авто-стрике (удвоение)
             handleStreakSuccessStep();
           } else {
-            // Обычная победа
             handleNormalWin();
           }
         } else {
-          // Проигрыш: дуга подсвечивается красным
           arc.classList.add('fail');
 
           if (streakActive) {
-            // ПРОИГРЫШ В СТРИКЕ: ПОЛЬЗОВАТЕЛЬ СОХРАНЯЕТ ПОСЛЕДНИЙ ВЫИГРАННЫЙ СКИН!
             handleStreakFailWithSave();
           } else {
-            // Обычный проигрыш: скин сгорает
             handleNormalFail();
           }
         }
       }, 3850);
     }
 
-    // 1. Обычная победа
     function handleNormalWin() {
-      // Удаляем поставленный скин
       inventory = inventory.filter(i => i.uid !== selectedMySkin.uid);
-      // Добавляем выигранный
       const wonSkin = { ...selectedTargetSkin, uid: nextUid++ };
       inventory.push(wonSkin);
 
@@ -1089,7 +1110,6 @@
       renderCurrentCatalog();
     }
 
-    // 2. Обычный проигрыш
     function handleNormalFail() {
       inventory = inventory.filter(i => i.uid !== selectedMySkin.uid);
       selectedMySkin = inventory.length > 0 ? inventory[0] : null;
@@ -1103,86 +1123,71 @@
       renderCurrentCatalog();
     }
 
-    // 3. Активация Стрика СкинБро (молния на 6 часов)
     function triggerSkinBroStreak() {
       streakActive = true;
-      // Ты выиграл целевой скин: он становится базовым для стрика
       inventory = inventory.filter(i => i.uid !== selectedMySkin.uid);
       streakSavedSkin = { ...selectedTargetSkin, uid: nextUid++ };
       selectedMySkin = streakSavedSkin;
 
-      // Лочим шанс на 50%
       currentChance = 50.0;
+      smoothTransitionChance(50.0);
       document.querySelectorAll('.btn-pct').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-pct') === '50');
       });
 
-      // Показываем баннер
       const banner = document.getElementById('streakBanner');
       banner.style.display = 'block';
       document.getElementById('streakPriceText').innerText = `${formatRub(streakSavedSkin.price)} ₽`;
 
-      // Ищем скин x2 (удвоенный)
       prepareNextStreakTarget();
       updateUI();
 
-      // Автоматический спин через 1.6 сек
       setTimeout(() => {
         if (streakActive) startUpgrade();
       }, 1600);
     }
 
-    // 4. Успешный шаг стрика (удвоение)
     function handleStreakSuccessStep() {
-      // Скин удваивается и перезаписывается как сохраненный
       streakSavedSkin = { ...selectedTargetSkin, uid: nextUid++ };
       selectedMySkin = streakSavedSkin;
 
       document.getElementById('streakPriceText').innerText = `${formatRub(streakSavedSkin.price)} ₽`;
-
-      // Готовим следующую цель x2
       prepareNextStreakTarget();
       updateUI();
 
-      // Авто-прокрутка дальше!
       setTimeout(() => {
         if (streakActive) startUpgrade();
       }, 1600);
     }
 
-    // Подготовка цели x2 для стрика
     function prepareNextStreakTarget() {
       const doublePrice = selectedMySkin.price * 2;
       let nextTarget = ALL_SKINS_DB.find(s => s.price >= doublePrice);
       if (!nextTarget) {
-        // Если цена выше базы — создаем скин
         nextTarget = {
           id: 'custom_streak_' + doublePrice,
           name: `AK-47 | Стрик x2 [${formatRub(doublePrice)} ₽]`,
           price: doublePrice,
-          type: 'rifle',
-          rarity: 'gold'
+          rarity: 'gold',
+          img: ALL_SKINS_DB[ALL_SKINS_DB.length - 1].img
         };
       }
       selectedTargetSkin = nextTarget;
     }
 
-    // 5. Проигрыш в стрике: скин НЕ сгорает, а сохраняется в инвентарь!
     function handleStreakFailWithSave() {
       streakActive = false;
       document.getElementById('streakBanner').style.display = 'none';
 
-      // СОХРАНЯЕМ В ИНВЕНТАРЬ ПОСЛЕДНИЙ ВЫИГРАННЫЙ СКИН
+      // ПРИ ЛУЗЕ В СТРИКЕ СКИН НЕ СГОРАЕТ, А СОХРАНЯЕТСЯ!
       inventory.push(streakSavedSkin);
       selectedMySkin = streakSavedSkin;
 
-      // Возврат в обычный режим
       autoPickTargetForChance(50);
       updateUI();
       renderCurrentCatalog();
     }
 
-    // Форматирование чисел (например, 1 000 000)
     function formatRub(num) {
       return num.toLocaleString('ru-RU');
     }
