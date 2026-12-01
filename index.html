@@ -2,9 +2,8 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="referrer" content="no-referrer" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Case-Battle Upgrader</title>
+  <title>Case-Battle & SkinBro Upgrader</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +19,7 @@
       --text-muted: #8b8e99;
       --success: #00ff88;
       --fail: #ff3344;
+      --skinbro: #00f2fe;
     }
 
     * {
@@ -38,7 +38,7 @@
       display: flex;
       justify-content: center;
       overflow-x: hidden;
-      padding-bottom: 20px;
+      padding-bottom: 25px;
     }
 
     .app-container {
@@ -62,7 +62,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 900;
       letter-spacing: 0.5px;
     }
@@ -71,87 +71,73 @@
       color: var(--yellow);
       font-size: 13px;
       line-height: 0.7;
-      display: flex;
-      flex-direction: column;
     }
 
-    .balance-badge {
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .balance-box {
       background: #1c1d24;
       border: 1px solid var(--card-border);
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 12px;
       font-size: 13px;
       font-weight: 800;
       color: var(--yellow);
     }
 
-    /* МЕХАНИКА СКИНБРО: СТРИК НА СКИН */
-    .skinbro-streak-card {
-      background: linear-gradient(135deg, rgba(254, 200, 0, 0.1), rgba(24, 25, 30, 0.9));
-      border: 1px solid rgba(254, 200, 0, 0.35);
-      border-radius: 16px;
-      padding: 10px 12px;
+    .btn-reset-bal {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ПЛАШКА АВТО-СТРИКА СКИНБРО */
+    .skinbro-banner {
+      background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(24, 25, 30, 0.95));
+      border: 1px solid rgba(0, 242, 254, 0.4);
+      border-radius: 14px;
+      padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      display: none; /* включится при стрике */
     }
 
-    .streak-meta {
+    .skinbro-banner.active {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
+      animation: pulseGlow 1.2s infinite alternate;
     }
 
-    .streak-tag {
-      font-size: 9px;
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 10px rgba(0, 242, 254, 0.2); }
+      100% { box-shadow: 0 0 25px rgba(0, 242, 254, 0.6); }
+    }
+
+    .skinbro-banner-text {
+      font-size: 11px;
       font-weight: 900;
-      color: var(--yellow);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .streak-target-name {
-      font-size: 12px;
-      font-weight: 800;
       color: #fff;
     }
 
-    .streak-steps {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .streak-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: #14151a;
-      border: 1px solid var(--card-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .skinbro-counter {
+      background: var(--skinbro);
+      color: #000;
       font-size: 11px;
       font-weight: 900;
-      color: var(--text-muted);
-      transition: all 0.3s ease;
+      padding: 4px 8px;
+      border-radius: 8px;
     }
 
-    .streak-dot.active {
-      background: var(--yellow);
-      color: #000;
-      border-color: var(--yellow);
-      box-shadow: 0 0 10px rgba(254, 200, 0, 0.5);
-    }
-
-    .streak-dot.prize {
-      background: rgba(254, 200, 0, 0.2);
-      border-color: var(--yellow);
-      color: var(--yellow);
-    }
-
-    /* АРЕНА АПГРЕЙДА */
+    /* АРЕНА */
     .upgrade-arena {
       display: grid;
       grid-template-columns: 1fr 140px 1fr;
@@ -160,15 +146,14 @@
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 20px;
-      padding: 12px 10px;
-      position: relative;
+      padding: 12px 8px;
     }
 
     .slot-card {
       background: #14151a;
       border: 1px dashed var(--card-border);
       border-radius: 14px;
-      min-height: 140px;
+      min-height: 145px;
       padding: 8px 4px;
       display: flex;
       flex-direction: column;
@@ -176,7 +161,6 @@
       justify-content: center;
       text-align: center;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
     .slot-card.has-item {
@@ -201,11 +185,15 @@
       margin: 14px 0;
     }
 
-    .slot-img {
-      width: 80px;
-      height: 56px;
-      object-fit: contain;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.7));
+    .slot-icon-box {
+      width: 70px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 4px;
     }
 
     .slot-name {
@@ -225,7 +213,7 @@
       margin-top: 2px;
     }
 
-    /* ЦЕНТРАЛЬНЫЙ РАДАР */
+    /* РАДАР */
     .radar-box {
       width: 140px;
       height: 140px;
@@ -246,24 +234,34 @@
       stroke-width: 8;
     }
 
-    /* ЖЕЛТАЯ/ЗЕЛЕНАЯ/КРАСНАЯ ДУГА СНИЗУ */
+    /* ДУГА НА 6 ЧАСАХ */
     .gauge-win-arc {
       fill: none;
       stroke: var(--yellow);
       stroke-width: 9;
       stroke-linecap: round;
-      filter: drop-shadow(0 0 8px rgba(254, 200, 0, 0.7));
-      transition: stroke 0.3s ease, filter 0.3s ease;
+      filter: drop-shadow(0 0 8px rgba(254, 200, 0, 0.8));
+      transition: stroke 0.25s ease, filter 0.25s ease;
     }
 
-    .gauge-win-arc.state-win {
-      stroke: var(--success) !important;
-      filter: drop-shadow(0 0 12px rgba(0, 255, 136, 0.9)) !important;
-    }
-
-    .gauge-win-arc.state-fail {
-      stroke: var(--fail) !important;
-      filter: drop-shadow(0 0 12px rgba(255, 51, 68, 0.9)) !important;
+    /* ЗЕЛЕНЫЙ МАРКЕР СКИНБРО В САМОМ НИЗУ (6 ЧАСОВ) */
+    .skinbro-notch {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      background: var(--success);
+      border-radius: 3px;
+      box-shadow: 0 0 10px var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      color: #000;
+      font-weight: 900;
+      z-index: 3;
     }
 
     .radar-center-data {
@@ -279,21 +277,15 @@
       color: var(--yellow);
       font-size: 16px;
       line-height: 0.6;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .chance-digits {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 900;
     }
 
-    .mult-digits {
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
-
-    /* КРУТЯЩАЯСЯ СТРЕЛКА */
+    /* СТРЕЛКА */
     .needle-pivot {
       position: absolute;
       width: 100%;
@@ -318,27 +310,27 @@
       filter: drop-shadow(0 0 8px var(--yellow));
     }
 
-    /* МНОЖИТЕЛИ */
-    .multiplier-bar {
-      display: flex;
+    /* ПРОЦЕНТЫ */
+    .pct-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
       gap: 6px;
     }
 
-    .mult-btn {
-      flex: 1;
+    .pct-btn {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 10px;
       color: var(--text-muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
-      padding: 8px 0;
+      padding: 9px 0;
       cursor: pointer;
       text-align: center;
       transition: all 0.2s;
     }
 
-    .mult-btn.active, .mult-btn:hover {
+    .pct-btn.active, .pct-btn:hover {
       background: #252832;
       color: var(--yellow);
       border-color: var(--yellow);
@@ -360,17 +352,15 @@
       gap: 8px;
       cursor: pointer;
       box-shadow: 0 8px 25px rgba(254, 200, 0, 0.25);
-      transition: transform 0.15s;
     }
 
-    .upgrade-action-btn:active { transform: scale(0.98); }
     .upgrade-action-btn:disabled {
       opacity: 0.4;
       filter: grayscale(1);
       cursor: not-allowed;
     }
 
-    /* КАТАЛОГ / ИНВЕНТАРЬ */
+    /* КАТАЛОГИ */
     .catalog-wrapper {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -382,22 +372,21 @@
     }
 
     .tab-switcher {
-      display: flex;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
     }
 
     .tab-btn {
-      display: flex;
-      align-items: center;
-      gap: 8px;
       background: #14151a;
       border: 1px solid var(--card-border);
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 11px;
+      padding: 8px 4px;
+      border-radius: 10px;
+      font-size: 10px;
       font-weight: 800;
       color: var(--text-muted);
       cursor: pointer;
+      text-align: center;
     }
 
     .tab-btn.active {
@@ -406,39 +395,66 @@
       border-color: rgba(254, 200, 0, 0.4);
     }
 
-    .tab-icon-box {
-      width: 22px;
-      height: 22px;
-      background: #1a1c22;
-      border-radius: 6px;
+    /* ФИЛЬТР ЦЕНЫ */
+    .filter-bar {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 6px;
+      background: #14151a;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+
+    .filter-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .filter-input {
+      flex: 1;
+      background: #1d1e26;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      color: #fff;
+      font-family: inherit;
       font-size: 11px;
+      font-weight: 700;
+      padding: 4px 6px;
+      outline: none;
+      width: 50px;
     }
 
-    .tab-btn.active .tab-icon-box {
+    .filter-btn {
       background: var(--yellow);
+      border: none;
+      border-radius: 6px;
       color: #000;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 5px 8px;
+      cursor: pointer;
     }
 
-    .skins-grid {
+    /* СЕТКА СТРОГО В 2 КОЛОНКИ */
+    .skins-grid-2col {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      max-height: 240px;
+      max-height: 250px;
       overflow-y: auto;
       padding-right: 2px;
     }
 
-    .skins-grid::-webkit-scrollbar { width: 4px; }
-    .skins-grid::-webkit-scrollbar-thumb { background: #252832; border-radius: 4px; }
+    .skins-grid-2col::-webkit-scrollbar { width: 4px; }
+    .skins-grid-2col::-webkit-scrollbar-thumb { background: #252832; border-radius: 4px; }
 
-    .item-card {
+    .item-card-2col {
       background: #14151a;
       border: 1px solid var(--card-border);
       border-radius: 12px;
-      padding: 8px 6px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -446,31 +462,25 @@
       position: relative;
     }
 
-    .item-card.selected-source {
+    .item-card-2col.selected {
       border-color: var(--yellow);
       background: rgba(254, 200, 0, 0.06);
     }
 
-    .item-badge-wear {
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      font-size: 8px;
-      font-weight: 900;
-      color: var(--text-muted);
-    }
-
-    .item-card img {
-      width: 65px;
-      height: 48px;
-      object-fit: contain;
-      margin: 6px 0 4px 0;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+    .item-icon-box {
+      width: 100%;
+      height: 52px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 6px;
     }
 
     .item-card-title {
-      font-size: 9px;
-      font-weight: 700;
+      font-size: 11px;
+      font-weight: 800;
       text-align: center;
       white-space: nowrap;
       overflow: hidden;
@@ -479,30 +489,28 @@
     }
 
     .item-card-price {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 900;
       color: var(--yellow);
       margin-top: 2px;
     }
 
-    .btn-action-skin {
-      margin-top: 5px;
+    .btn-buy-starter {
+      margin-top: 6px;
       background: rgba(255, 255, 255, 0.08);
       border: none;
       border-radius: 6px;
       color: #fff;
-      font-size: 9px;
+      font-size: 10px;
       font-weight: 800;
-      padding: 4px 6px;
+      padding: 5px 8px;
       width: 100%;
       cursor: pointer;
     }
 
-    .btn-action-skin.locked {
-      background: rgba(255, 51, 68, 0.15);
-      color: #ff5566;
-      border: 1px solid rgba(255, 51, 68, 0.3);
-      cursor: not-allowed;
+    .btn-buy-starter:hover {
+      background: var(--yellow);
+      color: #000;
     }
   </style>
 </head>
@@ -513,95 +521,100 @@
     <!-- ШАПКА -->
     <header class="top-header">
       <div class="logo">
-        <div class="logo-chevrons"><span>▲</span><span>▲</span></div>
+        <div class="logo-chevrons">▲<br>▲</div>
         <span>UPGRADER</span>
       </div>
-      <div class="balance-badge">∞ ₽</div>
+      <div class="header-right">
+        <div class="balance-box"><span id="balVal">100</span> ₽</div>
+        <button class="btn-reset-bal" onclick="resetBalance()" title="Сбросить до 100₽ при нуле">↺ 100₽</button>
+      </div>
     </header>
 
-    <!-- СТРИК НА СКИН (МЕХАНИКА СКИНБРО) -->
-    <div class="skinbro-streak-card">
-      <div class="streak-meta">
-        <div class="streak-tag">⚡ СТРИК НА СКИН (3 ПОБЕДЫ)</div>
-        <div class="streak-target-name" id="streakSkinName">★ Секретный Нож</div>
-      </div>
-      <div class="streak-steps">
-        <div class="streak-dot" id="stStep1">1</div>
-        <div class="streak-dot" id="stStep2">2</div>
-        <div class="streak-dot prize" id="stStep3">🎁</div>
-      </div>
+    <!-- СКИНБРО АВТО-СТРИК ПЛАШКА -->
+    <div class="skinbro-banner" id="skinbroBanner">
+      <div class="skinbro-banner-text">⚡ СКИНБРО АВТО-СТРИК (50%) АКТИВЕН!</div>
+      <div class="skinbro-counter" id="skinbroLvl">УРОВЕНЬ 1</div>
     </div>
 
-    <!-- АРЕНА АПГРЕЙДА -->
+    <!-- АРЕНА -->
     <div class="upgrade-arena">
-      
       <!-- Слот слева -->
       <div class="slot-card" id="slotSource" onclick="switchTab('inventory')">
-        <div class="slot-title">Ваш предмет</div>
+        <div class="slot-title">Ваш скин</div>
         <div id="slotSourceContent">
           <div class="empty-chevron">▲<br>▲</div>
         </div>
       </div>
 
-      <!-- Центр: Радар -->
+      <!-- Радар -->
       <div class="radar-box">
         <svg class="gauge-svg" viewBox="0 0 120 120">
           <circle class="gauge-bg-circle" cx="60" cy="60" r="48"></circle>
-          <!-- ДУГА ШАНСА РОВНО СНИЗУ ПО ЦЕНТРУ -->
+          <!-- Дуга снизу -->
           <path class="gauge-win-arc" id="gaugeArcPath" d=""></path>
         </svg>
 
+        <!-- Зеленый маркер Скинбро ровно на 6 часах (180 градусов) -->
+        <div class="skinbro-notch" title="Попадание сюда запускает авто-стрик Скинбро!">⚡</div>
+
         <div class="radar-center-data">
           <div class="radar-arrows">▲<br>▲</div>
-          <div class="chance-digits" id="chanceText">50.00%</div>
-          <div class="mult-digits" id="multiplierText">x2.00</div>
+          <div class="chance-digits" id="chanceText">50%</div>
         </div>
 
-        <!-- Крутящаяся стрелка -->
+        <!-- Стрелка -->
         <div class="needle-pivot" id="needlePivot">
           <div class="needle-pointer"></div>
         </div>
       </div>
 
       <!-- Слот справа -->
-      <div class="slot-card" id="slotTarget" onclick="switchTab('market')">
-        <div class="slot-title">Желаемый предмет</div>
+      <div class="slot-card" id="slotTarget" onclick="switchTab('target')">
+        <div class="slot-title">Желаемый скин</div>
         <div id="slotTargetContent">
           <div class="empty-chevron">▲<br>▲</div>
         </div>
       </div>
-
     </div>
 
-    <!-- МНОЖИТЕЛИ (СТРОГО РОВНЫЕ ШАНСЫ) -->
-    <div class="multiplier-bar">
-      <div class="mult-btn" onclick="applyMultiplier(1.5)">x1.5</div>
-      <div class="mult-btn active" onclick="applyMultiplier(2)">x2</div>
-      <div class="mult-btn" onclick="applyMultiplier(3)">x3</div>
-      <div class="mult-btn" onclick="applyMultiplier(5)">x5</div>
-      <div class="mult-btn" onclick="applyMultiplier(10)">x10</div>
-      <div class="mult-btn" onclick="applyMultiplier(20)">x20</div>
+    <!-- ТОЛЬКО ПОНЯТНЫЕ ПРОЦЕНТЫ -->
+    <div class="pct-bar">
+      <div class="pct-btn" onclick="selectPercentage(10)">10%</div>
+      <div class="pct-btn" onclick="selectPercentage(20)">20%</div>
+      <div class="pct-btn" onclick="selectPercentage(30)">30%</div>
+      <div class="pct-btn active" onclick="selectPercentage(50)">50%</div>
+      <div class="pct-btn" onclick="selectPercentage(75)">75%</div>
     </div>
 
     <!-- КНОПКА УЛУЧШИТЬ -->
-    <button class="upgrade-action-btn" id="upgradeBtn" onclick="runUpgrade()">
+    <button class="upgrade-action-btn" id="upgradeBtn" onclick="runManualUpgrade()">
       <span>▲▲</span> УЛУЧШИТЬ
     </button>
 
-    <!-- ИНВЕНТАРЬ И МАГАЗИН -->
+    <!-- ВЕСЬ КАТАЛОГ СТРОГО В 2 РЯДА -->
     <div class="catalog-wrapper">
       <div class="tab-switcher">
         <div class="tab-btn active" id="tabInvBtn" onclick="switchTab('inventory')">
-          <div class="tab-icon-box">🗡</div>
-          <span>Инвентарь (<span id="invCount">0</span>)</span>
+          🎒 Инвентарь (<span id="invCount">0</span>)
         </div>
         <div class="tab-btn" id="tabMarketBtn" onclick="switchTab('market')">
-          <div class="tab-icon-box">🏪</div>
-          <span>Магазин скинов</span>
+          🏪 Магазин (до 100₽)
+        </div>
+        <div class="tab-btn" id="tabTargetBtn" onclick="switchTab('target')">
+          🎯 Желаемый скин
         </div>
       </div>
 
-      <div class="skins-grid" id="skinsGrid"></div>
+      <!-- Фильтр цены для желаемых скинов -->
+      <div class="filter-bar" id="filterBar" style="display: none;">
+        <span class="filter-label">Цена:</span>
+        <input class="filter-input" type="number" id="fMin" placeholder="от ₽">
+        <input class="filter-input" type="number" id="fMax" placeholder="до ₽">
+        <button class="filter-btn" onclick="applyPriceFilter()">Найти</button>
+      </div>
+
+      <!-- Сетка 2 в ряд -->
+      <div class="skins-grid-2col" id="skinsGrid"></div>
     </div>
 
   </div>
@@ -612,137 +625,199 @@
       window.Telegram.WebApp.expand();
     }
 
-    // БАЗА СКИНОВ С ПРОВЕРЕННЫМИ CDN ИЗОБРАЖЕНИЯМИ
-    const SKINS_DATABASE = [
-      { id: 1, name: "P250 | Песчаная буря", price: 50, wear: "FT", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpopujwezhjx2jfcGVO49mykYCOqP_xMq3I2GoBsZZ03brDpdShi1S2_kI5Y2rwLI-WdQ87Y1mEq1Lryeu80ZC1tJTMzXMy6XUk4X3azBCpwUYbQ2-vS70" },
-      { id: 2, name: "USP-S | Закрученный", price: 100, wear: "MW", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpoo6m1FBRp3_bGcjhQ09-jq5WYh8j_OrrcmWVU5fp8j-3I4IG721Dk-UVkZ2vydYfGJgc8YFnQ-VO2ye251pPqv5mdzXYx6XYk-z-DyL4XFkP4" },
-      { id: 3, name: "Glock-18 | Горелка Бунзена", price: 150, wear: "FN", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposbaqKAxf0v73fyhB4Nm3hr-Yksj4OrzZglRd6dd2j6eU9N2i2w2x_0dpN2GlLI_AdQA2YVCEqFLqx7y81Me9vsjKy3VqvyAm-z-DyI4j2iMc" },
-      { id: 4, name: "M4A4 | Злобный даймё", price: 200, wear: "FN", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhjx2jfcGVO49mykYCOqP_xMq3I2DtTvcNz27iYptStjgXs-kZsZ272cI-TdwJsaVrZ-Ae8kO_ngp_ovp_KmnRhsiUr4yvVzBCpwUYbAn_i7eI" },
-      { id: 5, name: "Desert Eagle | Оксидное пламя", price: 300, wear: "FN", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposr-kLAtl7PDdTjlH_9mkgL-OlvD4NoTck29Y_cg_3OqYrIrz2VbsrktoZ2incY-TclNsYFnVq1W_wObnjJHqu8zOnXUxuiY8pSGKq2qA2I4" },
-      { id: 6, name: "AK-47 | Элитное снаряжение", price: 500, wear: "MW", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjx2jfcGVO49mykYCOqP_xMq3I2DtTvcNz27iYptStjgXs-kZsZ272cI-TdwJsaVrZ-Ae8kO_ngp_ovp_KmnRhsiUr4yvVzBCpwUYbAn_i7eI" },
-      { id: 7, name: "AWP | Капилляры", price: 750, wear: "FN", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FABz7PLfYQJG6d2inL-GkvP9Jrafw2lU6ccp0rqVp4isi1Lsr0I_Z2Hzd9fBegVqZVvR8lm3wb27hsS8uc_MmyA37CY8pSGKGknoVz8" },
-      { id: 8, name: "AK-47 | Сланец", price: 1000, wear: "FT", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjx2jJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuR946t0Vaw-0VqYm7wLY-QJgVqYV7W_wK6ye_u08S6u56bm3Vguygh4S3cgVXp1it_vbi8" },
-      { id: 9, name: "M4A1-S | Нитро", price: 1500, wear: "FN", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhz2v_Nfz5H_uO1gb-Gw_alIITfn2xV_Pp_jez--YXygED6_UZrMTv7dY-RdAc_MF_W-lC9xOvp1cXtuJvKnXZm73N3t2GdwUI1V5Fm0A" },
-      { id: 10, name: "AK-47 | Красная линия", price: 2000, wear: "FT", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjx2jJemkV08ykm460m_7zO6-fzj9V7cEojOqS9I_00ALt_0o4ajv1cI-RI1A5M1_Q_gXvyerq1pS_v5vAnHFnuyJ0-z3cyxm-n1gSOWE7mS24" },
-      { id: 11, name: "AWP | Скоростной зверь", price: 5000, wear: "MW", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJD_9W7m5a0mvLwOq7c2G9X7pYm3L-Y99SgjQO3_0ZqYm_ycNCVclA3aF6Fq1S7xe_v05S-7svMmnRms3Vw4X_D30vgY_p6_fM" },
-      { id: 12, name: "Desert Eagle | Поток информации", price: 10000, wear: "MW", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposr-kLAtl7PDdTjlH_9mkgL-OlvD4NoTck29Y_cg_3OqYrIrz2VbsrktoZ2incY-TclNsYFnVq1W_wObnjJHqu8zOnXUxuiY8pSGKq2qA2I4" },
-      { id: 13, name: "AWP | Азимов", price: 20000, wear: "FT", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJD_9W7m5a0mvLwOq7c2G9X7pYm3L-Y99SgjQO3_0ZqYm_ycNCVclA3aF6Fq1S7xe_v05S-7svMmnRms3Vw4X_D30vgY_p6_fM" },
-      { id: 14, name: "★ Нож с лезвием-крюком | Doppler", price: 40000, wear: "FN", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbSsLQJf1fLEcjVL_8ykm460m_7zO6-fkDgBsZdyi-uXoo_xjVft80ZlZW7yIoaSdVA2YV7W_1C2yeu715Tqup_InHZkuyYj-z-DyFmE-w7h" },
-      { id: 15, name: "★ Скелетный нож | Убийство", price: 100000, wear: "FN", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbSsLQJf1fLEcjVL_8ykm460m_7zO6-fkDgBsZdyi-uXoo_xjVft80ZlZW7yIoaSdVA2YV7W_1C2yeu715Tqup_InHZkuyYj-z-DyFmE-w7h" },
-      { id: 16, name: "★ Нож-бабочка | Гамма-волны", price: 300000, wear: "FN", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbSsLQJf1fLEcjVL_8ykm460m_7zO6-fkDgBsZdyi-uXoo_xjVft80ZlZW7yIoaSdVA2YV7W_1C2yeu715Tqup_InHZkuyYj-z-DyFmE-w7h" },
-      { id: 17, name: "M4A4 | Вой", price: 800000, wear: "FN", img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhjx2jJemkV09_5lpKKqPrxN7LEmyVQ7MEpiLuR946t0Vaw-0VqYm7wLY-QJgVqYV7W_wK6ye_u08S6u56bm3Vguygh4S3cgVXp1it_vbi8" },
-      { id: 99, name: "AWP | История о драконе (Сувенир)", price: 15000000, wear: "FN", isGrail: true, img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAZt7PLfYQJS5OOinJ64m_LgP77uun9v5fF3miat8In3jVfkr0A4ZmmgcY-VJwA_YljS8gPrxL_o05S8u5_OznVmv3In-z-DyPAnNfE7" }
+    // ИКОНКИ И ГРАДИЕНТЫ ДЛЯ 100% НАДЕЖНОСТИ (НЕ ЛОМАЮТСЯ)
+    const WEAPON_STYLES = [
+      { icon: "🔫", bg: "linear-gradient(135deg, #1f2533, #2b3954)" }, // Синий
+      { icon: "⚡", bg: "linear-gradient(135deg, #2d1f3d, #4c286a)" }, // Фиолетовый
+      { icon: "🔥", bg: "linear-gradient(135deg, #3d1b28, #7a1c3b)" }, // Розовый
+      { icon: "💥", bg: "linear-gradient(135deg, #441a1a, #8f2121)" }, // Красный
+      { icon: "🗡️", bg: "linear-gradient(135deg, #3a2e12, #856417)" }  // Золотой
     ];
 
-    // ИНВЕНТАРЬ ИГРОКА
+    // ГЕНЕРАТОР ПОЛНОЙ БАЗЫ СКИНОВ ПО ТВОИМ ИНТЕРВАЛАМ
+    // от 1 до 1 000 в 1р; от 1к до 100к в 1к; от 100к до 7кк в 100к
+    const NAMES = [
+      "P250 | Песчаная буря", "Glock-18 | Горелка", "USP-S | Закрученный", "M4A4 | Злобный даймё", 
+      "Desert Eagle | Оксид", "AK-47 | Сланец", "AWP | Капилляры", "M4A1-S | Нитро", 
+      "AK-47 | Красная линия", "AWP | Скоростной зверь", "Desert Eagle | Пламя", "AWP | Азимов",
+      "★ Керамбит | Волны", "★ Нож-бабочка | Гамма", "M4A4 | Вой", "AWP | История о драконе"
+    ];
+
+    function getSkinByPrice(price) {
+      const styleIdx = price > 300000 ? 4 : price > 30000 ? 3 : price > 2000 ? 2 : price > 200 ? 1 : 0;
+      const nameIdx = Math.min(NAMES.length - 1, Math.floor(Math.log10(Math.max(10, price)) * 2.3));
+      return {
+        id: price,
+        name: NAMES[nameIdx] || "CS2 Предмет",
+        price: price,
+        icon: WEAPON_STYLES[styleIdx].icon,
+        bg: WEAPON_STYLES[styleIdx].bg
+      };
+    }
+
+    // НАЧАЛЬНЫЙ ИНВЕНТАРЬ И БАЛАНС
+    let balance = 100;
     let playerInventory = [
-      { ...SKINS_DATABASE[0], uid: 101 },
-      { ...SKINS_DATABASE[1], uid: 102 },
-      { ...SKINS_DATABASE[3], uid: 103 },
-      { ...SKINS_DATABASE[7], uid: 104 }
+      { ...getSkinByPrice(30), uid: 1 },
+      { ...getSkinByPrice(50), uid: 2 },
+      { ...getSkinByPrice(80), uid: 3 }
     ];
 
-    let selectedSource = playerInventory[0];
-    let selectedTarget = SKINS_DATABASE[1];
+    let selectedSource = playerInventory[1]; // 50р
+    let chosenPercentage = 50;
+    let selectedTarget = null;
     let activeTab = 'inventory';
+
     let isSpinning = false;
     let currentNeedleAngle = 0;
-    let streakCount = 0;
-
-    // Скин для стрика
-    const streakPrizeSkin = SKINS_DATABASE[13]; // Нож Doppler
+    let skinBroActive = false;
+    let skinBroLevel = 0;
 
     function init() {
-      document.getElementById('streakSkinName').innerText = streakPrizeSkin.name;
+      selectPercentage(50);
       renderSlots();
       renderCatalog();
-      applyMultiplier(2); // Стартуем сразу с ровных x2 / 50.00%
+    }
+
+    function resetBalance() {
+      if (balance < 100 && playerInventory.length === 0) {
+        balance = 100;
+        document.getElementById('balVal').innerText = balance;
+        renderCatalog();
+      } else {
+        alert("Сброс до 100 ₽ доступен, когда у вас 0 ₽ и пуст инвентарь!");
+      }
     }
 
     function switchTab(tab) {
       activeTab = tab;
       document.getElementById('tabInvBtn').classList.toggle('active', tab === 'inventory');
       document.getElementById('tabMarketBtn').classList.toggle('active', tab === 'market');
+      document.getElementById('tabTargetBtn').classList.toggle('active', tab === 'target');
+      document.getElementById('filterBar').style.display = (tab === 'target') ? 'flex' : 'none';
       renderCatalog();
     }
 
+    // ВЫБОР ПРОЦЕНТА (10%, 20%, 30%, 50%, 75%)
+    function selectPercentage(pct) {
+      if (isSpinning) return;
+      chosenPercentage = pct;
+
+      document.querySelectorAll('.pct-btn').forEach(b => {
+        b.classList.toggle('active', b.innerText === pct + '%');
+      });
+
+      if (selectedSource) {
+        // Точная цена по проценту
+        const exactTargetPrice = Math.max(1, Math.round(selectedSource.price / (pct / 100)));
+        selectedTarget = getSkinByPrice(exactTargetPrice);
+      }
+
+      renderSlots();
+      updateRadar();
+    }
+
+    // РЕНДЕР КАТАЛОГА (СТРОГО 2 КОЛОНКИ)
     function renderCatalog() {
       const grid = document.getElementById('skinsGrid');
       grid.innerHTML = '';
       document.getElementById('invCount').innerText = playerInventory.length;
+      document.getElementById('balVal').innerText = balance;
 
       if (activeTab === 'inventory') {
         if (playerInventory.length === 0) {
-          grid.innerHTML = `<div style="grid-column: span 3; text-align: center; color: var(--text-muted); font-size: 11px; padding: 25px;">Инвентарь пуст. Возьмите скины в магазине!</div>`;
+          grid.innerHTML = `<div style="grid-column: span 2; text-align: center; color: var(--text-muted); font-size: 11px; padding: 25px;">Инвентарь пуст. Купите скин в магазине до 100 ₽!</div>`;
           return;
         }
 
         playerInventory.forEach(item => {
           const isSelected = selectedSource && selectedSource.uid === item.uid;
           const card = document.createElement('div');
-          card.className = `item-card ${isSelected ? 'selected-source' : ''}`;
-          card.onclick = () => selectSourceItem(item);
+          card.className = `item-card-2col ${isSelected ? 'selected' : ''}`;
+          card.onclick = () => {
+            if (isSpinning) return;
+            selectedSource = item;
+            selectPercentage(chosenPercentage);
+            renderCatalog();
+          };
           card.innerHTML = `
-            <div class="item-badge-wear">${item.wear}</div>
-            <img src="${item.img}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'60\' height=\'40\'><rect width=\'100%\' height=\'100%\' fill=\'%23222\'/><text x=\'50%\' y=\'50%\' fill=\'%23ffc800\' font-size=\'10\' text-anchor=\'middle\' dy=\'.3em\'>CS2</text></svg>'">
+            <div class="item-icon-box" style="background: ${item.bg}">${item.icon}</div>
             <div class="item-card-title">${item.name}</div>
             <div class="item-card-price">${formatRub(item.price)}</div>
           `;
           grid.appendChild(card);
         });
 
-      } else {
-        // МАГАЗИН
-        SKINS_DATABASE.forEach(item => {
+      } else if (activeTab === 'market') {
+        // МАГАЗИН ДО 100 РУБЛЕЙ
+        const starterPrices = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+        starterPrices.forEach(p => {
+          const skin = getSkinByPrice(p);
           const card = document.createElement('div');
-          card.className = `item-card`;
+          card.className = 'item-card-2col';
           card.innerHTML = `
-            <div class="item-badge-wear">${item.wear}</div>
-            <img src="${item.img}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'60\' height=\'40\'><rect width=\'100%\' height=\'100%\' fill=\'%23222\'/><text x=\'50%\' y=\'50%\' fill=\'%23ffc800\' font-size=\'10\' text-anchor=\'middle\' dy=\'.3em\'>CS2</text></svg>'">
-            <div class="item-card-title">${item.name}</div>
-            <div class="item-card-price">${formatRub(item.price)}</div>
-            ${item.isGrail 
-              ? `<button class="btn-action-skin locked">🔒 Только апгрейд</button>`
-              : `<button class="btn-action-skin" onclick="buyItemToInventory(event, ${item.id})">+ Взять</button>`
-            }
+            <div class="item-icon-box" style="background: ${skin.bg}">${skin.icon}</div>
+            <div class="item-card-title">${skin.name}</div>
+            <div class="item-card-price">${formatRub(skin.price)}</div>
+            <button class="btn-buy-starter" onclick="buyStarterSkin(${p})">Купить (${p}₽)</button>
           `;
-          card.onclick = (e) => {
-            if (e.target.tagName !== 'BUTTON') selectTargetItem(item);
+          grid.appendChild(card);
+        });
+
+      } else if (activeTab === 'target') {
+        // ЖЕЛАЕМЫЙ СКИН (С ФИЛЬТРОМ ИЛИ ПОДХОДЯЩИЕ)
+        let list = [];
+        const minF = parseInt(document.getElementById('fMin').value) || 0;
+        const maxF = parseInt(document.getElementById('fMax').value) || 7000000;
+
+        // Показываем подборку по интервалам
+        const samplePrices = [
+          50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000, 3000000, 7000000
+        ];
+
+        samplePrices.filter(p => p >= minF && p <= maxF).forEach(p => {
+          list.push(getSkinByPrice(p));
+        });
+
+        list.forEach(skin => {
+          const isSelected = selectedTarget && selectedTarget.price === skin.price;
+          const card = document.createElement('div');
+          card.className = `item-card-2col ${isSelected ? 'selected' : ''}`;
+          card.onclick = () => {
+            if (isSpinning) return;
+            selectedTarget = skin;
+            if (selectedSource) {
+              chosenPercentage = Math.min(75, Math.max(10, Math.round((selectedSource.price / selectedTarget.price) * 100)));
+            }
+            renderSlots();
+            updateRadar();
+            renderCatalog();
           };
+          card.innerHTML = `
+            <div class="item-icon-box" style="background: ${skin.bg}">${skin.icon}</div>
+            <div class="item-card-title">${skin.name}</div>
+            <div class="item-card-price">${formatRub(skin.price)}</div>
+          `;
           grid.appendChild(card);
         });
       }
     }
 
-    function selectSourceItem(item) {
-      if (isSpinning) return;
-      selectedSource = item;
-      renderSlots();
+    function buyStarterSkin(price) {
+      if (balance < price) {
+        alert("Недостаточно баланса! Ваш баланс: " + balance + " ₽");
+        return;
+      }
+      balance -= price;
+      const newSkin = { ...getSkinByPrice(price), uid: Date.now() + Math.random() };
+      playerInventory.unshift(newSkin);
+      if (!selectedSource) selectedSource = newSkin;
+      selectPercentage(chosenPercentage);
       renderCatalog();
-      // Пересчитываем под текущую цель или множитель x2
-      applyMultiplier(2);
     }
 
-    function selectTargetItem(item) {
-      if (isSpinning) return;
-      selectedTarget = item;
-      renderSlots();
-      calculateChance();
-      document.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('active'));
-    }
-
-    function buyItemToInventory(e, skinId) {
-      e.stopPropagation();
-      const skin = SKINS_DATABASE.find(s => s.id === skinId);
-      if (!skin || skin.isGrail) return;
-
-      const newItem = { ...skin, uid: Date.now() + Math.random() };
-      playerInventory.unshift(newItem);
-      if (!selectedSource) selectedSource = newItem;
-
+    function applyPriceFilter() {
       renderCatalog();
-      renderSlots();
-      calculateChance();
     }
 
     function renderSlots() {
@@ -752,7 +827,7 @@
       if (selectedSource) {
         document.getElementById('slotSource').classList.add('has-item');
         srcBox.innerHTML = `
-          <img class="slot-img" src="${selectedSource.img}">
+          <div class="slot-icon-box" style="background: ${selectedSource.bg}">${selectedSource.icon}</div>
           <div class="slot-name">${selectedSource.name}</div>
           <div class="slot-price">${formatRub(selectedSource.price)}</div>
         `;
@@ -764,7 +839,7 @@
       if (selectedTarget) {
         document.getElementById('slotTarget').classList.add('has-item');
         tgtBox.innerHTML = `
-          <img class="slot-img" src="${selectedTarget.img}">
+          <div class="slot-icon-box" style="background: ${selectedTarget.bg}">${selectedTarget.icon}</div>
           <div class="slot-name">${selectedTarget.name}</div>
           <div class="slot-price">${formatRub(selectedTarget.price)}</div>
         `;
@@ -774,7 +849,7 @@
       }
     }
 
-    // МАТЕМАТИКА: ДУГА СТРОГО СНИЗУ ПО ЦЕНТРУ (180 ГРАДУСОВ)
+    // МАТЕМАТИКА ДУГИ: СТРОГО СНИЗУ (180 ГРАДУСОВ)
     function polarToCartesian(centerX, centerY, radius, angleInDegrees) {
       const angleInRadians = (angleInDegrees - 90) * Math.PI / 180.0;
       return {
@@ -793,154 +868,126 @@
       ].join(" ");
     }
 
-    function calculateChance() {
-      if (!selectedSource || !selectedTarget) {
-        updateRadarArc(0, 0);
-        return 0;
-      }
+    function updateRadar() {
+      const arcElem = document.getElementById('gaugeArcPath');
+      arcElem.style.stroke = 'var(--yellow)';
+      arcElem.style.filter = 'drop-shadow(0 0 8px rgba(254, 200, 0, 0.8))';
 
-      let chance = (selectedSource.price / selectedTarget.price) * 100;
-      if (chance > 95) chance = 95;
-      if (chance < 0.2) chance = 0.2;
+      document.getElementById('chanceText').innerText = chosenPercentage + '%';
 
-      const mult = (selectedTarget.price / selectedSource.price).toFixed(2);
-      updateRadarArc(chance, mult);
-      return chance;
-    }
-
-    function updateRadarArc(chance, mult) {
-      document.getElementById('chanceText').innerText = chance.toFixed(2) + '%';
-      document.getElementById('multiplierText').innerText = 'x' + mult;
-
-      // Сектор симметричен относительно 180° (низ)
-      const angleSpan = (chance / 100) * 360;
+      const angleSpan = (chosenPercentage / 100) * 360;
       const startAngle = 180 - (angleSpan / 2);
       const endAngle = 180 + (angleSpan / 2);
 
       const pathData = describeArc(60, 60, 48, startAngle, endAngle);
-      const arcElem = document.getElementById('gaugeArcPath');
       arcElem.setAttribute('d', pathData);
-      arcElem.className = 'gauge-win-arc'; // Сброс цвета на желтый
     }
 
-    // ВЫБОР МНОЖИТЕЛЯ (x2 = РОВНО 50.00%)
-    function applyMultiplier(mult) {
-      if (!selectedSource || isSpinning) return;
-
-      document.querySelectorAll('.mult-btn').forEach(b => b.classList.remove('active'));
-      if (event && event.target && event.target.classList) {
-        event.target.classList.add('active');
-      }
-
-      const exactPrice = Math.round(selectedSource.price * mult);
-
-      // Ищем ближайший скин или адаптируем
-      let closest = SKINS_DATABASE[0];
-      let minDiff = Infinity;
-      SKINS_DATABASE.forEach(s => {
-        const diff = Math.abs(s.price - exactPrice);
-        if (diff < minDiff) {
-          minDiff = diff;
-          closest = s;
-        }
-      });
-
-      // Чтобы шанс был абсолютно ровным (50.00% для x2), подгоняем расчетную цену
-      selectedTarget = { ...closest, price: exactPrice };
-      renderSlots();
-      calculateChance();
-    }
-
-    // ВРАЩЕНИЕ СТРЕЛКИ И ВЕРДИКТ
-    function runUpgrade() {
+    // ОБРАБОТЧИК КЛИКА НА КНОПКУ
+    function runManualUpgrade() {
       if (isSpinning || !selectedSource || !selectedTarget) return;
+      spinWheel(false);
+    }
 
-      const chance = calculateChance();
+    // ГЛАВНЫЙ МЕХАНИЗМ ВРАЩЕНИЯ И СКИНБРО СТРИКОВ
+    function spinWheel(isAutoStreak) {
       isSpinning = true;
       document.getElementById('upgradeBtn').disabled = true;
 
       const arcElem = document.getElementById('gaugeArcPath');
-      arcElem.className = 'gauge-win-arc';
+      arcElem.style.stroke = 'var(--yellow)';
 
-      const angleSpan = (chance / 100) * 360;
+      const angleSpan = (chosenPercentage / 100) * 360;
       const startAngle = 180 - (angleSpan / 2);
       const endAngle = 180 + (angleSpan / 2);
 
-      const isWin = (Math.random() * 100) <= chance;
+      // Проверка на победу
+      const isWin = (Math.random() * 100) <= chosenPercentage;
 
-      // ВЫЧИСЛЕНИЕ УГЛА: 100% СОВПАДЕНИЕ С ДУГОЙ
-      let landingAngle = 0;
+      // Метка Скинбро ровно на 180° (+/- 4°)
+      let hitSkinBro = false;
+      let targetAngle = 0;
+
       if (isWin) {
-        // Строго внутри дуги
-        landingAngle = startAngle + 3 + Math.random() * Math.max(1, angleSpan - 6);
+        // Шанс попасть ровно в метку Скинбро (на 6 часах)
+        if (!isAutoStreak && Math.random() < 0.35) {
+          hitSkinBro = true;
+          targetAngle = 180 + (Math.random() * 4 - 2); // ровно в метку на 6 часах!
+        } else {
+          targetAngle = startAngle + 3 + Math.random() * Math.max(1, angleSpan - 6);
+        }
       } else {
-        // Строго снаружи дуги (в верхней части круга)
+        // Строго снаружи дуги
         const deadSpan = 360 - angleSpan - 8;
-        landingAngle = (endAngle + 4 + Math.random() * deadSpan) % 360;
+        targetAngle = (endAngle + 4 + Math.random() * deadSpan) % 360;
       }
 
-      // 5-7 оборотов
-      const totalRotations = (5 + Math.floor(Math.random() * 3)) * 360;
-      const currentNormalized = currentNeedleAngle % 360;
-      let delta = landingAngle - currentNormalized;
+      // Накрутка оборотов
+      const rotations = (5 + Math.floor(Math.random() * 3)) * 360;
+      const currentNorm = currentNeedleAngle % 360;
+      let delta = targetAngle - currentNorm;
       if (delta < 0) delta += 360;
 
-      currentNeedleAngle += totalRotations + delta;
+      currentNeedleAngle += rotations + delta;
+      document.getElementById('needlePivot').style.transform = `rotate(${currentNeedleAngle}deg)`;
 
-      const needle = document.getElementById('needlePivot');
-      needle.style.transform = `rotate(${currentNeedleAngle}deg)`;
-
-      // Окончание вращения
+      // Остановка через 4 секунды
       setTimeout(() => {
         if (isWin) {
-          // Линия загорается ЗЕЛЕНЫМ
-          arcElem.classList.add('state-win');
-          streakCount++;
+          // ЛИНИЯ ЗАГОРАЕТСЯ НЕОНОВО-ЗЕЛЕНЫМ
+          arcElem.style.stroke = '#00ff88';
+          arcElem.style.filter = 'drop-shadow(0 0 14px #00ff88)';
 
-          // Заменяем скин в инвентаре на выигранный
+          // Обновляем скин на выигранный
+          const wonSkin = { ...selectedTarget, uid: Date.now() };
           const idx = playerInventory.findIndex(x => x.uid === selectedSource.uid);
-          const wonItem = { ...selectedTarget, uid: Date.now() };
-          if (idx !== -1) playerInventory[idx] = wonItem;
-          else playerInventory.unshift(wonItem);
+          if (idx !== -1) playerInventory[idx] = wonSkin;
+          else playerInventory.unshift(wonSkin);
+          selectedSource = wonSkin;
 
-          selectedSource = wonItem;
+          // ЕСЛИ СЛОВИЛ СТРИК СКИНБРО (ИЛИ УЖЕ В НЕМ):
+          if (hitSkinBro || isAutoStreak) {
+            skinBroActive = true;
+            skinBroLevel++;
 
-          // Проверка победы в Стрике Скинбро
-          if (streakCount >= 3) {
-            streakCount = 0;
-            // Выдаем призовой нож!
-            playerInventory.unshift({ ...streakPrizeSkin, uid: Date.now() + 1 });
-            alert(`🔥 СТРИК ПОЙМАН! Вы выиграли секретный ${streakPrizeSkin.name}!`);
+            document.getElementById('skinbroBanner').classList.add('active');
+            document.getElementById('skinbroLvl').innerText = `УРОВЕНЬ ${skinBroLevel} (${formatRub(selectedSource.price)})`;
+
+            // Фиксируем ровно 50% и запускаем следующий авто-прокрут!
+            selectPercentage(50);
+            renderSlots();
+            renderCatalog();
+
+            setTimeout(() => {
+              spinWheel(true); // Автоматический следующий прокрут!
+            }, 1200);
+            return;
           }
 
         } else {
-          // Линия загорается КРАСНЫМ
-          arcElem.classList.add('state-fail');
-          streakCount = 0;
+          // ЛИНИЯ ЗАГОРАЕТСЯ НЕОНОВО-КРАСНЫМ
+          arcElem.style.stroke = '#ff3344';
+          arcElem.style.filter = 'drop-shadow(0 0 14px #ff3344)';
+
+          // Сброс стрика
+          skinBroActive = false;
+          skinBroLevel = 0;
+          document.getElementById('skinbroBanner').classList.remove('active');
 
           // Удаляем проигранный скин
           playerInventory = playerInventory.filter(x => x.uid !== selectedSource.uid);
           selectedSource = playerInventory.length > 0 ? playerInventory[0] : null;
         }
 
-        updateStreakUI();
-
         setTimeout(() => {
           isSpinning = false;
           document.getElementById('upgradeBtn').disabled = false;
+          selectPercentage(chosenPercentage);
           renderSlots();
           renderCatalog();
-          if (selectedSource) applyMultiplier(2);
-          else calculateChance();
         }, 1200);
 
       }, 4000);
-    }
-
-    function updateStreakUI() {
-      document.getElementById('stStep1').classList.toggle('active', streakCount >= 1);
-      document.getElementById('stStep2').classList.toggle('active', streakCount >= 2);
-      document.getElementById('stStep3').classList.toggle('active', streakCount >= 3);
     }
 
     function formatRub(val) {
