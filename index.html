@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CS2 Upgrader Mini App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000000;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --accent: #00f2fe;
+            --success: #00ff88;
+            --fail: #ff4b2b;
+            --gold: #ffcc00;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background: var(--bg);
+            color: #fff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Top Bar */
+        .header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            z-index: 10;
+        }
+
+        .stat-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 10px 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-label { font-size: 10px; color: rgba(255,255,255,0.5); text-transform: uppercase; }
+        .stat-value { font-size: 16px; font-weight: 800; color: var(--accent); }
+
+        /* Streak Counter */
+        .streak-box {
+            position: absolute;
+            top: 100px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        .streak-count { font-size: 40px; font-weight: 900; text-shadow: 0 0 20px var(--gold); color: var(--gold); }
+        .streak-label { font-size: 12px; opacity: 0.7; letter-spacing: 2px; }
+
+        /* UPGRADER WHEEL */
+        .wheel-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .wheel-outer {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(var(--success) 0deg, var(--success) 0deg, #111 0deg);
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1);
+        }
+
+        .wheel-inner {
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            background: var(--bg);
+            border-radius: 50%;
+            top: 5%; left: 5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .chance-text { font-size: 32px; font-weight: 900; }
+
+        .arrow {
+            position: absolute;
+            top: -10px;
+            width: 4px;
+            height: 40px;
+            background: #fff;
+            box-shadow: 0 0 15px #fff;
+            border-radius: 2px;
+            z-index: 5;
+        }
+
+        /* Skin Selection */
+        .skins-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: auto;
+            margin-bottom: 20px;
+        }
+
+        .skin-slot {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .skin-slot.active { border-color: var(--accent); background: rgba(0, 242, 254, 0.05); }
+
+        .skin-img { width: 80px; height: 60px; object-fit: contain; margin-bottom: 10px; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5)); }
+        .skin-name { font-size: 12px; font-weight: 600; opacity: 0.8; height: 34px; overflow: hidden; }
+        .skin-price { font-size: 14px; font-weight: 800; color: var(--success); margin-top: 5px; }
+
+        /* Main Action Button */
+        .upgrade-btn {
+            width: 100%;
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 20px;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255,255,255,0.2);
+            transition: 0.3s;
+        }
+
+        .upgrade-btn:active { transform: scale(0.95); }
+        .upgrade-btn:disabled { opacity: 0.5; filter: grayscale(1); }
+
+        /* Liquid Glows */
+        .glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            filter: blur(120px);
+            opacity: 0.15;
+            border-radius: 50%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Result Modal */
+        #resultToast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 50px;
+            font-weight: 900;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #resultToast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    </style>
+</head>
+<body>
+
+    <div class="glow" style="top: -100px; left: -100px;"></div>
+    <div class="glow" style="bottom: -100px; right: -100px; background: #9b51e0;"></div>
+
+    <div id="resultToast">WIN</div>
+
+    <div class="app">
+        <div class="header">
+            <div class="stat-card">
+                <div class="stat-label">Баланс</div>
+                <div class="stat-value">∞ $</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Инвентарь</div>
+                <div class="stat-value" id="invValue">0 $</div>
+            </div>
+        </div>
+
+        <div class="streak-box" id="streakContainer" style="opacity: 0;">
+            <div class="streak-count" id="streakNum">0</div>
+            <div class="streak-label">STREAK</div>
+        </div>
+
+        <div class="wheel-container">
+            <div class="arrow"></div>
+            <div class="wheel-outer" id="wheel"></div>
+            <div class="wheel-inner">
+                <div class="stat-label">Шанс</div>
+                <div class="chance-text" id="chanceVal">0%</div>
+            </div>
+        </div>
+
+        <div class="skins-grid">
+            <div class="skin-slot" onclick="openPicker('from')">
+                <div class="stat-label">Твой скин</div>
+                <img id="skinFromImg" class="skin-img" src="https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjx2jJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuR946t0Vaw-0VqYm7wLY-QJgVqYV7W_wK6ye_u08S6u56bm3Vguygh4S3cgVXp1it_vbi8">
+                <div class="skin-name" id="skinFromName">AK-47 | Slate</div>
+                <div class="skin-price" id="skinFromPrice">2.50 $</div>
+            </div>
+            <div class="skin-slot active" onclick="openPicker('to')">
+                <div class="stat-label">Цель</div>
+                <img id="skinToImg" class="skin-img" src="https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjx2jJemkV08ykm460m_7zO6-fzj9V7cEojOqS9I_00ALt_0o4ajv1cI-RI1A5M1_Q_gXvyerq1pS_v5vAnHFnuyJ0-z3cyxm-n1gSOWE7mS24">
+                <div class="skin-name" id="skinToName">AK-47 | Redline</div>
+                <div class="skin-price" id="skinToPrice">25.00 $</div>
+            </div>
+        </div>
+
+        <button class="upgrade-btn" id="upgradeBtn" onclick="startUpgrade()">Upgrade</button>
+    </div>
+
+    <script>
+        const skins = [
+            { name: "AK-47 | Slate", price: 2.5, img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjx2jJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuR946t0Vaw-0VqYm7wLY-QJgVqYV7W_wK6ye_u08S6u56bm3Vguygh4S3cgVXp1it_vbi8" },
+            { name: "AK-47 | Redline", price: 25, img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjx2jJemkV08ykm460m_7zO6-fzj9V7cEojOqS9I_00ALt_0o4ajv1cI-RI1A5M1_Q_gXvyerq1pS_v5vAnHFnuyJ0-z3cyxm-n1gSOWE7mS24" },
+            { name: "AWP | Asiimov", price: 120, img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJD_9W7m5a0mvLwOq7c2G9X7pYm3L-Y99SgjQO3_0ZqYm_ycNCVclA3aF6Fq1S7xe_v05S-7svMmnRms3Vw4X_D30vgY_p6_fM" },
+            { name: "M4A4 | Howl", price: 5500, img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhjx2jJemkV09_5lpKKqPrxN7LEmyVQ7MEpiLuR946t0Vaw-0VqYm7wLY-QJgVqYV7W_wK6ye_u08S6u56bm3Vguygh4S3cgVXp1it_vbi8" },
+            { name: "AWP | Dragon Lore", price: 12000, img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAZt7PLfYQJS5OOinJ64m_LgP77uun9v5fF3miat8In3jVfkr0A4ZmmgcY-VJwA_YljS8gPrxL_o05S8u5_OznVmv3In-z-DyPAnNfE7" },
+            { name: "Butterfly | Gamma Doppler", price: 2800, img: "https://community.cloudflare.steamstatic.com/economy/image/-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbSsLQJf1fLEcjVL_8ykm460m_7zO6-fkDgBsZdyi-uXoo_xjVft80ZlZW7yIoaSdVA2YV7W_1C2yeu715Tqup_InHZkuyYj-z-DyFmE-w7h" }
+        ];
+
+        let currentFrom = skins[0];
+        let currentTo = skins[1];
+        let streak = 0;
+        let invTotal = 0;
+        let isRolling = false;
+
+        function updateUI() {
+            document.getElementById('skinFromName').innerText = currentFrom.name;
+            document.getElementById('skinFromPrice').innerText = currentFrom.price.toFixed(2) + " $";
+            document.getElementById('skinFromImg').src = currentFrom.img;
+
+            document.getElementById('skinToName').innerText = currentTo.name;
+            document.getElementById('skinToPrice').innerText = currentTo.price.toFixed(2) + " $";
+            document.getElementById('skinToImg').src = currentTo.img;
+
+            let chance = (currentFrom.price / currentTo.price) * 100;
+            if (chance > 95) chance = 95;
+            
+            document.getElementById('chanceVal').innerText = chance.toFixed(1) + "%";
+            
+            const deg = (chance / 100) * 360;
+            document.getElementById('wheel').style.background = `conic-gradient(var(--success) 0deg, var(--success) ${deg}deg, #111 ${deg}deg)`;
+        }
+
+        function openPicker(type) {
+            if (isRolling) return;
+            const randomSkin = skins[Math.floor(Math.random() * skins.length)];
+            if (type === 'from') currentFrom = randomSkin;
+            else currentTo = randomSkin;
+            updateUI();
+        }
+
+        function startUpgrade() {
+            if (isRolling) return;
+            
+            const chance = (currentFrom.price / currentTo.price) * 100;
+            const winDeg = (chance / 100) * 360;
+            
+            isRolling = true;
+            document.getElementById('upgradeBtn').disabled = true;
+            
+            const wheel = document.getElementById('wheel');
+            const randomSpins = 5 + Math.floor(Math.random() * 5);
+            const finalDeg = randomSpins * 360 + Math.floor(Math.random() * 360);
+            
+            wheel.style.transform = `rotate(-${finalDeg}deg)`;
+
+            setTimeout(() => {
+                const normalizedDeg = finalDeg % 360;
+                const toast = document.getElementById('resultToast');
+                
+                if (normalizedDeg <= winDeg) {
+                    // WIN
+                    streak++;
+                    invTotal += currentTo.price;
+                    toast.innerText = "WIN";
+                    toast.style.color = "var(--success)";
+                    currentFrom = currentTo; // Скин заменяется на выигранный
+                } else {
+                    // FAIL
+                    streak = 0;
+                    toast.innerText = "FAIL";
+                    toast.style.color = "var(--fail)";
+                    currentFrom = skins[0]; // Сбрасываем на дефолтный при проигрыше
+                }
+
+                toast.classList.add('show');
+                updateStreakUI();
+                document.getElementById('invValue').innerText = invTotal.toFixed(2) + " $";
+
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                    wheel.style.transition = 'none';
+                    wheel.style.transform = `rotate(-${normalizedDeg}deg)`;
+                    setTimeout(() => {
+                        wheel.style.transition = 'transform 4s cubic-bezier(0.15, 0, 0.15, 1)';
+                        isRolling = false;
+                        document.getElementById('upgradeBtn').disabled = false;
+                        updateUI();
+                    }, 50);
+                }, 1500);
+
+            }, 4000);
+        }
+
+        function updateStreakUI() {
+            const container = document.getElementById('streakContainer');
+            const num = document.getElementById('streakNum');
+            if (streak > 0) {
+                container.style.opacity = "1";
+                num.innerText = streak;
+                container.style.transform = "scale(1.2)";
+                setTimeout(() => container.style.transform = "scale(1)", 200);
+            } else {
+                container.style.opacity = "0";
+            }
+        }
+
+        updateUI();
+    </script>
+</body>
+</html>
