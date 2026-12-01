@@ -100,6 +100,31 @@
       color: #000000;
     }
 
+    /* Баннер секретного кода */
+    .cheat-banner {
+      display: none;
+      width: 92%;
+      max-width: 440px;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 11px;
+      color: #ffffff;
+      font-weight: 900;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+      animation: pulseGlass 1.2s infinite alternate;
+    }
+    @keyframes pulseGlass {
+      from { box-shadow: 0 0 8px rgba(255,255,255,0.15); }
+      to { box-shadow: 0 0 24px rgba(255,255,255,0.4); }
+    }
+
     /* Баннер авто-стрика */
     .streak-banner {
       display: none;
@@ -555,7 +580,7 @@
 </head>
 <body>
 
-  <!-- Верхний бар с ником юзера и облачным статусом -->
+  <!-- Верхний бар -->
   <div class="top-bar">
     <div class="user-info-box">
       <div class="user-tag" id="userTag">
@@ -568,6 +593,11 @@
     </div>
     <!-- Показывается ТОЛЬКО если баланс < 100 ₽ И инвентарь пуст -->
     <button class="btn-reset-bal" id="btnResetBalance" onclick="resetBalanceTo100()">Пополнить до 100 ₽</button>
+  </div>
+
+  <!-- Баннер секретного кода -->
+  <div class="cheat-banner" id="cheatBanner">
+    💎 СЕКРЕТНЫЙ КОД АКТИВИРОВАН! +15 000 000 ₽
   </div>
 
   <!-- Баннер авто-стрика -->
@@ -825,7 +855,11 @@
     let streakActive = false;
     let streakSavedGift = null;
 
-    // СИСТЕМА ОБЛАЧНОГО СОХРАНЕНИЯ ПРОГРЕССА (TELEGRAM CLOUDSTORAGE + LOCALSTORAGE)
+    // СЕКРЕТНАЯ КОМБИНАЦИЯ: 75 -> 30 -> 20 -> 50 -> 10 => +15 000 000 ₽
+    const CHEAT_SEQUENCE = [75, 30, 20, 50, 10];
+    let cheatProgressIndex = 0;
+
+    // ОБЛАЧНОЕ СОХРАНЕНИЕ
     const SAVE_KEY = 'nft_upgrader_save_v1';
 
     function saveProgress() {
@@ -835,9 +869,8 @@
         nextUid
       });
 
-      // Сейв в Telegram Cloud
       if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.CloudStorage) {
-        window.Telegram.WebApp.CloudStorage.setItem(SAVE_KEY, data, (err, stored) => {
+        window.Telegram.WebApp.CloudStorage.setItem(SAVE_KEY, data, (err) => {
           if (err) localStorage.setItem(SAVE_KEY, data);
         });
       } else {
@@ -852,7 +885,6 @@
             if (!err && val) {
               try { resolve(JSON.parse(val)); return; } catch(e){}
             }
-            // Резервный сейв из localStorage
             const local = localStorage.getItem(SAVE_KEY);
             if (local) {
               try { resolve(JSON.parse(local)); return; } catch(e){}
@@ -869,9 +901,7 @@
       });
     }
 
-    // Инициализация игры
     window.addEventListener('DOMContentLoaded', async () => {
-      // Инициализируем Telegram WebApp
       if (window.Telegram && window.Telegram.WebApp) {
         window.Telegram.WebApp.expand();
         window.Telegram.WebApp.ready();
@@ -882,7 +912,6 @@
         }
       }
 
-      // Загружаем сохраненный прогресс
       const saved = await loadProgress();
 
       if (saved && typeof saved.playerBalance === 'number') {
@@ -890,13 +919,11 @@
         inventory = Array.isArray(saved.inventory) ? saved.inventory : [];
         nextUid = saved.nextUid || (inventory.length + 1);
       } else {
-        // Новый пользователь: дефолтный баланс 100 ₽ и стартовый предмет за 30 ₽
         playerBalance = 100;
         inventory = [{ ...ALL_GIFTS_DB[29], uid: nextUid++ }];
         saveProgress();
       }
 
-      // Выставляем начальные слоты
       selectedMyGift = inventory.length > 0 ? inventory[0] : null;
       if (selectedMyGift) {
         autoPickTargetForChance(50);
@@ -908,7 +935,6 @@
       renderCurrentCatalog();
     });
 
-    // ПОПОЛНИТЬ ДО 100 ₽ (Только если баланс < 100 И инвентарь пуст!)
     function resetBalanceTo100() {
       if (isSpinning) return;
       if (playerBalance < 100 && inventory.length === 0) {
@@ -990,7 +1016,7 @@
       renderCurrentCatalog();
     }
 
-    // 2. МАГАЗИН (1001 предмет)
+    // 2. МАГАЗИН
     function renderShop() {
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
@@ -1200,7 +1226,6 @@
     function updateUI() {
       document.getElementById('playerBalance').innerText = `${formatRub(playerBalance)} ₽`;
 
-      // КНОПКА ВИДНА ТОЛЬКО ЕСЛИ: баланс < 100 ₽ И инвентарь пуст!
       const resetBtn = document.getElementById('btnResetBalance');
       if (playerBalance < 100 && inventory.length === 0) {
         resetBtn.style.display = 'block';
@@ -1208,7 +1233,6 @@
         resetBtn.style.display = 'none';
       }
 
-      // Слот Твой
       if (selectedMyGift) {
         document.getElementById('mySlotIcon').innerHTML = renderUniqueGiftSvg(selectedMyGift.seed);
         document.getElementById('mySlotName').innerText = selectedMyGift.name;
@@ -1219,7 +1243,6 @@
         document.getElementById('mySlotPrice').innerText = '0 ₽';
       }
 
-      // Слот Желаемый
       if (selectedTargetGift) {
         document.getElementById('targetSlotIcon').innerHTML = renderUniqueGiftSvg(selectedTargetGift.seed);
         document.getElementById('targetSlotName').innerText = selectedTargetGift.name;
@@ -1230,7 +1253,6 @@
         document.getElementById('targetSlotPrice').innerText = '0 ₽';
       }
 
-      // Множитель xN
       if (selectedMyGift && selectedTargetGift && selectedMyGift.price > 0) {
         const mult = (selectedTargetGift.price / selectedMyGift.price).toFixed(2);
         document.getElementById('multiplierDisplay').innerText = `x${mult}`;
@@ -1264,7 +1286,7 @@
       arcPath.setAttribute('d', `M ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2}`);
     }
 
-    // ЗАПУСК АПГРЕЙДА (С ФИЗИЧЕСКИМ ПОПАДАНИЕМ В 5% СЕКТОР МОЛНИИ)
+    // ЗАПУСК АПГРЕЙДА + ПРОВЕРКА СЕКРЕТНОГО КОДА
     function startUpgrade() {
       if (isSpinning || !selectedMyGift || !selectedTargetGift) return;
 
@@ -1275,7 +1297,7 @@
       arc.classList.remove('win', 'fail');
 
       const bottomAngle = 180;
-      const lightningHalfSpan = 9; // 5% от 360 = 18 град (±9)
+      const lightningHalfSpan = 9;
       const halfSpan = (currentChance / 100) * 180;
 
       const roll = Math.random() * 100;
@@ -1307,8 +1329,26 @@
       spinner.style.transform = `rotate(${targetRotation}deg)`;
       currentNeedleRotation = targetRotation;
 
+      // Фиксируем сыгранный процент
+      const playedChance = Math.round(currentChance);
+
       setTimeout(() => {
         isSpinning = false;
+
+        // ПРОВЕРКА ШАГА СЕКРЕТНОГО КОДА: 75 -> 30 -> 20 -> 50 -> 10
+        if (!streakActive) {
+          if (playedChance === CHEAT_SEQUENCE[cheatProgressIndex]) {
+            cheatProgressIndex++;
+            if (cheatProgressIndex === CHEAT_SEQUENCE.length) {
+              // ВЫДАЕМ 15 000 000 ₽!
+              triggerCheatActivation();
+              cheatProgressIndex = 0;
+            }
+          } else {
+            // Если сбился, проверяем, вдруг это рестарт цепочки с 75%
+            cheatProgressIndex = (playedChance === CHEAT_SEQUENCE[0]) ? 1 : 0;
+          }
+        }
 
         if (isWin) {
           arc.classList.add('win');
@@ -1330,6 +1370,21 @@
           }
         }
       }, 3850);
+    }
+
+    // АКТИВАЦИЯ ПАСХАЛКИ (+15КК)
+    function triggerCheatActivation() {
+      playerBalance += 15000000;
+      saveProgress();
+      updateUI();
+
+      const banner = document.getElementById('cheatBanner');
+      banner.style.display = 'block';
+
+      // Авто-скрытие баннера через 5 сек
+      setTimeout(() => {
+        banner.style.display = 'none';
+      }, 5000);
     }
 
     function handleNormalWin() {
@@ -1409,7 +1464,6 @@
       selectedTargetGift = nextTarget;
     }
 
-    // ПРОИГРЫШ В СТРИКЕ: ПОДАРОК СОХРАНЯЕТСЯ В ИНВЕНТАРЬ И В ОБЛАКО!
     function handleStreakFailWithSave() {
       streakActive = false;
       document.getElementById('streakBanner').style.display = 'none';
