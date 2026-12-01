@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Telegram NFT Gifts Upgrader</title>
+  <title>Liquid Glass NFT Upgrader</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * {
@@ -15,8 +15,8 @@
     }
 
     body {
-      background-color: #08090c;
-      color: #e6e8ec;
+      background-color: #000000;
+      color: #f1f3f5;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
       display: flex;
@@ -24,18 +24,21 @@
       align-items: center;
       padding-bottom: 35px;
       overflow-x: hidden;
+      background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.03) 0%, transparent 65%);
     }
 
-    /* Верхняя панель баланса */
+    /* Верхний бар Liquid Glass */
     .top-bar {
       width: 100%;
       max-width: 480px;
-      padding: 12px 16px;
+      padding: 14px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #0f1117;
-      border-bottom: 1px solid #1a1e28;
+      background: rgba(14, 14, 18, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -49,36 +52,37 @@
 
     .balance-label {
       font-size: 11px;
-      color: #8b92a0;
+      color: #718096;
       text-transform: uppercase;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.8px;
     }
 
     .balance-val {
       font-size: 18px;
       font-weight: 900;
-      color: #00f0ff;
-      text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
     }
 
-    /* Кнопка сброса (видна ТОЛЬКО если баланс < 100 ₽) */
+    /* Кнопка сброса (видна ТОЛЬКО если баланс < 100 ₽ И инвентарь пуст) */
     .btn-reset-bal {
       display: none;
-      background: #161b24;
-      border: 1px solid #00e676;
-      color: #00e676;
-      padding: 6px 12px;
-      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 7px 12px;
+      border-radius: 10px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
+      backdrop-filter: blur(10px);
       transition: all 0.2s;
     }
     .btn-reset-bal:active {
       transform: scale(0.95);
-      background: #00e676;
-      color: #000;
+      background: #ffffff;
+      color: #000000;
     }
 
     /* Баннер авто-стрика */
@@ -87,24 +91,25 @@
       width: 92%;
       max-width: 440px;
       margin-top: 10px;
-      background: linear-gradient(90deg, rgba(0,230,118,0.25), rgba(0,230,118,0.05));
+      background: rgba(0, 230, 118, 0.08);
       border: 1px solid #00e676;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 11px;
       color: #00e676;
-      font-weight: 800;
+      font-weight: 900;
       text-align: center;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.8px;
+      box-shadow: 0 0 20px rgba(0, 230, 118, 0.2);
       animation: pulseStreak 1.2s infinite alternate;
     }
     @keyframes pulseStreak {
-      from { box-shadow: 0 0 5px rgba(0,230,118,0.3); }
-      to { box-shadow: 0 0 16px rgba(0,230,118,0.75); }
+      from { box-shadow: 0 0 6px rgba(0,230,118,0.25); }
+      to { box-shadow: 0 0 18px rgba(0,230,118,0.6); }
     }
 
-    /* Блок выбранных подарков (VS) */
+    /* Карточки слотов VS */
     .versus-container {
       width: 100%;
       max-width: 440px;
@@ -117,23 +122,25 @@
 
     .slot-card {
       flex: 1;
-      background: #11141c;
-      border: 1px solid #1f2533;
-      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
       padding: 10px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: 130px;
+      min-height: 135px;
       justify-content: center;
-      position: relative;
+      backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.06);
     }
 
     .slot-title {
-      font-size: 10px;
+      font-size: 9px;
       color: #718096;
       text-transform: uppercase;
       font-weight: 800;
+      letter-spacing: 0.5px;
       margin-bottom: 4px;
     }
 
@@ -148,13 +155,14 @@
     .slot-icon-wrap svg {
       width: 100%;
       height: 100%;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8));
     }
 
     .slot-name {
       font-size: 11px;
       font-weight: 700;
       text-align: center;
-      color: #fff;
+      color: #ffffff;
       max-width: 130px;
       white-space: nowrap;
       overflow: hidden;
@@ -164,23 +172,23 @@
     .slot-price {
       font-size: 12px;
       font-weight: 900;
-      color: #ffb703;
+      color: #a0aec0;
       margin-top: 2px;
     }
 
     .vs-divider {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
       color: #4a5568;
       font-style: italic;
     }
 
-    /* КОЛЕСО АПГРЕЙДА */
+    /* КРУГ АПГРЕЙДА */
     .wheel-section {
       position: relative;
       width: 270px;
       height: 270px;
-      margin: 2px auto;
+      margin: 4px auto;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -193,20 +201,21 @@
 
     .gauge-bg {
       fill: none;
-      stroke: #141720;
+      stroke: rgba(255, 255, 255, 0.05);
       stroke-width: 16;
     }
 
-    /* Активная дуга внизу (на 6 часов) */
+    /* Активная дуга (монохромное матовое стекло в дефолте) */
     .gauge-arc {
       fill: none;
-      stroke: #ffaa00;
+      stroke: #ffffff;
       stroke-width: 16;
       stroke-linecap: round;
       transition: stroke 0.3s ease, filter 0.3s ease;
-      filter: drop-shadow(0 0 10px rgba(255, 170, 0, 0.45));
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));
     }
 
+    /* ИСХОДЫ: ТОЛЬКО ЗДЕСЬ ПОЯВЛЯЕТСЯ ЦВЕТ */
     .gauge-arc.win {
       stroke: #00e676 !important;
       filter: drop-shadow(0 0 20px rgba(0, 230, 118, 0.95)) !important;
@@ -216,29 +225,30 @@
       filter: drop-shadow(0 0 20px rgba(255, 23, 68, 0.95)) !important;
     }
 
-    /* Молния СкинБро (на 6 часов внизу) */
-    .lightning-badge {
+    /* Метка сектора Молнии 5% на 6 часах */
+    .lightning-sector-mark {
       position: absolute;
-      bottom: 6px;
+      bottom: 8px;
       left: 50%;
       transform: translateX(-50%);
-      width: 26px;
-      height: 26px;
-      background: #00e676;
+      width: 24px;
+      height: 24px;
+      background: rgba(0, 230, 118, 0.15);
+      border: 1px solid #00e676;
       border-radius: 7px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 12px rgba(0, 230, 118, 0.7);
+      box-shadow: 0 0 10px rgba(0, 230, 118, 0.4);
       z-index: 5;
     }
-    .lightning-badge svg {
-      width: 16px;
-      height: 16px;
-      fill: #061e12;
+    .lightning-sector-mark svg {
+      width: 14px;
+      height: 14px;
+      fill: #00e676;
     }
 
-    /* Неоново-голубая стрелка */
+    /* Монохромная стрелка из матового хрома */
     .needle-container {
       position: absolute;
       width: 100%;
@@ -256,7 +266,7 @@
       overflow: visible;
     }
 
-    /* Инфо по центру круга */
+    /* Инфо по центру */
     .wheel-center-info {
       position: absolute;
       display: flex;
@@ -272,17 +282,17 @@
       font-weight: 900;
       color: #ffffff;
       letter-spacing: -0.5px;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.85);
+      text-shadow: 0 2px 14px rgba(0,0,0,0.9);
     }
 
     .chance-multiplier {
       font-size: 13px;
       font-weight: 800;
-      color: #00f0ff;
+      color: #a0aec0;
       margin-top: -2px;
     }
 
-    /* Кнопки процентов */
+    /* Кнопки процентов Liquid Glass */
     .pct-selector {
       width: 100%;
       max-width: 440px;
@@ -294,24 +304,25 @@
 
     .btn-pct {
       flex: 1;
-      background: #12151e;
-      border: 1px solid #232938;
-      border-radius: 8px;
-      padding: 8px 0;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 9px 0;
       font-size: 12px;
       font-weight: 800;
-      color: #8b92a0;
+      color: #718096;
       cursor: pointer;
-      transition: all 0.15s;
+      backdrop-filter: blur(10px);
+      transition: all 0.2s;
     }
     .btn-pct.active {
-      background: #00f0ff;
-      border-color: #00f0ff;
-      color: #08090c;
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.2);
     }
 
-    /* Кнопка апгрейда */
+    /* Главная кнопка */
     .action-btn-wrapper {
       width: 100%;
       max-width: 440px;
@@ -320,21 +331,21 @@
 
     .btn-upgrade {
       width: 100%;
-      background: linear-gradient(180deg, #00f0ff 0%, #00a8ff 100%);
+      background: #ffffff;
       border: none;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 14px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 900;
-      color: #06101c;
+      color: #000000;
       text-transform: uppercase;
       letter-spacing: 1px;
       cursor: pointer;
-      box-shadow: 0 4px 18px rgba(0, 200, 255, 0.35);
+      box-shadow: 0 4px 20px rgba(255, 255, 255, 0.18);
       transition: all 0.2s;
     }
     .btn-upgrade:disabled {
-      background: #1a1e28;
+      background: rgba(255, 255, 255, 0.04);
       color: #4a5568;
       box-shadow: none;
       cursor: not-allowed;
@@ -345,7 +356,7 @@
       width: 100%;
       max-width: 440px;
       display: flex;
-      border-bottom: 1px solid #1a1f2c;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       margin-top: 8px;
       padding: 0 16px;
     }
@@ -363,7 +374,7 @@
       position: relative;
     }
     .tab-btn.active {
-      color: #00f0ff;
+      color: #ffffff;
     }
     .tab-btn.active::after {
       content: "";
@@ -372,11 +383,11 @@
       left: 10%;
       width: 80%;
       height: 2px;
-      background: #00f0ff;
+      background: #ffffff;
       border-radius: 2px;
     }
 
-    /* Фильтр цены */
+    /* Фильтр цен */
     .filter-price-box {
       width: 100%;
       max-width: 440px;
@@ -388,20 +399,20 @@
 
     .filter-input {
       flex: 1;
-      background: #10131a;
-      border: 1px solid #232938;
-      border-radius: 8px;
-      color: #fff;
-      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      color: #ffffff;
+      padding: 8px 12px;
       font-size: 12px;
       font-weight: 700;
       outline: none;
     }
     .filter-input:focus {
-      border-color: #00f0ff;
+      border-color: rgba(255, 255, 255, 0.35);
     }
 
-    /* СЕТКА ПОДАРКОВ (СТРОГО 2 КОЛОНКИ) */
+    /* СЕТКА ПОДАРКОВ (СТРОГО 2 В РЯД) */
     .catalog-grid {
       width: 100%;
       max-width: 440px;
@@ -412,37 +423,30 @@
     }
 
     .gift-card {
-      background: #11141c;
-      border: 1px solid #1f2533;
-      border-radius: 14px;
-      padding: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 12px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       cursor: pointer;
       position: relative;
       overflow: hidden;
+      backdrop-filter: blur(14px);
       transition: all 0.2s;
     }
     .gift-card:active {
       transform: scale(0.97);
     }
     .gift-card.selected {
-      border-color: #00f0ff;
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
-    }
-
-    .gift-rarity-bar {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
+      border-color: #ffffff;
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.15);
     }
 
     .gift-card-icon {
-      width: 72px;
-      height: 72px;
+      width: 76px;
+      height: 76px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -451,7 +455,7 @@
     .gift-card-icon svg {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6));
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.8));
     }
 
     .gift-card-name {
@@ -469,60 +473,59 @@
     .gift-card-price {
       font-size: 12px;
       font-weight: 900;
-      color: #ffb703;
+      color: #a0aec0;
       margin-top: 4px;
     }
 
-    /* Кнопки действий на карточке */
+    /* Кнопки на карточках */
     .card-action-btn {
-      margin-top: 6px;
+      margin-top: 8px;
       width: 100%;
       border: none;
       font-size: 10px;
       font-weight: 800;
-      padding: 6px 0;
-      border-radius: 6px;
+      padding: 7px 0;
+      border-radius: 8px;
       cursor: pointer;
       text-transform: uppercase;
       transition: all 0.15s;
     }
     .btn-buy-act {
-      background: #182333;
-      border: 1px solid #233752;
-      color: #00f0ff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
     }
     .btn-buy-act:not(:disabled):active {
-      background: #00a8ff;
-      color: #000;
+      background: #ffffff;
+      color: #000000;
     }
 
     .btn-sell-act {
-      background: #2d1619;
-      border: 1px solid #4d1f25;
-      color: #ff6b81;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e0;
     }
     .btn-sell-act:active {
-      background: #ff1744;
-      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
     }
 
-    /* Пагинация */
     .load-more-btn {
       grid-column: span 2;
-      background: #161b24;
-      border: 1px solid #283244;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       color: #a0aec0;
       padding: 10px;
-      border-radius: 10px;
-      font-size: 12px;
+      border-radius: 12px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
       text-align: center;
       margin-top: 4px;
     }
     .load-more-btn:active {
-      color: #00f0ff;
-      border-color: #00f0ff;
+      border-color: #ffffff;
+      color: #ffffff;
     }
 
     .empty-state {
@@ -537,14 +540,14 @@
 </head>
 <body>
 
-  <!-- Верхняя строка баланса -->
+  <!-- Верхний бар -->
   <div class="top-bar">
     <div class="balance-box">
       <span class="balance-label">Баланс:</span>
       <span class="balance-val" id="playerBalance">100 ₽</span>
     </div>
-    <!-- Кнопка видна ТОЛЬКО если баланс < 100 ₽ -->
-    <button class="btn-reset-bal" id="btnResetBalance" onclick="resetBalanceTo100()">Вернуть 100 ₽</button>
+    <!-- Показывается ТОЛЬКО если баланс < 100 ₽ И инвентарь пуст -->
+    <button class="btn-reset-bal" id="btnResetBalance" onclick="resetBalanceTo100()">Пополнить до 100 ₽</button>
   </div>
 
   <!-- Баннер авто-стрика -->
@@ -552,7 +555,7 @@
     ⚡ СТРИК Х2 АКТИВЕН! ТЕКУЩИЙ ПОДАРОК: <span id="streakPriceText">0 ₽</span>
   </div>
 
-  <!-- Блок выбранных подарков (VS) -->
+  <!-- Блок слотов (VS) -->
   <div class="versus-container">
     <div class="slot-card" id="mySlotCard">
       <span class="slot-title">Твой подарок</span>
@@ -578,24 +581,24 @@
       <path id="gaugeArc" class="gauge-arc" d="" />
     </svg>
 
-    <!-- Иконка молнии СкинБро (на 6 часов внизу) -->
-    <div class="lightning-badge" title="СкинБро Молния">
+    <!-- Сектор молнии 5% на 6 часах -->
+    <div class="lightning-sector-mark" title="Сектор Молнии 5%">
       <svg viewBox="0 0 24 24">
         <path d="M7 2v11h3v9l7-12h-4l4-8z"/>
       </svg>
     </div>
 
-    <!-- Вращающаяся неоново-голубая стрелка -->
+    <!-- Монохромная стрелка из матового хрома -->
     <div class="needle-container" id="needleSpinner">
       <svg class="needle-svg" viewBox="0 0 260 260">
         <defs>
-          <filter id="cyanGlow" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#00f0ff" flood-opacity="0.9"/>
+          <filter id="whiteGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#ffffff" flood-opacity="0.8"/>
           </filter>
         </defs>
-        <polygon points="130,12 122,34 138,34" fill="#ffffff" stroke="#00f0ff" stroke-width="2.5" filter="url(#cyanGlow)" />
-        <line x1="130" y1="34" x2="130" y2="70" stroke="#00f0ff" stroke-width="3.5" stroke-linecap="round" filter="url(#cyanGlow)" />
-        <circle cx="130" cy="130" r="6" fill="#00f0ff" stroke="#ffffff" stroke-width="2" />
+        <polygon points="130,12 122,34 138,34" fill="#ffffff" stroke="#ffffff" stroke-width="2" filter="url(#whiteGlow)" />
+        <line x1="130" y1="34" x2="130" y2="70" stroke="#ffffff" stroke-width="3" stroke-linecap="round" filter="url(#whiteGlow)" />
+        <circle cx="130" cy="130" r="5" fill="#ffffff" />
       </svg>
     </div>
 
@@ -606,7 +609,7 @@
     </div>
   </div>
 
-  <!-- Кнопки выбора процента (макс. 75% <= 80%) -->
+  <!-- Кнопки выбора процента (макс 75% <= 80%) -->
   <div class="pct-selector">
     <button class="btn-pct" data-pct="10" onclick="handlePresetClick(10)">10%</button>
     <button class="btn-pct" data-pct="20" onclick="handlePresetClick(20)">20%</button>
@@ -627,231 +630,181 @@
     <button class="tab-btn" id="tabBtnTarget" onclick="switchTab('target')">Желаемый NFT</button>
   </div>
 
-  <!-- Фильтр цен (От / До) -->
+  <!-- Фильтр цен -->
   <div class="filter-price-box" id="priceFilterBox" style="display: none;">
     <input type="number" class="filter-input" id="filterPriceMin" placeholder="От (₽)" oninput="handleFilterInput()">
     <input type="number" class="filter-input" id="filterPriceMax" placeholder="До (₽)" oninput="handleFilterInput()">
   </div>
 
-  <!-- Каталог предметов (2 колонки) -->
+  <!-- Каталог предметов (СТРОГО 2 В РЯД) -->
   <div class="catalog-grid" id="catalogGrid"></div>
 
   <script>
-    // ВЕКТОРНЫЕ ИКОНКИ ДЛЯ TELEGRAM NFT ПОДАРКОВ
-    const GIFT_SVGS = {
-      candy: (c1, c2) => `
-        <svg viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="42" fill="url(#bg_${c1})" opacity="0.25"/>
-          <path d="M50 20 A30 30 0 1 0 78 60 L85 75 A5 5 0 0 1 78 82 L65 72 A30 30 0 0 0 50 20 Z" fill="${c1}"/>
-          <path d="M50 28 A22 22 0 1 0 70 58" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <circle cx="50" cy="50" r="10" fill="${c2}"/>
-        </svg>`,
-      teddy: (c1, c2) => `
-        <svg viewBox="0 0 100 100">
-          <circle cx="30" cy="30" r="14" fill="${c2}"/>
-          <circle cx="70" cy="30" r="14" fill="${c2}"/>
-          <ellipse cx="50" cy="58" rx="28" ry="24" fill="${c1}"/>
-          <circle cx="50" cy="42" r="22" fill="${c1}"/>
-          <circle cx="43" cy="38" r="3.5" fill="#0c0e14"/>
-          <circle cx="57" cy="38" r="3.5" fill="#0c0e14"/>
-          <ellipse cx="50" cy="48" rx="9" ry="6" fill="#fff" opacity="0.8"/>
-          <circle cx="50" cy="46" r="3" fill="#0c0e14"/>
-        </svg>`,
-      crystal: (c1, c2) => `
-        <svg viewBox="0 0 100 100">
-          <polygon points="50,12 76,35 68,85 32,85 24,35" fill="${c1}"/>
-          <polygon points="50,12 68,35 58,85 42,85 32,35" fill="${c2}" opacity="0.8"/>
-          <polygon points="50,12 42,35 50,85" fill="#ffffff" opacity="0.4"/>
-        </svg>`,
-      champagne: (c1, c2) => `
-        <svg viewBox="0 0 100 100">
-          <rect x="44" y="10" width="12" height="18" rx="3" fill="#ffd700"/>
-          <path d="M42 28 Q42 45 32 55 L32 88 Q32 92 50 92 Q68 92 68 88 L68 55 Q58 45 58 28 Z" fill="${c1}"/>
-          <rect x="36" y="52" width="28" height="24" rx="4" fill="${c2}"/>
-          <circle cx="48" cy="62" r="3" fill="#fff"/>
-          <circle cx="54" cy="66" r="2" fill="#fff"/>
-        </svg>`,
-      ring: (c1, c2) => `
-        <svg viewBox="0 0 100 100">
-          <circle cx="50" cy="62" r="24" fill="none" stroke="${c2}" stroke-width="10"/>
-          <polygon points="50,14 68,28 50,42 32,28" fill="${c1}"/>
-          <polygon points="50,14 58,28 50,42 42,28" fill="#ffffff" opacity="0.6"/>
-        </svg>`,
-      skull: (c1, c2) => `
-        <svg viewBox="0 0 100 100">
-          <path d="M26 44 C26 22 74 22 74 44 C74 58 66 68 62 76 L38 76 C34 68 26 58 26 44 Z" fill="${c1}"/>
-          <ellipse cx="40" cy="46" rx="7" ry="9" fill="#08090c"/>
-          <ellipse cx="60" cy="46" rx="7" ry="9" fill="#08090c"/>
-          <path d="M47 58 L53 58 L50 63 Z" fill="#08090c"/>
-          <rect x="42" y="72" width="16" height="12" rx="2" fill="${c2}"/>
-        </svg>`,
-      rocket: (c1, c2) => `
-        <svg viewBox="0 0 100 100">
-          <path d="M50 12 C62 25 70 48 68 70 L32 70 C30 48 38 25 50 12 Z" fill="${c1}"/>
-          <circle cx="50" cy="38" r="8" fill="#0c0e14" stroke="${c2}" stroke-width="3"/>
-          <polygon points="32,60 16,74 34,74" fill="${c2}"/>
-          <polygon points="68,60 84,74 66,74" fill="${c2}"/>
-          <polygon points="44,70 56,70 50,92" fill="#ff9100"/>
-        </svg>`,
-      crown: (c1, c2) => `
-        <svg viewBox="0 0 100 100">
-          <polygon points="18,72 24,35 40,55 50,22 60,55 76,35 82,72" fill="${c1}"/>
-          <rect x="18" y="72" width="64" height="10" rx="3" fill="${c2}"/>
-          <circle cx="50" cy="22" r="4.5" fill="#ffffff"/>
-          <circle cx="24" cy="35" r="4" fill="#ffffff"/>
-          <circle cx="76" cy="35" r="4" fill="#ffffff"/>
-        </svg>`,
-      diamond: (c1, c2) => `
-        <svg viewBox="0 0 100 100">
-          <polygon points="20,38 35,18 65,18 80,38 50,86" fill="${c1}"/>
-          <polygon points="35,18 65,18 58,38 42,38" fill="${c2}" opacity="0.8"/>
-          <polygon points="42,38 58,38 50,86" fill="#ffffff" opacity="0.45"/>
-        </svg>`,
-      durov_star: (c1, c2) => `
-        <svg viewBox="0 0 100 100">
-          <polygon points="50,6 61,32 88,32 67,50 75,76 50,60 25,76 33,50 12,32 39,32" fill="${c1}"/>
-          <circle cx="50" cy="46" r="12" fill="${c2}"/>
-          <circle cx="50" cy="46" r="6" fill="#ffffff"/>
-        </svg>`
-    };
+    // ПРОЦЕДУРНЫЙ ГЕНЕРАТОР УНИКАЛЬНЫХ LIQUID-GLASS МОДЕЛЕЙ ДЛЯ ВСЕХ 1001 ПОДАРКОВ
+    function renderUniqueGiftSvg(seed) {
+      // Псевдослучайная функция на основе сида
+      function rnd(s) {
+        const x = Math.sin(seed * 997 + s * 1337) * 10000;
+        return x - Math.floor(x);
+      }
 
-    const RARITY_COLORS = {
-      common: '#4b69ff',
-      rare: '#8847ff',
-      epic: '#d32ce6',
-      legendary: '#ffd700',
-      mythic: '#00f0ff'
-    };
+      const archetype = Math.floor(rnd(1) * 8); // 8 семейств форм
+      const rot = Math.floor(rnd(2) * 360);
+      const innerScale = 0.4 + rnd(3) * 0.35;
+      const facetCount = 4 + Math.floor(rnd(4) * 5); // 4-8 граней
 
-    // ГЕНЕРАТОР 1001 ПОДАРКА С ПЛАВНЫМ РОСТОМ ЦЕН
+      let outerShape = '';
+      let innerDetails = '';
+
+      if (archetype === 0) {
+        // Ограненный Квантовый Кристалл
+        const p1 = 15 + rnd(5) * 15;
+        const p2 = 85 - rnd(6) * 15;
+        outerShape = `<polygon points="50,8 ${p2},35 70,88 30,88 ${p1},35" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>`;
+        innerDetails = `
+          <polygon points="50,8 70,88 30,88" fill="rgba(255,255,255,0.12)"/>
+          <line x1="50" y1="8" x2="50" y2="88" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+        `;
+      } else if (archetype === 1) {
+        // Жидкая Сфера (Liquid Orb)
+        outerShape = `<circle cx="50" cy="50" r="38" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>`;
+        innerDetails = `
+          <ellipse cx="50" cy="50" rx="38" ry="${10 + rnd(7)*20}" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" transform="rotate(${rot} 50 50)"/>
+          <circle cx="50" cy="50" r="${15 * innerScale}" fill="rgba(255,255,255,0.2)"/>
+        `;
+      } else if (archetype === 2) {
+        // Монолитная Звезда
+        let pts = [];
+        for (let i = 0; i < facetCount * 2; i++) {
+          const r = i % 2 === 0 ? 40 : 18 + rnd(8)*10;
+          const a = (i * Math.PI) / facetCount;
+          pts.push(`${50 + r * Math.sin(a)},${50 - r * Math.cos(a)}`);
+        }
+        outerShape = `<polygon points="${pts.join(' ')}" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>`;
+        innerDetails = `<circle cx="50" cy="50" r="8" fill="#ffffff" opacity="0.8"/>`;
+      } else if (archetype === 3) {
+        // Хромированная Корона
+        outerShape = `<polygon points="18,72 24,30 40,52 50,18 60,52 76,30 82,72" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>`;
+        innerDetails = `
+          <rect x="18" y="72" width="64" height="10" rx="3" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)"/>
+          <circle cx="50" cy="18" r="4" fill="#fff"/>
+        `;
+      } else if (archetype === 4) {
+        // Бриллиант (Faceted Diamond)
+        outerShape = `<polygon points="20,38 35,18 65,18 80,38 50,86" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>`;
+        innerDetails = `
+          <polygon points="35,18 65,18 58,38 42,38" fill="rgba(255,255,255,0.18)"/>
+          <line x1="20" y1="38" x2="80" y2="38" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        `;
+      } else if (archetype === 5) {
+        // Квантовое Кольцо
+        outerShape = `<circle cx="50" cy="50" r="34" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="8"/>`;
+        innerDetails = `
+          <polygon points="50,14 62,26 50,38 38,26" fill="#ffffff" opacity="0.85"/>
+          <circle cx="50" cy="50" r="12" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+        `;
+      } else if (archetype === 6) {
+        // Кибер-Ракета
+        outerShape = `<path d="M50 14 C62 25 70 48 68 70 L32 70 C30 48 38 25 50 14 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>`;
+        innerDetails = `
+          <circle cx="50" cy="38" r="8" fill="none" stroke="#fff" stroke-width="2.5"/>
+          <polygon points="32,60 18,74 34,74" fill="rgba(255,255,255,0.25)"/>
+          <polygon points="68,60 82,74 66,74" fill="rgba(255,255,255,0.25)"/>
+        `;
+      } else {
+        // Звезда Павла Дурова
+        outerShape = `<polygon points="50,6 61,32 88,32 67,50 75,76 50,60 25,76 33,50 12,32 39,32" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>`;
+        innerDetails = `
+          <circle cx="50" cy="46" r="10" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+          <circle cx="50" cy="46" r="4" fill="#ffffff"/>
+        `;
+      }
+
+      // Стеклянный блик
+      const gloss = `<path d="M25,20 Q50,10 75,20 Q50,30 25,20 Z" fill="#ffffff" opacity="0.2"/>`;
+
+      return `
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <radialGradient id="glassGrad_${seed}" cx="50%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.6"/>
+            </radialGradient>
+          </defs>
+          ${outerShape}
+          ${innerDetails}
+          ${gloss}
+        </svg>
+      `;
+    }
+
+    // БАЗА 1 001 УНИКАЛЬНОГО ПОДАРКА
     const ALL_GIFTS_DB = [];
 
-    (function generate1000Gifts() {
-      const templates = [
-        { type: 'candy', name: 'Леденец Дурова', c1: '#ff4081', c2: '#00e5ff' },
-        { type: 'teddy', name: 'Мишка TON', c1: '#f6ad55', c2: '#dd6b20' },
-        { type: 'crystal', name: 'Кристалл Квант', c1: '#9f7aea', c2: '#6b46c1' },
-        { type: 'champagne', name: 'Шампанское Crystal', c1: '#48bb78', c2: '#ecc94b' },
-        { type: 'ring', name: 'Бриллиантовое Кольцо', c1: '#63b3ed', c2: '#ecc94b' },
-        { type: 'skull', name: 'Кибер Череп', c1: '#f56565', c2: '#e53e3e' },
-        { type: 'rocket', name: 'Ракета To The Moon', c1: '#fc8181', c2: '#3182ce' },
-        { type: 'crown', name: 'Корона Императора', c1: '#f6e05e', c2: '#d69e2e' },
-        { type: 'diamond', name: 'TON Diamond', c1: '#00c3ff', c2: '#0077ff' },
-        { type: 'durov_star', name: 'Звезда Павла Дурова', c1: '#ffd700', c2: '#ff9100' }
-      ];
+    (function generate1001Gifts() {
+      const prefixes = ["Liquid Glass", "Obsidian", "Frosted", "Chrome", "Platinum", "Vapor", "Aether", "Quantum", "Hyper", "Null", "Carbon"];
+      const nouns = ["Кристалл", "Сфера", "Призма", "Звезда", "Корона", "Осколок", "Ядро", "Реликвия", "Куб", "Артефакт"];
 
-      // Формируем 1001 подарок от 1 ₽ до 10 000 000 ₽
-      // 1) 1..100 ₽ -> 100 подарков (шаг 1 ₽)
+      // 1..100 ₽ -> 100 шт (шаг 1)
       for (let i = 1; i <= 100; i++) {
-        const t = templates[i % 3];
-        ALL_GIFTS_DB.push({
-          id: `gift_${i}`,
-          num: 1002 - i,
-          name: `${t.name} #${1002 - i}`,
-          price: i,
-          type: t.type,
-          c1: t.c1,
-          c2: t.c2,
-          rarity: 'common'
-        });
+        const seed = 1002 - i;
+        const name = (i === 1) ? `Фрагмент Стекла #1001` : `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`;
+        ALL_GIFTS_DB.push({ id: `g_${i}`, seed, name, price: i });
       }
 
-      // 2) 105..1 000 ₽ -> 150 подарков
+      // 105..1 000 ₽ -> 150 шт
       for (let i = 1; i <= 150; i++) {
+        const seed = 901 - i;
         const price = Math.round(100 + i * 6);
-        const t = templates[(i % 4) + 1];
-        ALL_GIFTS_DB.push({
-          id: `gift_${100 + i}`,
-          num: 900 - i,
-          name: `${t.name} #${900 - i}`,
-          price: price,
-          type: t.type,
-          c1: t.c1,
-          c2: t.c2,
-          rarity: 'rare'
-        });
+        ALL_GIFTS_DB.push({ id: `g_${100+i}`, seed, name: `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`, price });
       }
 
-      // 3) 1 050..10 000 ₽ -> 200 подарков
+      // 1 050..10 000 ₽ -> 200 шт
       for (let i = 1; i <= 200; i++) {
+        const seed = 751 - i;
         const price = Math.round(1000 + i * 45);
-        const t = templates[(i % 5) + 2];
-        ALL_GIFTS_DB.push({
-          id: `gift_${250 + i}`,
-          num: 750 - i,
-          name: `${t.name} #${750 - i}`,
-          price: price,
-          type: t.type,
-          c1: t.c1,
-          c2: t.c2,
-          rarity: 'epic'
-        });
+        ALL_GIFTS_DB.push({ id: `g_${250+i}`, seed, name: `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`, price });
       }
 
-      // 4) 10 500..100 000 ₽ -> 200 подарков
+      // 10 500..100 000 ₽ -> 200 шт
       for (let i = 1; i <= 200; i++) {
+        const seed = 551 - i;
         const price = Math.round(10000 + i * 450);
-        const t = templates[(i % 5) + 4];
-        ALL_GIFTS_DB.push({
-          id: `gift_${450 + i}`,
-          num: 550 - i,
-          name: `${t.name} #${550 - i}`,
-          price: price,
-          type: t.type,
-          c1: t.c1,
-          c2: t.c2,
-          rarity: 'legendary'
-        });
+        ALL_GIFTS_DB.push({ id: `g_${450+i}`, seed, name: `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`, price });
       }
 
-      // 5) 105 000..1 000 000 ₽ -> 200 подарков
+      // 105 000..1 000 000 ₽ -> 200 шт
       for (let i = 1; i <= 200; i++) {
+        const seed = 351 - i;
         const price = Math.round(100000 + i * 4500);
-        const t = templates[(i % 4) + 6];
-        ALL_GIFTS_DB.push({
-          id: `gift_${650 + i}`,
-          num: 350 - i,
-          name: `${t.name} #${350 - i}`,
-          price: price,
-          type: t.type,
-          c1: t.c1,
-          c2: t.c2,
-          rarity: 'mythic'
-        });
+        ALL_GIFTS_DB.push({ id: `g_${650+i}`, seed, name: `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`, price });
       }
 
-      // 6) 1 050 000..10 000 000 ₽ -> 151 подарок
+      // 1 050 000..10 000 000 ₽ -> 151 шт
       for (let i = 1; i <= 151; i++) {
+        const seed = 152 - i;
         let price = Math.round(1000000 + i * 59600);
-        if (i === 151) price = 10000000; // Топ 1 артефакт
-        const t = i > 140 ? templates[9] : templates[(i % 3) + 7];
-        ALL_GIFTS_DB.push({
-          id: `gift_${850 + i}`,
-          num: 152 - i,
-          name: (i === 151) ? `Звезда Павла Дурова #001` : `${t.name} #${152 - i}`,
-          price: price,
-          type: t.type,
-          c1: t.c1,
-          c2: t.c2,
-          rarity: 'mythic'
-        });
+        let name = `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`;
+        if (i === 151) {
+          price = 10000000;
+          name = "Звезда Дурова #0001";
+        }
+        ALL_GIFTS_DB.push({ id: `g_${850+i}`, seed, name, price });
       }
 
-      // Сортировка по цене железобетонно
       ALL_GIFTS_DB.sort((a, b) => a.price - b.price);
     })();
 
     // Игровое состояние
     let playerBalance = 100;
     let inventory = [
-      { ...ALL_GIFTS_DB[29], uid: 1 } // Стартовый подарок за 30 ₽
+      { ...ALL_GIFTS_DB[29], uid: 1 } // Стартовый предмет за 30 ₽
     ];
     let nextUid = 2;
 
     let selectedMyGift = inventory[0];
-    let selectedTargetGift = ALL_GIFTS_DB[49]; // Подарок за 50 ₽ (~60% шанс)
-    
-    // Плавная анимация шанса и дуги
+    let selectedTargetGift = ALL_GIFTS_DB[49]; // Предмет за 50 ₽ (~60% шанс)
+
     let currentChance = 50.0;
     let displayedChance = 50.0;
     let animFrameId = null;
@@ -859,11 +812,9 @@
     let currentNeedleRotation = 0;
     let isSpinning = false;
     let currentTab = 'inventory';
+    let renderedCount = 30;
 
-    // Пагинация для каталогов
-    let renderedCount = 40;
-
-    // Стрик СкинБро
+    // Стрик
     let streakActive = false;
     let streakSavedGift = null;
 
@@ -877,18 +828,19 @@
       renderCurrentCatalog();
     });
 
-    // Возврат 100 ₽ (доступен ТОЛЬКО при балансе < 100 ₽)
+    // ПОПОЛНИТЬ ДО 100 ₽ (Только если баланс < 100 И инвентарь пуст!)
     function resetBalanceTo100() {
-      if (isSpinning || playerBalance >= 100) return;
-      playerBalance = 100;
-      updateUI();
-      renderCurrentCatalog();
+      if (isSpinning) return;
+      if (playerBalance < 100 && inventory.length === 0) {
+        playerBalance = 100;
+        updateUI();
+        renderCurrentCatalog();
+      }
     }
 
-    // Переключение табов
     function switchTab(tab) {
       currentTab = tab;
-      renderedCount = 40;
+      renderedCount = 30;
       document.getElementById('tabBtnInv').classList.toggle('active', tab === 'inventory');
       document.getElementById('tabBtnShop').classList.toggle('active', tab === 'shop');
       document.getElementById('tabBtnTarget').classList.toggle('active', tab === 'target');
@@ -898,7 +850,7 @@
     }
 
     function handleFilterInput() {
-      renderedCount = 40;
+      renderedCount = 30;
       renderCurrentCatalog();
     }
 
@@ -908,20 +860,14 @@
       else if (currentTab === 'target') renderTargetCatalog();
     }
 
-    // Рендер иконки подарка
-    function getGiftSvg(item) {
-      const fn = GIFT_SVGS[item.type] || GIFT_SVGS.candy;
-      return fn(item.c1, item.c2);
-    }
-
-    // 1. ИНВЕНТАРЬ (с кнопкой ПРОДАТЬ)
+    // 1. ИНВЕНТАРЬ
     function renderInventory() {
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
       document.getElementById('invCount').innerText = inventory.length;
 
       if (inventory.length === 0) {
-        grid.innerHTML = `<div class="empty-state">Инвентарь пуст. Загляни в магазин и купи стартовый NFT!</div>`;
+        grid.innerHTML = `<div class="empty-state">Инвентарь пуст. Купи предмет в магазине!</div>`;
         return;
       }
 
@@ -931,8 +877,7 @@
         card.className = `gift-card ${isSel ? 'selected' : ''}`;
         card.onclick = () => selectMyGift(item);
         card.innerHTML = `
-          <div class="gift-rarity-bar" style="background: ${RARITY_COLORS[item.rarity]}"></div>
-          <div class="gift-card-icon">${getGiftSvg(item)}</div>
+          <div class="gift-card-icon">${renderUniqueGiftSvg(item.seed)}</div>
           <div class="gift-card-name">${item.name}</div>
           <div class="gift-card-price">${formatRub(item.price)} ₽</div>
           <button class="card-action-btn btn-sell-act" onclick="sellGift(${item.uid}, event)">
@@ -943,7 +888,6 @@
       });
     }
 
-    // Продажа подарка
     function sellGift(uid, event) {
       event.stopPropagation();
       if (isSpinning) return;
@@ -964,7 +908,7 @@
       renderCurrentCatalog();
     }
 
-    // 2. МАГАЗИН (ВСЕ 1001 ПОДАРКОВ С СОРТИРОВКОЙ И ФИЛЬТРОМ)
+    // 2. МАГАЗИН (1001 уникальных предметов)
     function renderShop() {
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
@@ -986,8 +930,7 @@
         const card = document.createElement('div');
         card.className = 'gift-card';
         card.innerHTML = `
-          <div class="gift-rarity-bar" style="background: ${RARITY_COLORS[item.rarity]}"></div>
-          <div class="gift-card-icon">${getGiftSvg(item)}</div>
+          <div class="gift-card-icon">${renderUniqueGiftSvg(item.seed)}</div>
           <div class="gift-card-name">${item.name}</div>
           <div class="gift-card-price">${formatRub(item.price)} ₽</div>
           <button class="card-action-btn btn-buy-act" ${canBuy ? '' : 'disabled style="opacity:0.35"'} onclick="buyGift('${item.id}', event)">
@@ -1002,14 +945,13 @@
         btn.className = 'load-more-btn';
         btn.innerText = `Показать ещё (осталось ${filtered.length - renderedCount})`;
         btn.onclick = () => {
-          renderedCount += 40;
+          renderedCount += 30;
           renderShop();
         };
         grid.appendChild(btn);
       }
     }
 
-    // Покупка подарка
     function buyGift(id, event) {
       event.stopPropagation();
       if (isSpinning) return;
@@ -1030,7 +972,7 @@
       switchTab('inventory');
     }
 
-    // 3. ВЫБОР ЖЕЛАЕМОГО NFT (С ФИЛЬТРОМ И СОРТИРОВКОЙ)
+    // 3. ЖЕЛАЕМЫЙ NFT
     function renderTargetCatalog() {
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
@@ -1041,7 +983,7 @@
       const filtered = ALL_GIFTS_DB.filter(s => s.price >= minVal && s.price <= maxVal);
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">NFT подарков в диапазоне не найдено.</div>`;
+        grid.innerHTML = `<div class="empty-state">Подарков в этом диапазоне не найдено.</div>`;
         return;
       }
 
@@ -1053,8 +995,7 @@
         card.className = `gift-card ${isSel ? 'selected' : ''}`;
         card.onclick = () => selectTargetGiftManually(item);
         card.innerHTML = `
-          <div class="gift-rarity-bar" style="background: ${RARITY_COLORS[item.rarity]}"></div>
-          <div class="gift-card-icon">${getGiftSvg(item)}</div>
+          <div class="gift-card-icon">${renderUniqueGiftSvg(item.seed)}</div>
           <div class="gift-card-name">${item.name}</div>
           <div class="gift-card-price">${formatRub(item.price)} ₽</div>
         `;
@@ -1066,14 +1007,13 @@
         btn.className = 'load-more-btn';
         btn.innerText = `Показать ещё (осталось ${filtered.length - renderedCount})`;
         btn.onclick = () => {
-          renderedCount += 40;
+          renderedCount += 30;
           renderTargetCatalog();
         };
         grid.appendChild(btn);
       }
     }
 
-    // Выбор своего подарка
     function selectMyGift(gift) {
       if (isSpinning || streakActive) return;
       selectedMyGift = gift;
@@ -1089,7 +1029,6 @@
       renderCurrentCatalog();
     }
 
-    // Клик по кнопке процента: автоподбор
     function handlePresetClick(pct) {
       if (isSpinning || streakActive) return;
 
@@ -1103,9 +1042,9 @@
 
     function autoPickTargetForChance(pct) {
       if (!selectedMyGift) return;
-      currentChance = pct;
+      currentChance = Math.min(pct, 80.0);
 
-      const idealPrice = selectedMyGift.price / (pct / 100);
+      const idealPrice = selectedMyGift.price / (currentChance / 100);
       let closest = ALL_GIFTS_DB[0];
       let minDiff = Infinity;
 
@@ -1120,10 +1059,9 @@
       });
 
       selectedTargetGift = closest;
-      smoothTransitionChance(pct);
+      smoothTransitionChance(currentChance);
     }
 
-    // Ручной выбор подарка: расчет с ЖЕСТКИМ КАПОМ В 80%
     function selectTargetGiftManually(targetGift) {
       if (isSpinning || streakActive) return;
       selectedTargetGift = targetGift;
@@ -1138,10 +1076,10 @@
       if (!selectedMyGift || !selectedTargetGift) return;
 
       if (selectedTargetGift.price <= selectedMyGift.price) {
-        currentChance = 80.0; // Максимальный кап 80%
+        currentChance = 80.0;
       } else {
         let calc = (selectedMyGift.price / selectedTargetGift.price) * 100;
-        // СТРОГОЕ ОГРАНИЧЕНИЕ: МАКСИМУМ 80%
+        // ЖЕСТКИЙ КАП 80%
         if (calc > 80.0) calc = 80.0;
         if (calc < 0.001) calc = 0.001;
         currentChance = calc;
@@ -1149,7 +1087,6 @@
       smoothTransitionChance(currentChance);
     }
 
-    // Плавная анимация шанса и дуги
     function smoothTransitionChance(target) {
       if (animFrameId) cancelAnimationFrame(animFrameId);
 
@@ -1178,17 +1115,20 @@
       document.getElementById('chanceDisplay').innerText = txt;
     }
 
-    // Обновление интерфейса
     function updateUI() {
       document.getElementById('playerBalance').innerText = `${formatRub(playerBalance)} ₽`;
 
-      // КНОПКА «Вернуть 100 ₽» ВИДНА ТОЛЬКО КОГДА БАЛАНС < 100 ₽
+      // КНОПКА ВИДНА ТОЛЬКО ЕСЛИ: баланс < 100 ₽ И инвентарь пуст!
       const resetBtn = document.getElementById('btnResetBalance');
-      resetBtn.style.display = (playerBalance < 100) ? 'block' : 'none';
+      if (playerBalance < 100 && inventory.length === 0) {
+        resetBtn.style.display = 'block';
+      } else {
+        resetBtn.style.display = 'none';
+      }
 
-      // Слот Твой подарок
+      // Слот Твой
       if (selectedMyGift) {
-        document.getElementById('mySlotIcon').innerHTML = getGiftSvg(selectedMyGift);
+        document.getElementById('mySlotIcon').innerHTML = renderUniqueGiftSvg(selectedMyGift.seed);
         document.getElementById('mySlotName').innerText = selectedMyGift.name;
         document.getElementById('mySlotPrice').innerText = `${formatRub(selectedMyGift.price)} ₽`;
       } else {
@@ -1197,9 +1137,9 @@
         document.getElementById('mySlotPrice').innerText = '0 ₽';
       }
 
-      // Слот Желаемый NFT
+      // Слот Желаемый
       if (selectedTargetGift) {
-        document.getElementById('targetSlotIcon').innerHTML = getGiftSvg(selectedTargetGift);
+        document.getElementById('targetSlotIcon').innerHTML = renderUniqueGiftSvg(selectedTargetGift.seed);
         document.getElementById('targetSlotName').innerText = selectedTargetGift.name;
         document.getElementById('targetSlotPrice').innerText = `${formatRub(selectedTargetGift.price)} ₽`;
       } else {
@@ -1216,13 +1156,11 @@
         document.getElementById('multiplierDisplay').innerText = `x${(100 / currentChance).toFixed(2)}`;
       }
 
-      // Кнопка
       const btn = document.getElementById('btnUpgrade');
       btn.disabled = isSpinning || !selectedMyGift || !selectedTargetGift;
       btn.innerText = streakActive ? '⚡ АВТО-СТРИК КРУТИТ...' : 'Крутить апгрейд';
     }
 
-    // Дуга на 6 часов
     function drawBottomGaugeArc(chance) {
       const arcPath = document.getElementById('gaugeArc');
       const cx = 130, cy = 130, r = 105;
@@ -1244,7 +1182,7 @@
       arcPath.setAttribute('d', `M ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2}`);
     }
 
-    // ЗАПУСК АПГРЕЙДА
+    // ЗАПУСК АПГРЕЙДА (С ФИЗИЧЕСКИМ ПОПАДАНИЕМ В 5% СЕКТОР МОЛНИИ)
     function startUpgrade() {
       if (isSpinning || !selectedMyGift || !selectedTargetGift) return;
 
@@ -1254,26 +1192,35 @@
       const arc = document.getElementById('gaugeArc');
       arc.classList.remove('win', 'fail');
 
-      const roll = Math.random() * 100;
-      const isWin = roll < currentChance;
-
-      // ШАНС СТРИКА СНИЖЕН: 10% при победе (было 25%)
-      let hitLightningStreak = false;
-      if (!streakActive && isWin && Math.random() < 0.10) {
-        hitLightningStreak = true;
-      }
-
+      // Центр сектора молнии на 6 часов = 180° в углах вращения стрелки
       const bottomAngle = 180;
+      // 5% от всего колеса 360° = 18° (половина = 9°)
+      const lightningHalfSpan = 9;
+
       const halfSpan = (currentChance / 100) * 180;
+
+      // Математический ролл исхода (0..100)
+      const roll = Math.random() * 100;
+
+      // ЧЕСТНЫЙ 5% ШАНС ПОПАДАНИЯ СТРЕЛКИ В ОБЛАСТЬ МОЛНИИ
+      const hitLightningSector = (!streakActive && roll < 5.0);
+      const isWin = hitLightningSector || (roll < currentChance);
 
       let finalAngle = 0;
 
-      if (hitLightningStreak) {
-        finalAngle = bottomAngle + (Math.random() * 5 - 2.5);
+      if (hitLightningSector) {
+        // СТРЕЛКА ФИЗИЧЕСКИ ПРИЛЕТАЕТ В 5% СЕКТОР МОЛНИИ (180° ± 8°)
+        finalAngle = bottomAngle + (Math.random() * (lightningHalfSpan * 2) - lightningHalfSpan);
       } else if (isWin) {
-        const offset = (Math.random() * 2 - 1) * (halfSpan * 0.88);
+        // Обычный вин вне области молнии
+        let offset = (Math.random() * 2 - 1) * (halfSpan * 0.88);
+        // Не даем попасть ровно в молнию
+        if (Math.abs(offset) < lightningHalfSpan) {
+          offset = (offset >= 0 ? 1 : -1) * (lightningHalfSpan + 2 + Math.random() * (halfSpan - lightningHalfSpan - 3));
+        }
         finalAngle = bottomAngle + offset;
       } else {
+        // Проигрыш (строго за пределами дуги)
         const deadZoneStart = bottomAngle + halfSpan + 8;
         const deadZoneEnd = bottomAngle - halfSpan - 8 + 360;
         finalAngle = deadZoneStart + Math.random() * (deadZoneEnd - deadZoneStart);
@@ -1294,7 +1241,8 @@
         if (isWin) {
           arc.classList.add('win');
 
-          if (hitLightningStreak) {
+          if (hitLightningSector) {
+            // 100% ГАРАНТИРОВАННЫЙ ЗАПУСК СТРИКА ПРИ ПОПАДАНИИ СТРЕЛКИ В МОЛНИЮ!
             triggerSkinBroStreak();
           } else if (streakActive) {
             handleStreakSuccessStep();
@@ -1380,19 +1328,15 @@
       if (!nextTarget) {
         nextTarget = {
           id: 'custom_streak_' + doublePrice,
-          num: 1,
-          name: `TON Звезда x2 [${formatRub(doublePrice)} ₽]`,
-          price: doublePrice,
-          type: 'durov_star',
-          c1: '#ffd700',
-          c2: '#00f0ff',
-          rarity: 'mythic'
+          seed: 9999,
+          name: `Liquid Артефакт x2 [${formatRub(doublePrice)} ₽]`,
+          price: doublePrice
         };
       }
       selectedTargetGift = nextTarget;
     }
 
-    // ПРОИГРЫШ В СТРИКЕ: ПОДАРОК СОХРАНЯЕТСЯ!
+    // ПРОИГРЫШ В СТРИКЕ: ПОДАРОК СОХРАНЯЕТСЯ В ИНВЕНТАРЬ!
     function handleStreakFailWithSave() {
       streakActive = false;
       document.getElementById('streakBanner').style.display = 'none';
