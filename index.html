@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="referrer" content="no-referrer">
-  <title>CS2 Upgrader | Case-Battle & SkinBro</title>
+  <title>Telegram NFT Gifts Upgrader</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     * {
@@ -16,14 +15,14 @@
     }
 
     body {
-      background-color: #07080a;
+      background-color: #08090c;
       color: #e6e8ec;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding-bottom: 30px;
+      padding-bottom: 35px;
       overflow-x: hidden;
     }
 
@@ -35,8 +34,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #0f1115;
-      border-bottom: 1px solid #1c2029;
+      background: #0f1117;
+      border-bottom: 1px solid #1a1e28;
       position: sticky;
       top: 0;
       z-index: 100;
@@ -59,16 +58,16 @@
     .balance-val {
       font-size: 18px;
       font-weight: 900;
-      color: #ffb703;
-      text-shadow: 0 0 10px rgba(255, 183, 3, 0.35);
+      color: #00f0ff;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
     }
 
     /* Кнопка сброса (видна ТОЛЬКО если баланс < 100 ₽) */
     .btn-reset-bal {
       display: none;
-      background: #1c222d;
-      border: 1px solid #ffb703;
-      color: #ffb703;
+      background: #161b24;
+      border: 1px solid #00e676;
+      color: #00e676;
       padding: 6px 12px;
       border-radius: 8px;
       font-size: 11px;
@@ -78,7 +77,7 @@
     }
     .btn-reset-bal:active {
       transform: scale(0.95);
-      background: #ffb703;
+      background: #00e676;
       color: #000;
     }
 
@@ -88,7 +87,7 @@
       width: 92%;
       max-width: 440px;
       margin-top: 10px;
-      background: linear-gradient(90deg, rgba(0,230,118,0.2), rgba(0,230,118,0.05));
+      background: linear-gradient(90deg, rgba(0,230,118,0.25), rgba(0,230,118,0.05));
       border: 1px solid #00e676;
       border-radius: 10px;
       padding: 8px 12px;
@@ -102,10 +101,10 @@
     }
     @keyframes pulseStreak {
       from { box-shadow: 0 0 5px rgba(0,230,118,0.3); }
-      to { box-shadow: 0 0 15px rgba(0,230,118,0.7); }
+      to { box-shadow: 0 0 16px rgba(0,230,118,0.75); }
     }
 
-    /* Блок выбранных скинов (VS) */
+    /* Блок выбранных подарков (VS) */
     .versus-container {
       width: 100%;
       max-width: 440px;
@@ -118,14 +117,14 @@
 
     .slot-card {
       flex: 1;
-      background: #101318;
-      border: 1px solid #1f2530;
-      border-radius: 12px;
-      padding: 8px;
+      background: #11141c;
+      border: 1px solid #1f2533;
+      border-radius: 14px;
+      padding: 10px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: 125px;
+      min-height: 130px;
       justify-content: center;
       position: relative;
     }
@@ -138,19 +137,17 @@
       margin-bottom: 4px;
     }
 
-    .slot-img-wrap {
-      width: 80px;
-      height: 52px;
+    .slot-icon-wrap {
+      width: 60px;
+      height: 60px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 2px 0;
     }
-    .slot-img-wrap img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.8));
+    .slot-icon-wrap svg {
+      width: 100%;
+      height: 100%;
     }
 
     .slot-name {
@@ -196,11 +193,11 @@
 
     .gauge-bg {
       fill: none;
-      stroke: #141820;
+      stroke: #141720;
       stroke-width: 16;
     }
 
-    /* Активная дуга внизу */
+    /* Активная дуга внизу (на 6 часов) */
     .gauge-arc {
       fill: none;
       stroke: #ffaa00;
@@ -212,11 +209,11 @@
 
     .gauge-arc.win {
       stroke: #00e676 !important;
-      filter: drop-shadow(0 0 18px rgba(0, 230, 118, 0.9)) !important;
+      filter: drop-shadow(0 0 20px rgba(0, 230, 118, 0.95)) !important;
     }
     .gauge-arc.fail {
       stroke: #ff1744 !important;
-      filter: drop-shadow(0 0 18px rgba(255, 23, 68, 0.9)) !important;
+      filter: drop-shadow(0 0 20px rgba(255, 23, 68, 0.95)) !important;
     }
 
     /* Молния СкинБро (на 6 часов внизу) */
@@ -259,7 +256,7 @@
       overflow: visible;
     }
 
-    /* Инфо по центру */
+    /* Инфо по центру круга */
     .wheel-center-info {
       position: absolute;
       display: flex;
@@ -275,17 +272,17 @@
       font-weight: 900;
       color: #ffffff;
       letter-spacing: -0.5px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+      text-shadow: 0 2px 12px rgba(0,0,0,0.85);
     }
 
     .chance-multiplier {
       font-size: 13px;
       font-weight: 800;
-      color: #ffb703;
+      color: #00f0ff;
       margin-top: -2px;
     }
 
-    /* Кнопки выбора процента */
+    /* Кнопки процентов */
     .pct-selector {
       width: 100%;
       max-width: 440px;
@@ -297,8 +294,8 @@
 
     .btn-pct {
       flex: 1;
-      background: #11141a;
-      border: 1px solid #232936;
+      background: #12151e;
+      border: 1px solid #232938;
       border-radius: 8px;
       padding: 8px 0;
       font-size: 12px;
@@ -308,10 +305,10 @@
       transition: all 0.15s;
     }
     .btn-pct.active {
-      background: #ffb703;
-      border-color: #ffb703;
-      color: #0c0e12;
-      box-shadow: 0 0 12px rgba(255, 183, 3, 0.4);
+      background: #00f0ff;
+      border-color: #00f0ff;
+      color: #08090c;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
     }
 
     /* Кнопка апгрейда */
@@ -323,21 +320,21 @@
 
     .btn-upgrade {
       width: 100%;
-      background: linear-gradient(180deg, #ffc107 0%, #ff9800 100%);
+      background: linear-gradient(180deg, #00f0ff 0%, #00a8ff 100%);
       border: none;
       border-radius: 12px;
       padding: 14px;
       font-size: 15px;
       font-weight: 900;
-      color: #111;
+      color: #06101c;
       text-transform: uppercase;
       letter-spacing: 1px;
       cursor: pointer;
-      box-shadow: 0 4px 18px rgba(255, 152, 0, 0.35);
+      box-shadow: 0 4px 18px rgba(0, 200, 255, 0.35);
       transition: all 0.2s;
     }
     .btn-upgrade:disabled {
-      background: #1a1e26;
+      background: #1a1e28;
       color: #4a5568;
       box-shadow: none;
       cursor: not-allowed;
@@ -348,7 +345,7 @@
       width: 100%;
       max-width: 440px;
       display: flex;
-      border-bottom: 1px solid #1a1f29;
+      border-bottom: 1px solid #1a1f2c;
       margin-top: 8px;
       padding: 0 16px;
     }
@@ -366,7 +363,7 @@
       position: relative;
     }
     .tab-btn.active {
-      color: #ffb703;
+      color: #00f0ff;
     }
     .tab-btn.active::after {
       content: "";
@@ -375,7 +372,7 @@
       left: 10%;
       width: 80%;
       height: 2px;
-      background: #ffb703;
+      background: #00f0ff;
       border-radius: 2px;
     }
 
@@ -391,8 +388,8 @@
 
     .filter-input {
       flex: 1;
-      background: #0f1218;
-      border: 1px solid #232936;
+      background: #10131a;
+      border: 1px solid #232938;
       border-radius: 8px;
       color: #fff;
       padding: 7px 10px;
@@ -401,10 +398,10 @@
       outline: none;
     }
     .filter-input:focus {
-      border-color: #ffb703;
+      border-color: #00f0ff;
     }
 
-    /* СЕТКА (СТРОГО 2 КОЛОНКИ) */
+    /* СЕТКА ПОДАРКОВ (СТРОГО 2 КОЛОНКИ) */
     .catalog-grid {
       width: 100%;
       max-width: 440px;
@@ -414,10 +411,10 @@
       padding: 10px 16px;
     }
 
-    .skin-card {
-      background: #101319;
-      border: 1px solid #1c222c;
-      border-radius: 12px;
+    .gift-card {
+      background: #11141c;
+      border: 1px solid #1f2533;
+      border-radius: 14px;
       padding: 10px;
       display: flex;
       flex-direction: column;
@@ -427,15 +424,15 @@
       overflow: hidden;
       transition: all 0.2s;
     }
-    .skin-card:active {
+    .gift-card:active {
       transform: scale(0.97);
     }
-    .skin-card.selected {
-      border-color: #ffb703;
-      box-shadow: 0 0 10px rgba(255, 183, 3, 0.25);
+    .gift-card.selected {
+      border-color: #00f0ff;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
     }
 
-    .skin-rarity-bar {
+    .gift-rarity-bar {
       position: absolute;
       top: 0;
       left: 0;
@@ -443,22 +440,21 @@
       height: 3px;
     }
 
-    .skin-card-img-wrap {
-      width: 100%;
+    .gift-card-icon {
+      width: 72px;
       height: 72px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 6px 0;
+      margin: 4px 0;
     }
-    .skin-card-img-wrap img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.8));
+    .gift-card-icon svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6));
     }
 
-    .skin-card-name {
+    .gift-card-name {
       font-size: 11px;
       font-weight: 700;
       color: #e2e8f0;
@@ -470,7 +466,7 @@
       justify-content: center;
     }
 
-    .skin-card-price {
+    .gift-card-price {
       font-size: 12px;
       font-weight: 900;
       color: #ffb703;
@@ -491,23 +487,42 @@
       transition: all 0.15s;
     }
     .btn-buy-act {
-      background: #1c2432;
-      border: 1px solid #2b384e;
-      color: #63b3ed;
+      background: #182333;
+      border: 1px solid #233752;
+      color: #00f0ff;
     }
     .btn-buy-act:not(:disabled):active {
-      background: #2b6cb0;
-      color: #fff;
+      background: #00a8ff;
+      color: #000;
     }
 
     .btn-sell-act {
-      background: #2d1818;
-      border: 1px solid #4a2020;
-      color: #fc8181;
+      background: #2d1619;
+      border: 1px solid #4d1f25;
+      color: #ff6b81;
     }
     .btn-sell-act:active {
-      background: #e53e3e;
+      background: #ff1744;
       color: #fff;
+    }
+
+    /* Пагинация */
+    .load-more-btn {
+      grid-column: span 2;
+      background: #161b24;
+      border: 1px solid #283244;
+      color: #a0aec0;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      margin-top: 4px;
+    }
+    .load-more-btn:active {
+      color: #00f0ff;
+      border-color: #00f0ff;
     }
 
     .empty-state {
@@ -534,23 +549,23 @@
 
   <!-- Баннер авто-стрика -->
   <div class="streak-banner" id="streakBanner">
-    ⚡ СТРИК Х2 АКТИВЕН! ТЕКУЩИЙ СКИН: <span id="streakPriceText">0 ₽</span>
+    ⚡ СТРИК Х2 АКТИВЕН! ТЕКУЩИЙ ПОДАРОК: <span id="streakPriceText">0 ₽</span>
   </div>
 
-  <!-- Блок выбранных скинов (VS) -->
+  <!-- Блок выбранных подарков (VS) -->
   <div class="versus-container">
     <div class="slot-card" id="mySlotCard">
-      <span class="slot-title">Твой скин</span>
-      <div class="slot-img-wrap" id="mySlotIcon"></div>
-      <div class="slot-name" id="mySlotName">Выбери скин</div>
+      <span class="slot-title">Твой подарок</span>
+      <div class="slot-icon-wrap" id="mySlotIcon"></div>
+      <div class="slot-name" id="mySlotName">Выбери подарок</div>
       <div class="slot-price" id="mySlotPrice">0 ₽</div>
     </div>
 
     <div class="vs-divider">VS</div>
 
     <div class="slot-card" id="targetSlotCard">
-      <span class="slot-title">Желаемый</span>
-      <div class="slot-img-wrap" id="targetSlotIcon"></div>
+      <span class="slot-title">Желаемый NFT</span>
+      <div class="slot-icon-wrap" id="targetSlotIcon"></div>
       <div class="slot-name" id="targetSlotName">Выбери цель</div>
       <div class="slot-price" id="targetSlotPrice">0 ₽</div>
     </div>
@@ -591,7 +606,7 @@
     </div>
   </div>
 
-  <!-- Кнопки выбора процента -->
+  <!-- Кнопки выбора процента (макс. 75% <= 80%) -->
   <div class="pct-selector">
     <button class="btn-pct" data-pct="10" onclick="handlePresetClick(10)">10%</button>
     <button class="btn-pct" data-pct="20" onclick="handlePresetClick(20)">20%</button>
@@ -608,74 +623,233 @@
   <!-- Табы навигации -->
   <div class="tabs-nav">
     <button class="tab-btn active" id="tabBtnInv" onclick="switchTab('inventory')">Инвентарь (<span id="invCount">1</span>)</button>
-    <button class="tab-btn" id="tabBtnShop" onclick="switchTab('shop')">Магазин скинов</button>
-    <button class="tab-btn" id="tabBtnTarget" onclick="switchTab('target')">Желаемый скин</button>
+    <button class="tab-btn" id="tabBtnShop" onclick="switchTab('shop')">Магазин (1 001)</button>
+    <button class="tab-btn" id="tabBtnTarget" onclick="switchTab('target')">Желаемый NFT</button>
   </div>
 
-  <!-- Фильтр цен -->
+  <!-- Фильтр цен (От / До) -->
   <div class="filter-price-box" id="priceFilterBox" style="display: none;">
-    <input type="number" class="filter-input" id="filterPriceMin" placeholder="От (₽)" oninput="renderCurrentCatalog()">
-    <input type="number" class="filter-input" id="filterPriceMax" placeholder="До (₽)" oninput="renderCurrentCatalog()">
+    <input type="number" class="filter-input" id="filterPriceMin" placeholder="От (₽)" oninput="handleFilterInput()">
+    <input type="number" class="filter-input" id="filterPriceMax" placeholder="До (₽)" oninput="handleFilterInput()">
   </div>
 
   <!-- Каталог предметов (2 колонки) -->
   <div class="catalog-grid" id="catalogGrid"></div>
 
   <script>
-    // Цвета редкостей
-    const RARITY_COLORS = {
-      milspec: '#4b69ff',
-      restricted: '#8847ff',
-      classified: '#d32ce6',
-      covert: '#eb4b4b',
-      gold: '#ffd700'
+    // ВЕКТОРНЫЕ ИКОНКИ ДЛЯ TELEGRAM NFT ПОДАРКОВ
+    const GIFT_SVGS = {
+      candy: (c1, c2) => `
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="42" fill="url(#bg_${c1})" opacity="0.25"/>
+          <path d="M50 20 A30 30 0 1 0 78 60 L85 75 A5 5 0 0 1 78 82 L65 72 A30 30 0 0 0 50 20 Z" fill="${c1}"/>
+          <path d="M50 28 A22 22 0 1 0 70 58" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="10" fill="${c2}"/>
+        </svg>`,
+      teddy: (c1, c2) => `
+        <svg viewBox="0 0 100 100">
+          <circle cx="30" cy="30" r="14" fill="${c2}"/>
+          <circle cx="70" cy="30" r="14" fill="${c2}"/>
+          <ellipse cx="50" cy="58" rx="28" ry="24" fill="${c1}"/>
+          <circle cx="50" cy="42" r="22" fill="${c1}"/>
+          <circle cx="43" cy="38" r="3.5" fill="#0c0e14"/>
+          <circle cx="57" cy="38" r="3.5" fill="#0c0e14"/>
+          <ellipse cx="50" cy="48" rx="9" ry="6" fill="#fff" opacity="0.8"/>
+          <circle cx="50" cy="46" r="3" fill="#0c0e14"/>
+        </svg>`,
+      crystal: (c1, c2) => `
+        <svg viewBox="0 0 100 100">
+          <polygon points="50,12 76,35 68,85 32,85 24,35" fill="${c1}"/>
+          <polygon points="50,12 68,35 58,85 42,85 32,35" fill="${c2}" opacity="0.8"/>
+          <polygon points="50,12 42,35 50,85" fill="#ffffff" opacity="0.4"/>
+        </svg>`,
+      champagne: (c1, c2) => `
+        <svg viewBox="0 0 100 100">
+          <rect x="44" y="10" width="12" height="18" rx="3" fill="#ffd700"/>
+          <path d="M42 28 Q42 45 32 55 L32 88 Q32 92 50 92 Q68 92 68 88 L68 55 Q58 45 58 28 Z" fill="${c1}"/>
+          <rect x="36" y="52" width="28" height="24" rx="4" fill="${c2}"/>
+          <circle cx="48" cy="62" r="3" fill="#fff"/>
+          <circle cx="54" cy="66" r="2" fill="#fff"/>
+        </svg>`,
+      ring: (c1, c2) => `
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="62" r="24" fill="none" stroke="${c2}" stroke-width="10"/>
+          <polygon points="50,14 68,28 50,42 32,28" fill="${c1}"/>
+          <polygon points="50,14 58,28 50,42 42,28" fill="#ffffff" opacity="0.6"/>
+        </svg>`,
+      skull: (c1, c2) => `
+        <svg viewBox="0 0 100 100">
+          <path d="M26 44 C26 22 74 22 74 44 C74 58 66 68 62 76 L38 76 C34 68 26 58 26 44 Z" fill="${c1}"/>
+          <ellipse cx="40" cy="46" rx="7" ry="9" fill="#08090c"/>
+          <ellipse cx="60" cy="46" rx="7" ry="9" fill="#08090c"/>
+          <path d="M47 58 L53 58 L50 63 Z" fill="#08090c"/>
+          <rect x="42" y="72" width="16" height="12" rx="2" fill="${c2}"/>
+        </svg>`,
+      rocket: (c1, c2) => `
+        <svg viewBox="0 0 100 100">
+          <path d="M50 12 C62 25 70 48 68 70 L32 70 C30 48 38 25 50 12 Z" fill="${c1}"/>
+          <circle cx="50" cy="38" r="8" fill="#0c0e14" stroke="${c2}" stroke-width="3"/>
+          <polygon points="32,60 16,74 34,74" fill="${c2}"/>
+          <polygon points="68,60 84,74 66,74" fill="${c2}"/>
+          <polygon points="44,70 56,70 50,92" fill="#ff9100"/>
+        </svg>`,
+      crown: (c1, c2) => `
+        <svg viewBox="0 0 100 100">
+          <polygon points="18,72 24,35 40,55 50,22 60,55 76,35 82,72" fill="${c1}"/>
+          <rect x="18" y="72" width="64" height="10" rx="3" fill="${c2}"/>
+          <circle cx="50" cy="22" r="4.5" fill="#ffffff"/>
+          <circle cx="24" cy="35" r="4" fill="#ffffff"/>
+          <circle cx="76" cy="35" r="4" fill="#ffffff"/>
+        </svg>`,
+      diamond: (c1, c2) => `
+        <svg viewBox="0 0 100 100">
+          <polygon points="20,38 35,18 65,18 80,38 50,86" fill="${c1}"/>
+          <polygon points="35,18 65,18 58,38 42,38" fill="${c2}" opacity="0.8"/>
+          <polygon points="42,38 58,38 50,86" fill="#ffffff" opacity="0.45"/>
+        </svg>`,
+      durov_star: (c1, c2) => `
+        <svg viewBox="0 0 100 100">
+          <polygon points="50,6 61,32 88,32 67,50 75,76 50,60 25,76 33,50 12,32 39,32" fill="${c1}"/>
+          <circle cx="50" cy="46" r="12" fill="${c2}"/>
+          <circle cx="50" cy="46" r="6" fill="#ffffff"/>
+        </svg>`
     };
 
-    // БАЗА СКИНОВ С НАСТОЯЩИМИ ХЭШАМИ ИЗОБРАЖЕНИЙ STEAM COMMUNITY
-    const STEAM_IMG_BASE = 'https://community.cloudflare.steamstatic.com/economy/image/';
+    const RARITY_COLORS = {
+      common: '#4b69ff',
+      rare: '#8847ff',
+      epic: '#d32ce6',
+      legendary: '#ffd700',
+      mythic: '#00f0ff'
+    };
 
-    const ALL_SKINS_DB = [
-      // 1 - 100 ₽
-      { id: 'p250_sand', name: 'P250 | Песчаная буря', price: 1, rarity: 'milspec', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpopujwezhjxszYI2gS09-5hpWFkuPxIInBimT1pSpx2ruVptig3FXt-UNvZ2HzI4bAelM4MlrTqVO_lenvgcfpusvInHM2pGB8ssi4_yPZ' },
-      { id: 'mp9_sand', name: 'MP9 | Сухопутный', price: 5, rarity: 'milspec', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou6r8FABz7P7NYShR7924k5O0m_7zO6-fzj9U65Yp2rqT946i3AeyrhY5Ymv0IYecelc_N1qEr1LqkOnqgcW9vpXMzXU2uXQk4XfdmByx0x1IbuFom7XAHqP-E4pI' },
-      { id: 'nova_pred', name: 'Nova | Хищник', price: 15, rarity: 'milspec', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpouLWzKE5f2-r3ZTFB4924k5O0m_7zO6-fxWpT68An3OqSpdit21ftr0BlNWGncIWTJgRsYwvV_wO4yb_rhpbouM7Myid9-n51-FjAAM8' },
-      { id: 'glock_burn', name: 'Glock-18 | Горелка Бунзена', price: 30, rarity: 'restricted', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposbaqKAxf0v73fyhB4Nm3hr-Yksj4OrzZglRd6dd2j6eTpt3231bh-UM5YDz0J4TAIFQ2YFrTr1K6ybrvhJC-uZvNnXE16SZwsirbzUfiiAYMMLLaI0jUOw' },
-      { id: 'p90_grim', name: 'P90 | Мрачный рипер', price: 50, rarity: 'restricted', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpopuP1FAR17P7NYShR7924k5O0m_7zO6-fz25UupYhiLuWpYis3wLmqUJoZmDycYaScQY4NFvT_lK6xbvsgp-5vM7NnCRq63En-z-DyI4j44k6' },
-      { id: 'usp_lead', name: 'USP-S | Проводник', price: 75, rarity: 'classified', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpoo6m1FBRp3_bGcjhQ09-jq5WYh8j_OrfdqWhe5sN4mOTE8I2i21bk-kdoMmD2IYeUcFRqYFzX-Fe3wO3t1sW4vZmdnXRms3U8pSGKkG_V_64' },
-      { id: 'deagle_oxide', name: 'Desert Eagle | Оксидное пламя', price: 100, rarity: 'classified', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposr-kLAtl7PDdTjlH_9mkgL-OlvD4NoTck29Y_cg_2rCYpYms2AGxqEZpYWymdtDEewRtYA6F_lO_xO3th5Tvvp6cyCRkvCJx4XfczR2-gB9IO-E8m7XAHreShVqR' },
+    // ГЕНЕРАТОР 1001 ПОДАРКА С ПЛАВНЫМ РОСТОМ ЦЕН
+    const ALL_GIFTS_DB = [];
 
-      // 100 - 1 000 ₽
-      { id: 'ak_uncharted', name: 'AK-47 | Затерянный в пустоте', price: 250, rarity: 'restricted', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV09-5lpKKqPrxN7LEmyVQ7MEpiLuSrYmnjQO3-UdsY2v1LdOTc1dtY1vVqVntk-7phMW06M6fmyE16T5iuyhy6k1I2Q' },
-      { id: 'm4_flash', name: 'M4A1-S | Вспышка', price: 500, rarity: 'restricted', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhz2v_Nfz5H_uO1gb-Gw_alIInfn2xV_Pp8j-3I4IG70ALm-0U_a2umdtDBJAQ8ZVmD-AS4xOur0Me_6MzBy3Q2snUlsSrdnB2-iB1EZ7c716OACQLJ-3Gf2pE' },
-      { id: 'awp_pit', name: 'AWP | Гадюка', price: 750, rarity: 'restricted', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17P7NdTRH-t26q4SZlvD7PYTck29Y_cg_3uuU99ynigS1-ENtZDigcYSSdwZvNAyDqVO6lOi6gcS96MjIyyFq6CE8pSGKOIeP57c' },
-      { id: 'ak_elite', name: 'AK-47 | Элитное снаряжение', price: 1000, rarity: 'classified', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV08u_mpSOhcjnI7TDglRc7cF4n-SPpI2ti1Gy_EdoNWn3coLAewU9NwvR-FW8ku_o15DouMifm3Nh7Scm4XbemB210xhIcKUx0vS9w_pA' },
+    (function generate1000Gifts() {
+      const templates = [
+        { type: 'candy', name: 'Леденец Дурова', c1: '#ff4081', c2: '#00e5ff' },
+        { type: 'teddy', name: 'Мишка TON', c1: '#f6ad55', c2: '#dd6b20' },
+        { type: 'crystal', name: 'Кристалл Квант', c1: '#9f7aea', c2: '#6b46c1' },
+        { type: 'champagne', name: 'Шампанское Crystal', c1: '#48bb78', c2: '#ecc94b' },
+        { type: 'ring', name: 'Бриллиантовое Кольцо', c1: '#63b3ed', c2: '#ecc94b' },
+        { type: 'skull', name: 'Кибер Череп', c1: '#f56565', c2: '#e53e3e' },
+        { type: 'rocket', name: 'Ракета To The Moon', c1: '#fc8181', c2: '#3182ce' },
+        { type: 'crown', name: 'Корона Императора', c1: '#f6e05e', c2: '#d69e2e' },
+        { type: 'diamond', name: 'TON Diamond', c1: '#00c3ff', c2: '#0077ff' },
+        { type: 'durov_star', name: 'Звезда Павла Дурова', c1: '#ffd700', c2: '#ff9100' }
+      ];
 
-      // 1 000 - 100 000 ₽
-      { id: 'ak_redline', name: 'AK-47 | Красная линия', price: 2000, rarity: 'classified', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV08y5nY6fqPP9ILrDhGpI18h0juDU-MKt0Fex-kI4a2CicYecI1NoYV3T_FW9k-zv1pTu6pTOnXc1pGB8spBEfAAM' },
-      { id: 'm4_hyper', name: 'M4A1-S | Скоростной зверь', price: 4000, rarity: 'covert', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpou-6kejhz2v_Nfz5H_uO1gb-Gw_alIITfn2xV_Pp8j-3I4IG72VaxrxI_am-mcIeWdgdsMl_W_1ntyLi-hpC56snIzXZkpGB8stO40r-1' },
-      { id: 'awp_neo', name: 'AWP | Нео-нуар', price: 8000, rarity: 'covert', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FAR17PLfYQJD_9W7m5a0mvLwOq7cqWdQ-sJ0xOzAot-jiQa2_Us5YDr2cYSUewE2aV2BqVfryevoh8C16czMm3VmuSM8pSGK_k_Hq4M' },
-      { id: 'deagle_print', name: 'Desert Eagle | Поток информации', price: 15000, rarity: 'covert', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgposr-kLAtl7PDdTjlH_9mkgL-OlvD4NoTck29Y_cg_3uuUot-g31bjrhdpZ2Ghd4XBdwNtY1CEqVK4k7q-05e8tM7MziRhvHR25XbcnBHin1gSOaI5p4iC' },
-      { id: 'ak_vulcan', name: 'AK-47 | Вулкан', price: 35000, rarity: 'covert', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV092lnYmGmOHLPr7Vn35cpsQm3-nE8I2ii1Lg_UVoYTr2JYHBdQVoY12E_1Lrl-bt05Pt78vAnXFk6yY8pSGK2HByI68' },
-      { id: 'knife_bayo', name: 'M9 Bayonet | Дамасская сталь', price: 75000, rarity: 'gold', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbssyTnfqPn3fD594OO6nYeDg8j5Nr_Yg2YfupQgj72Xo9SgjQ21-xduY2ylLdSTdwJsNArS-gK-kufp0MDqvcubnXthenN253fbnkS1gx4YcKUx0vdnInre' },
-      { id: 'knife_karam', name: 'Karambit | Ваниль', price: 100000, rarity: 'gold', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbssyTnfqPn3fDh84OO7kYyOkvPLPr7Vn35cpsB03-2Wo92m2AG2_kdtam2iLYbAcAdtNV2ErAW2kO_phZDuuZvInXFk6SE8pSGKRAnI1o0' },
+      // Формируем 1001 подарок от 1 ₽ до 10 000 000 ₽
+      // 1) 1..100 ₽ -> 100 подарков (шаг 1 ₽)
+      for (let i = 1; i <= 100; i++) {
+        const t = templates[i % 3];
+        ALL_GIFTS_DB.push({
+          id: `gift_${i}`,
+          num: 1002 - i,
+          name: `${t.name} #${1002 - i}`,
+          price: i,
+          type: t.type,
+          c1: t.c1,
+          c2: t.c2,
+          rarity: 'common'
+        });
+      }
 
-      // 100 000 - 7 000 000 ₽
-      { id: 'knife_butter', name: 'Butterfly Knife | Волны Phase 2', price: 250000, rarity: 'gold', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbssyTnfqPn3fDhb4uO1kYyMhfT2IqnuhG5V18l4jeHVu43zjVbtr0NpZWyicY-ddQZsZQuEqVO2wru-hpDpvM6bynpi6z5iuyiSAt-H0g' },
-      { id: 'm9_ruby', name: 'M9 Bayonet | Рубин Doppler', price: 500000, rarity: 'gold', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpovbssyTnfqPn3fD594OO6nYeDg8j5Nr_Yg2YfupMp2ruXp9itjVXs_EprZ2yicNSQc1RoaQ7W_Fm8wr_ogpC4u5yInXBkviUj5XfUmUe0n1gSOeVX81_C' },
-      { id: 'awp_gungnir', name: 'AWP | Гунгнир', price: 1000000, rarity: 'covert', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FABz7PLfYQJF7dC_mL-In-L1IbzUklRc7cF4n-SPpI-i31aw_0E_NWincNeScQc9YAnV_FW3w-jphMS9u52cnSQy6CQmsS2InEGy0xhIcKUx0vyG13vS' },
-      { id: 'awp_dlore', name: 'AWP | Dragon Lore', price: 2500000, rarity: 'covert', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot621FABz7PLfYQJS5NO0m5O0m_7zO6-fzj9V7fp8j-3I4IG72ADk-xBsZ2v6I9SQcFVvNQqF_1m5kOnmhsW_7szNy3djuSIn4H3VnEeyhx1KaeZvm7XAHrT24d6r' },
-      { id: 'ak_case_blue', name: 'AK-47 | Поверхностная закалка Blue Gem', price: 7000000, rarity: 'classified', img: '-9a81dlWLwJ2UUGcVs_nsVtzdOEdtWwKGZZLQHTxDZ7I56KU0Zwwo4NUX4oFJZEHLbXH5ApeO4YmlhxYQknCRvCo04DEVlxkKgpot7HxfDhjxszJemkV09-5lpKKqPrxN7LEmyUCu50p072VoNmg2w23-kZkamGlLNeTdw86MAnT_FK4yO_o0JW9v8iYySZj6CE8pSGKx6iP_U4' }
-    ];
+      // 2) 105..1 000 ₽ -> 150 подарков
+      for (let i = 1; i <= 150; i++) {
+        const price = Math.round(100 + i * 6);
+        const t = templates[(i % 4) + 1];
+        ALL_GIFTS_DB.push({
+          id: `gift_${100 + i}`,
+          num: 900 - i,
+          name: `${t.name} #${900 - i}`,
+          price: price,
+          type: t.type,
+          c1: t.c1,
+          c2: t.c2,
+          rarity: 'rare'
+        });
+      }
+
+      // 3) 1 050..10 000 ₽ -> 200 подарков
+      for (let i = 1; i <= 200; i++) {
+        const price = Math.round(1000 + i * 45);
+        const t = templates[(i % 5) + 2];
+        ALL_GIFTS_DB.push({
+          id: `gift_${250 + i}`,
+          num: 750 - i,
+          name: `${t.name} #${750 - i}`,
+          price: price,
+          type: t.type,
+          c1: t.c1,
+          c2: t.c2,
+          rarity: 'epic'
+        });
+      }
+
+      // 4) 10 500..100 000 ₽ -> 200 подарков
+      for (let i = 1; i <= 200; i++) {
+        const price = Math.round(10000 + i * 450);
+        const t = templates[(i % 5) + 4];
+        ALL_GIFTS_DB.push({
+          id: `gift_${450 + i}`,
+          num: 550 - i,
+          name: `${t.name} #${550 - i}`,
+          price: price,
+          type: t.type,
+          c1: t.c1,
+          c2: t.c2,
+          rarity: 'legendary'
+        });
+      }
+
+      // 5) 105 000..1 000 000 ₽ -> 200 подарков
+      for (let i = 1; i <= 200; i++) {
+        const price = Math.round(100000 + i * 4500);
+        const t = templates[(i % 4) + 6];
+        ALL_GIFTS_DB.push({
+          id: `gift_${650 + i}`,
+          num: 350 - i,
+          name: `${t.name} #${350 - i}`,
+          price: price,
+          type: t.type,
+          c1: t.c1,
+          c2: t.c2,
+          rarity: 'mythic'
+        });
+      }
+
+      // 6) 1 050 000..10 000 000 ₽ -> 151 подарок
+      for (let i = 1; i <= 151; i++) {
+        let price = Math.round(1000000 + i * 59600);
+        if (i === 151) price = 10000000; // Топ 1 артефакт
+        const t = i > 140 ? templates[9] : templates[(i % 3) + 7];
+        ALL_GIFTS_DB.push({
+          id: `gift_${850 + i}`,
+          num: 152 - i,
+          name: (i === 151) ? `Звезда Павла Дурова #001` : `${t.name} #${152 - i}`,
+          price: price,
+          type: t.type,
+          c1: t.c1,
+          c2: t.c2,
+          rarity: 'mythic'
+        });
+      }
+
+      // Сортировка по цене железобетонно
+      ALL_GIFTS_DB.sort((a, b) => a.price - b.price);
+    })();
 
     // Игровое состояние
     let playerBalance = 100;
     let inventory = [
-      { ...ALL_SKINS_DB[3], uid: 1 } // Glock-18 Горелка Бунзена (30 ₽)
+      { ...ALL_GIFTS_DB[29], uid: 1 } // Стартовый подарок за 30 ₽
     ];
     let nextUid = 2;
 
-    let selectedMySkin = inventory[0];
-    let selectedTargetSkin = ALL_SKINS_DB[4]; // P90 Мрачный рипер (50 ₽)
+    let selectedMyGift = inventory[0];
+    let selectedTargetGift = ALL_GIFTS_DB[49]; // Подарок за 50 ₽ (~60% шанс)
     
     // Плавная анимация шанса и дуги
     let currentChance = 50.0;
@@ -686,9 +860,12 @@
     let isSpinning = false;
     let currentTab = 'inventory';
 
+    // Пагинация для каталогов
+    let renderedCount = 40;
+
     // Стрик СкинБро
     let streakActive = false;
-    let streakSavedSkin = null;
+    let streakSavedGift = null;
 
     window.addEventListener('DOMContentLoaded', () => {
       if (window.Telegram && window.Telegram.WebApp) {
@@ -708,14 +885,20 @@
       renderCurrentCatalog();
     }
 
-    // Переключение вкладок
+    // Переключение табов
     function switchTab(tab) {
       currentTab = tab;
+      renderedCount = 40;
       document.getElementById('tabBtnInv').classList.toggle('active', tab === 'inventory');
       document.getElementById('tabBtnShop').classList.toggle('active', tab === 'shop');
       document.getElementById('tabBtnTarget').classList.toggle('active', tab === 'target');
 
       document.getElementById('priceFilterBox').style.display = (tab === 'shop' || tab === 'target') ? 'flex' : 'none';
+      renderCurrentCatalog();
+    }
+
+    function handleFilterInput() {
+      renderedCount = 40;
       renderCurrentCatalog();
     }
 
@@ -725,6 +908,12 @@
       else if (currentTab === 'target') renderTargetCatalog();
     }
 
+    // Рендер иконки подарка
+    function getGiftSvg(item) {
+      const fn = GIFT_SVGS[item.type] || GIFT_SVGS.candy;
+      return fn(item.c1, item.c2);
+    }
+
     // 1. ИНВЕНТАРЬ (с кнопкой ПРОДАТЬ)
     function renderInventory() {
       const grid = document.getElementById('catalogGrid');
@@ -732,23 +921,21 @@
       document.getElementById('invCount').innerText = inventory.length;
 
       if (inventory.length === 0) {
-        grid.innerHTML = `<div class="empty-state">Инвентарь пуст. Загляни в магазин и купи стартовый скин!</div>`;
+        grid.innerHTML = `<div class="empty-state">Инвентарь пуст. Загляни в магазин и купи стартовый NFT!</div>`;
         return;
       }
 
       inventory.forEach(item => {
-        const isSel = selectedMySkin && selectedMySkin.uid === item.uid;
+        const isSel = selectedMyGift && selectedMyGift.uid === item.uid;
         const card = document.createElement('div');
-        card.className = `skin-card ${isSel ? 'selected' : ''}`;
-        card.onclick = () => selectMySkin(item);
+        card.className = `gift-card ${isSel ? 'selected' : ''}`;
+        card.onclick = () => selectMyGift(item);
         card.innerHTML = `
-          <div class="skin-rarity-bar" style="background: ${RARITY_COLORS[item.rarity]}"></div>
-          <div class="skin-card-img-wrap">
-            <img src="${STEAM_IMG_BASE + item.img}/360fx360f" alt="${item.name}">
-          </div>
-          <div class="skin-card-name">${item.name}</div>
-          <div class="skin-card-price">${formatRub(item.price)} ₽</div>
-          <button class="card-action-btn btn-sell-act" onclick="sellSkin(${item.uid}, event)">
+          <div class="gift-rarity-bar" style="background: ${RARITY_COLORS[item.rarity]}"></div>
+          <div class="gift-card-icon">${getGiftSvg(item)}</div>
+          <div class="gift-card-name">${item.name}</div>
+          <div class="gift-card-price">${formatRub(item.price)} ₽</div>
+          <button class="card-action-btn btn-sell-act" onclick="sellGift(${item.uid}, event)">
             Продать за ${formatRub(item.price)} ₽
           </button>
         `;
@@ -756,71 +943,86 @@
       });
     }
 
-    // Продажа скина из инвентаря
-    function sellSkin(uid, event) {
+    // Продажа подарка
+    function sellGift(uid, event) {
       event.stopPropagation();
       if (isSpinning) return;
 
       const item = inventory.find(i => i.uid === uid);
       if (!item) return;
 
-      // Баланс пополняется на полную стоимость скина!
       playerBalance += item.price;
       inventory = inventory.filter(i => i.uid !== uid);
 
-      if (selectedMySkin && selectedMySkin.uid === uid) {
-        selectedMySkin = inventory.length > 0 ? inventory[0] : null;
-        if (selectedMySkin) autoPickTargetForChance(50);
-        else selectedTargetSkin = null;
+      if (selectedMyGift && selectedMyGift.uid === uid) {
+        selectedMyGift = inventory.length > 0 ? inventory[0] : null;
+        if (selectedMyGift) autoPickTargetForChance(50);
+        else selectedTargetGift = null;
       }
 
       updateUI();
       renderCurrentCatalog();
     }
 
-    // 2. МАГАЗИН (ДОСТУПНЫ ВСЕ СКИНЫ)
+    // 2. МАГАЗИН (ВСЕ 1001 ПОДАРКОВ С СОРТИРОВКОЙ И ФИЛЬТРОМ)
     function renderShop() {
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
 
       const minVal = parseFloat(document.getElementById('filterPriceMin').value) || 0;
-      const maxVal = parseFloat(document.getElementById('filterPriceMax').value) || 10000000;
+      const maxVal = parseFloat(document.getElementById('filterPriceMax').value) || 100000000;
 
-      const items = ALL_SKINS_DB.filter(s => s.price >= minVal && s.price <= maxVal);
+      const filtered = ALL_GIFTS_DB.filter(s => s.price >= minVal && s.price <= maxVal);
 
-      items.forEach(item => {
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Подарков в этом диапазоне не найдено.</div>`;
+        return;
+      }
+
+      const slice = filtered.slice(0, renderedCount);
+
+      slice.forEach(item => {
         const canBuy = playerBalance >= item.price;
         const card = document.createElement('div');
-        card.className = 'skin-card';
+        card.className = 'gift-card';
         card.innerHTML = `
-          <div class="skin-rarity-bar" style="background: ${RARITY_COLORS[item.rarity]}"></div>
-          <div class="skin-card-img-wrap">
-            <img src="${STEAM_IMG_BASE + item.img}/360fx360f" alt="${item.name}">
-          </div>
-          <div class="skin-card-name">${item.name}</div>
-          <div class="skin-card-price">${formatRub(item.price)} ₽</div>
-          <button class="card-action-btn btn-buy-act" ${canBuy ? '' : 'disabled style="opacity:0.4"'} onclick="buySkin('${item.id}', event)">
+          <div class="gift-rarity-bar" style="background: ${RARITY_COLORS[item.rarity]}"></div>
+          <div class="gift-card-icon">${getGiftSvg(item)}</div>
+          <div class="gift-card-name">${item.name}</div>
+          <div class="gift-card-price">${formatRub(item.price)} ₽</div>
+          <button class="card-action-btn btn-buy-act" ${canBuy ? '' : 'disabled style="opacity:0.35"'} onclick="buyGift('${item.id}', event)">
             ${canBuy ? 'Купить' : 'Мало ₽'}
           </button>
         `;
         grid.appendChild(card);
       });
+
+      if (filtered.length > renderedCount) {
+        const btn = document.createElement('button');
+        btn.className = 'load-more-btn';
+        btn.innerText = `Показать ещё (осталось ${filtered.length - renderedCount})`;
+        btn.onclick = () => {
+          renderedCount += 40;
+          renderShop();
+        };
+        grid.appendChild(btn);
+      }
     }
 
-    // Покупка скина в магазине
-    function buySkin(id, event) {
+    // Покупка подарка
+    function buyGift(id, event) {
       event.stopPropagation();
       if (isSpinning) return;
 
-      const skin = ALL_SKINS_DB.find(s => s.id === id);
-      if (!skin || playerBalance < skin.price) return;
+      const gift = ALL_GIFTS_DB.find(s => s.id === id);
+      if (!gift || playerBalance < gift.price) return;
 
-      playerBalance -= skin.price;
-      const newSkin = { ...skin, uid: nextUid++ };
-      inventory.push(newSkin);
+      playerBalance -= gift.price;
+      const newGift = { ...gift, uid: nextUid++ };
+      inventory.push(newGift);
 
-      if (!selectedMySkin) {
-        selectedMySkin = newSkin;
+      if (!selectedMyGift) {
+        selectedMyGift = newGift;
         autoPickTargetForChance(50);
       }
 
@@ -828,55 +1030,66 @@
       switchTab('inventory');
     }
 
-    // 3. ВЫБОР ЖЕЛАЕМОГО СКИНА
+    // 3. ВЫБОР ЖЕЛАЕМОГО NFT (С ФИЛЬТРОМ И СОРТИРОВКОЙ)
     function renderTargetCatalog() {
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
 
       const minVal = parseFloat(document.getElementById('filterPriceMin').value) || 0;
-      const maxVal = parseFloat(document.getElementById('filterPriceMax').value) || 10000000;
+      const maxVal = parseFloat(document.getElementById('filterPriceMax').value) || 100000000;
 
-      const filtered = ALL_SKINS_DB.filter(s => s.price >= minVal && s.price <= maxVal);
+      const filtered = ALL_GIFTS_DB.filter(s => s.price >= minVal && s.price <= maxVal);
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">Скинов в диапазоне не найдено.</div>`;
+        grid.innerHTML = `<div class="empty-state">NFT подарков в диапазоне не найдено.</div>`;
         return;
       }
 
-      filtered.forEach(item => {
-        const isSel = selectedTargetSkin && selectedTargetSkin.id === item.id;
+      const slice = filtered.slice(0, renderedCount);
+
+      slice.forEach(item => {
+        const isSel = selectedTargetGift && selectedTargetGift.id === item.id;
         const card = document.createElement('div');
-        card.className = `skin-card ${isSel ? 'selected' : ''}`;
-        card.onclick = () => selectTargetSkinManually(item);
+        card.className = `gift-card ${isSel ? 'selected' : ''}`;
+        card.onclick = () => selectTargetGiftManually(item);
         card.innerHTML = `
-          <div class="skin-rarity-bar" style="background: ${RARITY_COLORS[item.rarity]}"></div>
-          <div class="skin-card-img-wrap">
-            <img src="${STEAM_IMG_BASE + item.img}/360fx360f" alt="${item.name}">
-          </div>
-          <div class="skin-card-name">${item.name}</div>
-          <div class="skin-card-price">${formatRub(item.price)} ₽</div>
+          <div class="gift-rarity-bar" style="background: ${RARITY_COLORS[item.rarity]}"></div>
+          <div class="gift-card-icon">${getGiftSvg(item)}</div>
+          <div class="gift-card-name">${item.name}</div>
+          <div class="gift-card-price">${formatRub(item.price)} ₽</div>
         `;
         grid.appendChild(card);
       });
+
+      if (filtered.length > renderedCount) {
+        const btn = document.createElement('button');
+        btn.className = 'load-more-btn';
+        btn.innerText = `Показать ещё (осталось ${filtered.length - renderedCount})`;
+        btn.onclick = () => {
+          renderedCount += 40;
+          renderTargetCatalog();
+        };
+        grid.appendChild(btn);
+      }
     }
 
-    // Выбор своего скина
-    function selectMySkin(skin) {
+    // Выбор своего подарка
+    function selectMyGift(gift) {
       if (isSpinning || streakActive) return;
-      selectedMySkin = skin;
+      selectedMyGift = gift;
 
       const activeBtn = document.querySelector('.btn-pct.active');
       if (activeBtn) {
         const pct = parseFloat(activeBtn.getAttribute('data-pct'));
         autoPickTargetForChance(pct);
-      } else if (selectedTargetSkin) {
+      } else if (selectedTargetGift) {
         calculateRealCustomChance();
       }
       updateUI();
       renderCurrentCatalog();
     }
 
-    // Клик по фиксированному проценту (автоподбор)
+    // Клик по кнопке процента: автоподбор
     function handlePresetClick(pct) {
       if (isSpinning || streakActive) return;
 
@@ -889,15 +1102,15 @@
     }
 
     function autoPickTargetForChance(pct) {
-      if (!selectedMySkin) return;
+      if (!selectedMyGift) return;
       currentChance = pct;
 
-      const idealPrice = selectedMySkin.price / (pct / 100);
-      let closest = ALL_SKINS_DB[0];
+      const idealPrice = selectedMyGift.price / (pct / 100);
+      let closest = ALL_GIFTS_DB[0];
       let minDiff = Infinity;
 
-      ALL_SKINS_DB.forEach(s => {
-        if (s.price > selectedMySkin.price) {
+      ALL_GIFTS_DB.forEach(s => {
+        if (s.price > selectedMyGift.price) {
           const diff = Math.abs(s.price - idealPrice);
           if (diff < minDiff) {
             minDiff = diff;
@@ -906,14 +1119,14 @@
         }
       });
 
-      selectedTargetSkin = closest;
+      selectedTargetGift = closest;
       smoothTransitionChance(pct);
     }
 
-    // Ручной выбор скина: честный математический расчет
-    function selectTargetSkinManually(targetSkin) {
+    // Ручной выбор подарка: расчет с ЖЕСТКИМ КАПОМ В 80%
+    function selectTargetGiftManually(targetGift) {
       if (isSpinning || streakActive) return;
-      selectedTargetSkin = targetSkin;
+      selectedTargetGift = targetGift;
 
       document.querySelectorAll('.btn-pct').forEach(b => b.classList.remove('active'));
       calculateRealCustomChance();
@@ -922,27 +1135,28 @@
     }
 
     function calculateRealCustomChance() {
-      if (!selectedMySkin || !selectedTargetSkin) return;
+      if (!selectedMyGift || !selectedTargetGift) return;
 
-      if (selectedTargetSkin.price <= selectedMySkin.price) {
-        currentChance = 80.0;
+      if (selectedTargetGift.price <= selectedMyGift.price) {
+        currentChance = 80.0; // Максимальный кап 80%
       } else {
-        let calc = (selectedMySkin.price / selectedTargetSkin.price) * 100;
-        if (calc > 80) calc = 80;
+        let calc = (selectedMyGift.price / selectedTargetGift.price) * 100;
+        // СТРОГОЕ ОГРАНИЧЕНИЕ: МАКСИМУМ 80%
+        if (calc > 80.0) calc = 80.0;
         if (calc < 0.001) calc = 0.001;
         currentChance = calc;
       }
       smoothTransitionChance(currentChance);
     }
 
-    // ПЛАВНАЯ АНИМАЦИЯ ИЗМЕНЕНИЯ ПРОЦЕНТА И ДУГИ (60 FPS LERP)
+    // Плавная анимация шанса и дуги
     function smoothTransitionChance(target) {
       if (animFrameId) cancelAnimationFrame(animFrameId);
 
       function step() {
         const diff = target - displayedChance;
         if (Math.abs(diff) > 0.01) {
-          displayedChance += diff * 0.18; // Плавное скольжение
+          displayedChance += diff * 0.18;
           drawBottomGaugeArc(displayedChance);
           renderChanceNumbers(displayedChance);
           animFrameId = requestAnimationFrame(step);
@@ -966,29 +1180,28 @@
 
     // Обновление интерфейса
     function updateUI() {
-      // Баланс
       document.getElementById('playerBalance').innerText = `${formatRub(playerBalance)} ₽`;
 
       // КНОПКА «Вернуть 100 ₽» ВИДНА ТОЛЬКО КОГДА БАЛАНС < 100 ₽
       const resetBtn = document.getElementById('btnResetBalance');
       resetBtn.style.display = (playerBalance < 100) ? 'block' : 'none';
 
-      // Слот Твой скин
-      if (selectedMySkin) {
-        document.getElementById('mySlotIcon').innerHTML = `<img src="${STEAM_IMG_BASE + selectedMySkin.img}/360fx360f" alt="">`;
-        document.getElementById('mySlotName').innerText = selectedMySkin.name;
-        document.getElementById('mySlotPrice').innerText = `${formatRub(selectedMySkin.price)} ₽`;
+      // Слот Твой подарок
+      if (selectedMyGift) {
+        document.getElementById('mySlotIcon').innerHTML = getGiftSvg(selectedMyGift);
+        document.getElementById('mySlotName').innerText = selectedMyGift.name;
+        document.getElementById('mySlotPrice').innerText = `${formatRub(selectedMyGift.price)} ₽`;
       } else {
         document.getElementById('mySlotIcon').innerHTML = '';
-        document.getElementById('mySlotName').innerText = 'Выбери скин';
+        document.getElementById('mySlotName').innerText = 'Выбери подарок';
         document.getElementById('mySlotPrice').innerText = '0 ₽';
       }
 
-      // Слот Желаемый скин
-      if (selectedTargetSkin) {
-        document.getElementById('targetSlotIcon').innerHTML = `<img src="${STEAM_IMG_BASE + selectedTargetSkin.img}/360fx360f" alt="">`;
-        document.getElementById('targetSlotName').innerText = selectedTargetSkin.name;
-        document.getElementById('targetSlotPrice').innerText = `${formatRub(selectedTargetSkin.price)} ₽`;
+      // Слот Желаемый NFT
+      if (selectedTargetGift) {
+        document.getElementById('targetSlotIcon').innerHTML = getGiftSvg(selectedTargetGift);
+        document.getElementById('targetSlotName').innerText = selectedTargetGift.name;
+        document.getElementById('targetSlotPrice').innerText = `${formatRub(selectedTargetGift.price)} ₽`;
       } else {
         document.getElementById('targetSlotIcon').innerHTML = '';
         document.getElementById('targetSlotName').innerText = 'Выбери цель';
@@ -996,20 +1209,20 @@
       }
 
       // Множитель xN
-      if (selectedMySkin && selectedTargetSkin && selectedMySkin.price > 0) {
-        const mult = (selectedTargetSkin.price / selectedMySkin.price).toFixed(2);
+      if (selectedMyGift && selectedTargetGift && selectedMyGift.price > 0) {
+        const mult = (selectedTargetGift.price / selectedMyGift.price).toFixed(2);
         document.getElementById('multiplierDisplay').innerText = `x${mult}`;
       } else {
         document.getElementById('multiplierDisplay').innerText = `x${(100 / currentChance).toFixed(2)}`;
       }
 
-      // Кнопка крутить
+      // Кнопка
       const btn = document.getElementById('btnUpgrade');
-      btn.disabled = isSpinning || !selectedMySkin || !selectedTargetSkin;
+      btn.disabled = isSpinning || !selectedMyGift || !selectedTargetGift;
       btn.innerText = streakActive ? '⚡ АВТО-СТРИК КРУТИТ...' : 'Крутить апгрейд';
     }
 
-    // Отрисовка дуги строго внизу (на 6 часов = 90° по экрану)
+    // Дуга на 6 часов
     function drawBottomGaugeArc(chance) {
       const arcPath = document.getElementById('gaugeArc');
       const cx = 130, cy = 130, r = 105;
@@ -1033,7 +1246,7 @@
 
     // ЗАПУСК АПГРЕЙДА
     function startUpgrade() {
-      if (isSpinning || !selectedMySkin || !selectedTargetSkin) return;
+      if (isSpinning || !selectedMyGift || !selectedTargetGift) return;
 
       isSpinning = true;
       updateUI();
@@ -1044,8 +1257,9 @@
       const roll = Math.random() * 100;
       const isWin = roll < currentChance;
 
+      // ШАНС СТРИКА СНИЖЕН: 10% при победе (было 25%)
       let hitLightningStreak = false;
-      if (!streakActive && isWin && Math.random() < 0.25) {
+      if (!streakActive && isWin && Math.random() < 0.10) {
         hitLightningStreak = true;
       }
 
@@ -1055,7 +1269,7 @@
       let finalAngle = 0;
 
       if (hitLightningStreak) {
-        finalAngle = bottomAngle + (Math.random() * 6 - 3);
+        finalAngle = bottomAngle + (Math.random() * 5 - 2.5);
       } else if (isWin) {
         const offset = (Math.random() * 2 - 1) * (halfSpan * 0.88);
         finalAngle = bottomAngle + offset;
@@ -1100,24 +1314,24 @@
     }
 
     function handleNormalWin() {
-      inventory = inventory.filter(i => i.uid !== selectedMySkin.uid);
-      const wonSkin = { ...selectedTargetSkin, uid: nextUid++ };
-      inventory.push(wonSkin);
+      inventory = inventory.filter(i => i.uid !== selectedMyGift.uid);
+      const wonGift = { ...selectedTargetGift, uid: nextUid++ };
+      inventory.push(wonGift);
 
-      selectedMySkin = wonSkin;
+      selectedMyGift = wonGift;
       autoPickTargetForChance(50);
       updateUI();
       renderCurrentCatalog();
     }
 
     function handleNormalFail() {
-      inventory = inventory.filter(i => i.uid !== selectedMySkin.uid);
-      selectedMySkin = inventory.length > 0 ? inventory[0] : null;
+      inventory = inventory.filter(i => i.uid !== selectedMyGift.uid);
+      selectedMyGift = inventory.length > 0 ? inventory[0] : null;
 
-      if (selectedMySkin) {
+      if (selectedMyGift) {
         autoPickTargetForChance(50);
       } else {
-        selectedTargetSkin = null;
+        selectedTargetGift = null;
       }
       updateUI();
       renderCurrentCatalog();
@@ -1125,9 +1339,9 @@
 
     function triggerSkinBroStreak() {
       streakActive = true;
-      inventory = inventory.filter(i => i.uid !== selectedMySkin.uid);
-      streakSavedSkin = { ...selectedTargetSkin, uid: nextUid++ };
-      selectedMySkin = streakSavedSkin;
+      inventory = inventory.filter(i => i.uid !== selectedMyGift.uid);
+      streakSavedGift = { ...selectedTargetGift, uid: nextUid++ };
+      selectedMyGift = streakSavedGift;
 
       currentChance = 50.0;
       smoothTransitionChance(50.0);
@@ -1137,7 +1351,7 @@
 
       const banner = document.getElementById('streakBanner');
       banner.style.display = 'block';
-      document.getElementById('streakPriceText').innerText = `${formatRub(streakSavedSkin.price)} ₽`;
+      document.getElementById('streakPriceText').innerText = `${formatRub(streakSavedGift.price)} ₽`;
 
       prepareNextStreakTarget();
       updateUI();
@@ -1148,10 +1362,10 @@
     }
 
     function handleStreakSuccessStep() {
-      streakSavedSkin = { ...selectedTargetSkin, uid: nextUid++ };
-      selectedMySkin = streakSavedSkin;
+      streakSavedGift = { ...selectedTargetGift, uid: nextUid++ };
+      selectedMyGift = streakSavedGift;
 
-      document.getElementById('streakPriceText').innerText = `${formatRub(streakSavedSkin.price)} ₽`;
+      document.getElementById('streakPriceText').innerText = `${formatRub(streakSavedGift.price)} ₽`;
       prepareNextStreakTarget();
       updateUI();
 
@@ -1161,27 +1375,30 @@
     }
 
     function prepareNextStreakTarget() {
-      const doublePrice = selectedMySkin.price * 2;
-      let nextTarget = ALL_SKINS_DB.find(s => s.price >= doublePrice);
+      const doublePrice = selectedMyGift.price * 2;
+      let nextTarget = ALL_GIFTS_DB.find(s => s.price >= doublePrice);
       if (!nextTarget) {
         nextTarget = {
           id: 'custom_streak_' + doublePrice,
-          name: `AK-47 | Стрик x2 [${formatRub(doublePrice)} ₽]`,
+          num: 1,
+          name: `TON Звезда x2 [${formatRub(doublePrice)} ₽]`,
           price: doublePrice,
-          rarity: 'gold',
-          img: ALL_SKINS_DB[ALL_SKINS_DB.length - 1].img
+          type: 'durov_star',
+          c1: '#ffd700',
+          c2: '#00f0ff',
+          rarity: 'mythic'
         };
       }
-      selectedTargetSkin = nextTarget;
+      selectedTargetGift = nextTarget;
     }
 
+    // ПРОИГРЫШ В СТРИКЕ: ПОДАРОК СОХРАНЯЕТСЯ!
     function handleStreakFailWithSave() {
       streakActive = false;
       document.getElementById('streakBanner').style.display = 'none';
 
-      // ПРИ ЛУЗЕ В СТРИКЕ СКИН НЕ СГОРАЕТ, А СОХРАНЯЕТСЯ!
-      inventory.push(streakSavedSkin);
-      selectedMySkin = streakSavedSkin;
+      inventory.push(streakSavedGift);
+      selectedMyGift = streakSavedGift;
 
       autoPickTargetForChance(50);
       updateUI();
