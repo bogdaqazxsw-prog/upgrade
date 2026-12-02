@@ -2,1625 +2,1588 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Telegram NFT Gifts Upgrader</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Liquid Glass NFT Upgrader</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    :root {
-      --bg: #030305;
-      --card-bg: rgba(255, 255, 255, 0.035);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --card-hover: rgba(255, 255, 255, 0.07);
-      --glass-gloss: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.01) 100%);
-      --text: #ffffff;
-      --text-muted: #888899;
-      --win: #00ff88;
-      --win-glow: rgba(0, 255, 136, 0.4);
-      --fail: #ff3344;
-      --fail-glow: rgba(255, 51, 68, 0.4);
-      --mono-btn: rgba(255, 255, 255, 0.08);
-      --mono-btn-border: rgba(255, 255, 255, 0.18);
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      user-select: none;
-      -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
+      background-color: #000000;
+      color: #f1f3f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       min-height: 100vh;
-      overflow-x: hidden;
       display: flex;
       flex-direction: column;
-      position: relative;
+      align-items: center;
+      padding-bottom: 35px;
+      overflow-x: hidden;
+      background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.03) 0%, transparent 65%);
     }
 
-    /* Фоновое свечение */
-    body::before {
-      content: '';
-      position: fixed;
-      top: -15%;
-      left: 15%;
-      width: 320px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.04) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* HEADER */
-    header {
+    /* Верхний бар Liquid Glass */
+    .top-bar {
+      width: 100%;
+      max-width: 480px;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(14, 14, 18, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(3, 3, 5, 0.88);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--card-border);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
-    .user-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .user-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .user-info {
+    .user-info-box {
       display: flex;
       flex-direction: column;
     }
 
-    .user-name {
-      font-size: 13px;
-      font-weight: 600;
-      color: #bbb;
-    }
-
-    .user-balance {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      color: #fff;
-    }
-
-    .header-actions {
+    .user-tag {
+      font-size: 10px;
+      color: #718096;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
+    }
+    .cloud-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #00e676;
+      box-shadow: 0 0 6px #00e676;
     }
 
-    .topup-btn {
+    .balance-box {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .balance-val {
+      font-size: 19px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Кнопка сброса (видна ТОЛЬКО если баланс < 100 ₽ И инвентарь пуст) */
+    .btn-reset-bal {
       display: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
       padding: 7px 12px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
       cursor: pointer;
       backdrop-filter: blur(10px);
       transition: all 0.2s;
     }
-
-    .topup-btn:active {
+    .btn-reset-bal:active {
       transform: scale(0.95);
-      background: rgba(255, 255, 255, 0.18);
+      background: #ffffff;
+      color: #000000;
     }
 
-    /* MAIN CONTAINER */
-    main {
-      flex: 1;
-      position: relative;
-      z-index: 1;
-      padding-bottom: 84px;
-    }
-
-    .tab-content {
+    /* Баннер секретного кода */
+    .cheat-banner {
       display: none;
-      padding: 16px;
-      animation: fadeIn 0.2s ease-out;
+      width: 92%;
+      max-width: 440px;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 11px;
+      color: #ffffff;
+      font-weight: 900;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.25);
+      animation: pulseGlass 1.2s infinite alternate;
+    }
+    @keyframes pulseGlass {
+      from { box-shadow: 0 0 8px rgba(255,255,255,0.15); }
+      to { box-shadow: 0 0 24px rgba(255,255,255,0.4); }
     }
 
-    .tab-content.active {
-      display: block;
+    /* Баннер авто-стрика */
+    .streak-banner {
+      display: none;
+      width: 92%;
+      max-width: 440px;
+      margin-top: 10px;
+      background: rgba(0, 230, 118, 0.08);
+      border: 1px solid #00e676;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 11px;
+      color: #00e676;
+      font-weight: 900;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      box-shadow: 0 0 20px rgba(0, 230, 118, 0.2);
+      animation: pulseStreak 1.2s infinite alternate;
+    }
+    @keyframes pulseStreak {
+      from { box-shadow: 0 0 6px rgba(0,230,118,0.25); }
+      to { box-shadow: 0 0 18px rgba(0,230,118,0.6); }
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* LIQUID GLASS CARDS */
-    .glass-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 18px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .glass-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--glass-gloss);
-      pointer-events: none;
-    }
-
-    /* SLOTS */
-    .slots-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    /* Карточки слотов VS */
+    .versus-container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px;
       gap: 12px;
-      margin-bottom: 16px;
     }
 
-    .slot-box {
-      min-height: 185px;
-      padding: 12px;
+    .slot-card {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 10px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      min-height: 135px;
       justify-content: center;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      position: relative;
-    }
-
-    .slot-box:active {
-      transform: scale(0.98);
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
-    .slot-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .slot-empty-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 1px dashed rgba(255, 255, 255, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      color: rgba(255, 255, 255, 0.4);
-      margin-bottom: 8px;
+      backdrop-filter: blur(14px);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.06);
     }
 
     .slot-title {
-      font-size: 12px;
-      font-weight: 700;
-      max-width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      font-size: 9px;
+      color: #718096;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
     }
 
-    .slot-sub {
-      font-size: 10px;
-      color: var(--text-muted);
-      margin-top: 2px;
+    .slot-icon-wrap {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px 0;
+    }
+    .slot-icon-wrap svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8));
+    }
+
+    .slot-name {
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      color: #ffffff;
+      max-width: 130px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .slot-price {
       font-size: 12px;
-      font-weight: 800;
-      color: #fff;
-      margin-top: 4px;
+      font-weight: 900;
+      color: #a0aec0;
+      margin-top: 2px;
     }
 
-    /* TELEGRAM NFT GIFT CONTAINER */
-    .tg-gift-art {
-      width: 80px;
-      height: 80px;
-      margin: 4px 0 8px 0;
+    .vs-divider {
+      font-size: 13px;
+      font-weight: 900;
+      color: #4a5568;
+      font-style: italic;
+    }
+
+    /* КРУГ АПГРЕЙДА */
+    .wheel-section {
       position: relative;
+      width: 270px;
+      height: 270px;
+      margin: 4px auto;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .tg-gift-art svg {
+    .wheel-svg {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 6px 14px rgba(255, 255, 255, 0.12));
     }
 
-    .tg-num-badge {
+    .gauge-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.05);
+      stroke-width: 16;
+    }
+
+    /* Активная дуга (монохром в дефолте) */
+    .gauge-arc {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 16;
+      stroke-linecap: round;
+      transition: stroke 0.3s ease, filter 0.3s ease;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));
+    }
+
+    /* ИСХОДЫ: ТОЛЬКО ЗДЕСЬ ПОЯВЛЯЕТСЯ ЦВЕТ */
+    .gauge-arc.win {
+      stroke: #00e676 !important;
+      filter: drop-shadow(0 0 20px rgba(0, 230, 118, 0.95)) !important;
+    }
+    .gauge-arc.fail {
+      stroke: #ff1744 !important;
+      filter: drop-shadow(0 0 20px rgba(255, 23, 68, 0.95)) !important;
+    }
+
+    /* Метка сектора Молнии 5% на 6 часах */
+    .lightning-sector-mark {
       position: absolute;
-      top: 8px;
-      right: 8px;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: #ffffff;
-    }
-
-    /* GAUGE CANVAS */
-    .gauge-wrapper {
-      position: relative;
-      width: 100%;
-      height: 250px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-    }
-
-    #gaugeCanvas {
-      width: 100%;
-      height: 100%;
-      max-width: 330px;
-      max-height: 250px;
-    }
-
-    .chance-center-overlay {
-      position: absolute;
-      top: 42%;
+      bottom: 8px;
       left: 50%;
-      transform: translate(-50%, -50%);
+      transform: translateX(-50%);
+      width: 24px;
+      height: 24px;
+      background: rgba(0, 230, 118, 0.15);
+      border: 1px solid #00e676;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px rgba(0, 230, 118, 0.4);
+      z-index: 5;
+    }
+    .lightning-sector-mark svg {
+      width: 14px;
+      height: 14px;
+      fill: #00e676;
+    }
+
+    /* Монохромная стрелка из матового хрома */
+    .needle-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 10;
+      transform: rotate(0deg);
+    }
+
+    .needle-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Инфо по центру */
+    .wheel-center-info {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
       pointer-events: none;
     }
 
-    .chance-val {
+    .chance-number {
       font-size: 32px;
       font-weight: 900;
-      letter-spacing: -0.5px;
       color: #ffffff;
-      text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.9);
     }
 
-    .chance-sub {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--text-muted);
-    }
-
-    .streak-badge {
-      position: absolute;
-      bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 11px;
-      font-weight: 700;
-      color: #bbb;
-    }
-
-    .streak-badge.active-streak {
-      border-color: var(--win);
-      color: var(--win);
-      box-shadow: 0 0 14px var(--win-glow);
-    }
-
-    /* PERCENT BUTTONS */
-    .pct-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .pct-btn {
-      padding: 10px 0;
-      border-radius: 12px;
-      background: var(--mono-btn);
-      border: 1px solid var(--mono-btn-border);
-      color: #fff;
+    .chance-multiplier {
       font-size: 13px;
       font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      backdrop-filter: blur(10px);
-      transition: all 0.15s;
+      color: #a0aec0;
+      margin-top: -2px;
     }
 
-    .pct-btn:active {
-      transform: scale(0.92);
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    /* UPGRADE MAIN BUTTON */
-    .upgrade-action-btn {
+    /* Кнопки процентов Liquid Glass */
+    .pct-selector {
       width: 100%;
-      padding: 16px;
-      border-radius: 16px;
-      background: #ffffff;
-      color: #000000;
-      border: none;
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
-      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .upgrade-action-btn:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-      box-shadow: none;
-      transform: none !important;
-    }
-
-    .upgrade-action-btn:not(:disabled):active {
-      transform: scale(0.97);
-    }
-
-    /* FILTERS BAR */
-    .filters-bar {
+      max-width: 440px;
       display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 16px;
+    }
+
+    .btn-pct {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 9px 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #718096;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.2s;
+    }
+    .btn-pct.active {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Главная кнопка */
+    .action-btn-wrapper {
+      width: 100%;
+      max-width: 440px;
+      padding: 10px 16px;
+    }
+
+    .btn-upgrade {
+      width: 100%;
+      background: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 14px;
+      font-weight: 900;
+      color: #000000;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(255, 255, 255, 0.18);
+      transition: all 0.2s;
+    }
+    .btn-upgrade:disabled {
+      background: rgba(255, 255, 255, 0.04);
+      color: #4a5568;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* Навигация табов */
+    .tabs-nav {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 8px;
+      padding: 0 16px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      color: #718096;
+      padding: 10px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+    }
+    .tab-btn.active {
+      color: #ffffff;
+    }
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 10%;
+      width: 80%;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+    }
+
+    /* Фильтр цен */
+    .filter-price-box {
+      width: 100%;
+      max-width: 440px;
+      padding: 10px 16px 4px 16px;
+      display: flex;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 14px;
     }
 
     .filter-input {
       flex: 1;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--card-border);
-      color: #fff;
-      font-size: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      color: #ffffff;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
       outline: none;
     }
-
-    .filter-input::placeholder {
-      color: #666;
-    }
-
     .filter-input:focus {
-      border-color: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.35);
     }
 
-    /* STRICT 2-PER-ROW GRID */
-    .items-grid {
+    /* СЕТКА ПОДАРКОВ (СТРОГО 2 В РЯД) */
+    .catalog-grid {
+      width: 100%;
+      max-width: 440px;
       display: grid;
-      grid-template-columns: repeat(2, 1fr) !important;
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
+      padding: 10px 16px;
     }
 
-    .item-card {
+    .gift-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
       padding: 12px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      transition: all 0.2s;
       cursor: pointer;
       position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      transition: all 0.2s;
     }
-
-    .item-card:active {
+    .gift-card:active {
       transform: scale(0.97);
     }
+    .gift-card.selected {
+      border-color: #ffffff;
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.15);
+    }
 
-    .item-card-title {
-      font-size: 12px;
+    .gift-card-icon {
+      width: 76px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0;
+    }
+    .gift-card-icon svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.8));
+    }
+
+    .gift-card-name {
+      font-size: 11px;
       font-weight: 700;
-      color: #eee;
-      margin-top: 4px;
-      width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      color: #e2e8f0;
+      text-align: center;
+      line-height: 1.3;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .item-card-model {
-      font-size: 10px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-      width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .item-card-price {
+    .gift-card-price {
       font-size: 12px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 8px;
-      width: 100%;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      font-weight: 900;
+      color: #a0aec0;
+      margin-top: 4px;
     }
 
-    .card-btn {
+    /* Кнопки на карточках */
+    .card-action-btn {
+      margin-top: 8px;
       width: 100%;
-      padding: 8px 0;
-      border-radius: 10px;
+      border: none;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 7px 0;
+      border-radius: 8px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.15s;
+    }
+    .btn-buy-act {
       background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+    .btn-buy-act:not(:disabled):active {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .btn-sell-act {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #cbd5e0;
+    }
+    .btn-sell-act:active {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .load-more-btn {
+      grid-column: span 2;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #a0aec0;
+      padding: 10px;
+      border-radius: 12px;
       font-size: 11px;
       font-weight: 800;
       cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .card-btn:active {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    /* BOTTOM NAV */
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 68px;
-      background: rgba(3, 3, 5, 0.88);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid var(--card-border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      z-index: 100;
-    }
-
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .nav-item.active {
-      color: #ffffff;
-    }
-
-    .nav-item.active .nav-icon {
-      transform: translateY(-2px);
-      color: #ffffff;
-    }
-
-    .nav-icon {
-      font-size: 20px;
-      transition: transform 0.2s;
-    }
-
-    .nav-title {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    /* MODAL */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(12px);
-      z-index: 200;
-      display: none;
-      align-items: flex-end;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-      opacity: 1;
-    }
-
-    .modal-sheet {
-      width: 100%;
-      height: 85vh;
-      background: #08080c;
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 24px 24px 0 0;
-      display: flex;
-      flex-direction: column;
-      padding: 16px;
-      transform: translateY(100%);
-      transition: transform 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
-    }
-
-    .modal-overlay.open .modal-sheet {
-      transform: translateY(0);
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .modal-title {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .modal-close {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.1);
-      border: none;
-      color: #fff;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .modal-body {
-      flex: 1;
-      overflow-y: auto;
-      padding-bottom: 20px;
-    }
-
-    /* TOAST */
-    .toast {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-50px);
-      padding: 12px 22px;
-      border-radius: 16px;
-      background: rgba(10, 10, 15, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      backdrop-filter: blur(20px);
-      z-index: 300;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       text-align: center;
-      max-width: 90%;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      margin-top: 4px;
     }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    .toast.win {
-      border-color: var(--win);
-      color: var(--win);
-      box-shadow: 0 0 25px var(--win-glow);
-    }
-
-    .toast.fail {
-      border-color: var(--fail);
-      color: var(--fail);
-      box-shadow: 0 0 25px var(--fail-glow);
+    .load-more-btn:active {
+      border-color: #ffffff;
+      color: #ffffff;
     }
 
     .empty-state {
-      padding: 40px 16px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 600;
       grid-column: span 2;
+      text-align: center;
+      color: #4a5568;
+      font-size: 12px;
+      padding: 30px 10px;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
-  <header>
-    <div class="user-pill">
-      <div class="user-avatar" id="userAvatar">U</div>
-      <div class="user-info">
-        <span class="user-name" id="userName">Владелец NFT</span>
-        <span class="user-balance" id="userBalance">0 ₽</span>
+  <!-- Верхний бар -->
+  <div class="top-bar">
+    <div class="user-info-box">
+      <div class="user-tag" id="userTag">
+        <span class="cloud-dot"></span>
+        <span id="userNameLabel">Игрок</span>
+      </div>
+      <div class="balance-box">
+        <span class="balance-val" id="playerBalance">100 ₽</span>
       </div>
     </div>
-    <div class="header-actions">
-      <button class="topup-btn" id="topUpBtn" onclick="handleTopUp()">Пополнить до 100 ₽</button>
+    <!-- Показывается ТОЛЬКО если баланс < 100 ₽ И инвентарь пуст -->
+    <button class="btn-reset-bal" id="btnResetBalance" onclick="resetBalanceTo100()">Пополнить до 100 ₽</button>
+  </div>
+
+  <!-- Баннер секретного кода -->
+  <div class="cheat-banner" id="cheatBanner">
+    💎 СЕКРЕТНЫЙ КОД АКТИВИРОВАН! +15 000 000 ₽
+  </div>
+
+  <!-- Баннер авто-стрика -->
+  <div class="streak-banner" id="streakBanner">
+    ⚡ СТРИК Х2 АКТИВЕН! ТЕКУЩИЙ ПОДАРОК: <span id="streakPriceText">0 ₽</span>
+  </div>
+
+  <!-- Блок слотов (VS) -->
+  <div class="versus-container">
+    <div class="slot-card" id="mySlotCard">
+      <span class="slot-title">Твой подарок</span>
+      <div class="slot-icon-wrap" id="mySlotIcon"></div>
+      <div class="slot-name" id="mySlotName">Выбери подарок</div>
+      <div class="slot-price" id="mySlotPrice">0 ₽</div>
     </div>
-  </header>
 
-  <!-- MAIN -->
-  <main>
-    <!-- TAB 1: UPGRADE -->
-    <section class="tab-content active" id="tab-upgrade">
-      
-      <!-- SLOTS -->
-      <div class="slots-container">
-        <!-- INPUT -->
-        <div class="glass-card slot-box" id="inputSlot" onclick="openInventorySelect()">
-          <span class="slot-label">Твой NFT</span>
-          <div id="inputSlotContent">
-            <div class="slot-empty-icon">+</div>
-            <div class="slot-title">Выбрать предмет</div>
-          </div>
-        </div>
+    <div class="vs-divider">VS</div>
 
-        <!-- TARGET -->
-        <div class="glass-card slot-box" id="targetSlot" onclick="openTargetModal()">
-          <span class="slot-label">Цель NFT</span>
-          <div id="targetSlotContent">
-            <div class="slot-empty-icon">🎯</div>
-            <div class="slot-title">Выбрать цель</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- GAUGE CANVAS -->
-      <div class="glass-card gauge-wrapper">
-        <canvas id="gaugeCanvas" width="600" height="480"></canvas>
-        <div class="chance-center-overlay">
-          <div class="chance-val" id="chanceDisplay">0.0%</div>
-          <div class="chance-sub">Шанс победы</div>
-        </div>
-        <div class="streak-badge" id="streakBadge">
-          <span>⚡ 5% Сектор: Стрик</span>
-        </div>
-      </div>
-
-      <!-- PERCENT BUTTONS -->
-      <div class="pct-row">
-        <button class="pct-btn" onclick="selectPresetPercent(10)">10%</button>
-        <button class="pct-btn" onclick="selectPresetPercent(20)">20%</button>
-        <button class="pct-btn" onclick="selectPresetPercent(30)">30%</button>
-        <button class="pct-btn" onclick="selectPresetPercent(50)">50%</button>
-        <button class="pct-btn" onclick="selectPresetPercent(75)">75%</button>
-      </div>
-
-      <!-- ACTION BUTTON -->
-      <button class="upgrade-action-btn" id="upgradeBtn" onclick="startUpgrade()" disabled>
-        Улучшить
-      </button>
-
-    </section>
-
-    <!-- TAB 2: INVENTORY -->
-    <section class="tab-content" id="tab-inventory">
-      <div class="items-grid" id="inventoryGrid"></div>
-    </section>
-
-    <!-- TAB 3: SHOP -->
-    <section class="tab-content" id="tab-shop">
-      <div class="filters-bar">
-        <input type="number" class="filter-input" id="shopMinPrice" placeholder="Мин ₽" oninput="renderShop()">
-        <input type="number" class="filter-input" id="shopMaxPrice" placeholder="Макс ₽" oninput="renderShop()">
-      </div>
-      <div class="items-grid" id="shopGrid"></div>
-    </section>
-  </main>
-
-  <!-- BOTTOM NAV -->
-  <nav id="bottomNav">
-    <div class="nav-item active" onclick="switchTab('upgrade')">
-      <div class="nav-icon">⚡</div>
-      <div class="nav-title">Апгрейд</div>
-    </div>
-    <div class="nav-item" onclick="switchTab('inventory')">
-      <div class="nav-icon">🎒</div>
-      <div class="nav-title">Инвентарь</div>
-    </div>
-    <div class="nav-item" onclick="switchTab('shop')">
-      <div class="nav-icon">💎</div>
-      <div class="nav-title">Магазин</div>
-    </div>
-  </nav>
-
-  <!-- TARGET MODAL -->
-  <div class="modal-overlay" id="targetModal" onclick="closeTargetModal(event)">
-    <div class="modal-sheet" onclick="event.stopPropagation()">
-      <div class="modal-header">
-        <div class="modal-title">Выбор цели апгрейда</div>
-        <button class="modal-close" onclick="closeTargetModal()">✕</button>
-      </div>
-      <div class="filters-bar">
-        <input type="number" class="filter-input" id="targetMinPrice" placeholder="Мин ₽" oninput="renderTargetGrid()">
-        <input type="number" class="filter-input" id="targetMaxPrice" placeholder="Макс ₽" oninput="renderTargetGrid()">
-      </div>
-      <div class="modal-body">
-        <div class="items-grid" id="targetGrid"></div>
-      </div>
+    <div class="slot-card" id="targetSlotCard">
+      <span class="slot-title">Желаемый NFT</span>
+      <div class="slot-icon-wrap" id="targetSlotIcon"></div>
+      <div class="slot-name" id="targetSlotName">Выбери цель</div>
+      <div class="slot-price" id="targetSlotPrice">0 ₽</div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div class="toast" id="toast"></div>
+  <!-- КРУГ АПГРЕЙДА -->
+  <div class="wheel-section">
+    <svg class="wheel-svg" viewBox="0 0 260 260">
+      <circle class="gauge-bg" cx="130" cy="130" r="105" />
+      <path id="gaugeArc" class="gauge-arc" d="" />
+    </svg>
+
+    <!-- Сектор молнии 5% на 6 часах -->
+    <div class="lightning-sector-mark" title="Сектор Молнии 5%">
+      <svg viewBox="0 0 24 24">
+        <path d="M7 2v11h3v9l7-12h-4l4-8z"/>
+      </svg>
+    </div>
+
+    <!-- Монохромная стрелка из матового хрома -->
+    <div class="needle-container" id="needleSpinner">
+      <svg class="needle-svg" viewBox="0 0 260 260">
+        <defs>
+          <filter id="whiteGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#ffffff" flood-opacity="0.8"/>
+          </filter>
+        </defs>
+        <polygon points="130,12 122,34 138,34" fill="#ffffff" stroke="#ffffff" stroke-width="2" filter="url(#whiteGlow)" />
+        <line x1="130" y1="34" x2="130" y2="70" stroke="#ffffff" stroke-width="3" stroke-linecap="round" filter="url(#whiteGlow)" />
+        <circle cx="130" cy="130" r="5" fill="#ffffff" />
+      </svg>
+    </div>
+
+    <!-- Инфо по центру -->
+    <div class="wheel-center-info">
+      <div class="chance-number" id="chanceDisplay">50.00%</div>
+      <div class="chance-multiplier" id="multiplierDisplay">x2.00</div>
+    </div>
+  </div>
+
+  <!-- Кнопки выбора процента (макс 75% <= 80%) -->
+  <div class="pct-selector">
+    <button class="btn-pct" data-pct="10" onclick="handlePresetClick(10)">10%</button>
+    <button class="btn-pct" data-pct="20" onclick="handlePresetClick(20)">20%</button>
+    <button class="btn-pct" data-pct="30" onclick="handlePresetClick(30)">30%</button>
+    <button class="btn-pct active" data-pct="50" onclick="handlePresetClick(50)">50%</button>
+    <button class="btn-pct" data-pct="75" onclick="handlePresetClick(75)">75%</button>
+  </div>
+
+  <!-- Кнопка АПГРЕЙД -->
+  <div class="action-btn-wrapper">
+    <button class="btn-upgrade" id="btnUpgrade" onclick="startUpgrade()">Крутить апгрейд</button>
+  </div>
+
+  <!-- Табы навигации -->
+  <div class="tabs-nav">
+    <button class="tab-btn active" id="tabBtnInv" onclick="switchTab('inventory')">Инвентарь (<span id="invCount">0</span>)</button>
+    <button class="tab-btn" id="tabBtnShop" onclick="switchTab('shop')">Магазин (1 041)</button>
+    <button class="tab-btn" id="tabBtnTarget" onclick="switchTab('target')">Желаемый NFT</button>
+  </div>
+
+  <!-- Фильтр цен -->
+  <div class="filter-price-box" id="priceFilterBox" style="display: none;">
+    <input type="number" class="filter-input" id="filterPriceMin" placeholder="От (₽)" oninput="handleFilterInput()">
+    <input type="number" class="filter-input" id="filterPriceMax" placeholder="До (₽)" oninput="handleFilterInput()">
+  </div>
+
+  <!-- Каталог предметов (СТРОГО 2 В РЯД) -->
+  <div class="catalog-grid" id="catalogGrid"></div>
 
   <script>
-    /* ==========================================================================
-       1. ГЕНЕРАТОР ОФИЦИАЛЬНЫХ МОДЕЛЕЙ TELEGRAM NFT GIFTS (SVG ВЕКТОР)
-       ========================================================================== */
-    function generateTelegramGiftSVG(type, seed) {
-      // Монохромные градиенты Liquid Glass
-      let bodyArt = '';
-
-      switch (type) {
-        case 'cap': // Кепка Дурова (Durov's Cap)
-          bodyArt = `
-            <ellipse cx="32" cy="38" rx="22" ry="12" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
-            <path d="M14 36 C14 20, 50 20, 50 36 Z" fill="rgba(255,255,255,0.12)" stroke="#ffffff" stroke-width="1.5"/>
-            <path d="M12 36 C22 46, 42 46, 52 36" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
-            <polygon points="32,24 34,28 38,28 35,30 36,34 32,32 28,34 29,30 26,28 30,28" fill="#ffffff"/>
-          `;
-          break;
-
-        case 'pepe': // Плюшевый Пепе (Plush Pepe)
-          bodyArt = `
-            <ellipse cx="32" cy="35" rx="20" ry="17" fill="rgba(255,255,255,0.08)" stroke="#ffffff" stroke-width="1.5"/>
-            <!-- Глаза Пепе -->
-            <ellipse cx="23" cy="23" rx="7" ry="8" fill="rgba(255,255,255,0.15)" stroke="#ffffff" stroke-width="1.5"/>
-            <ellipse cx="41" cy="23" rx="7" ry="8" fill="rgba(255,255,255,0.15)" stroke="#ffffff" stroke-width="1.5"/>
-            <circle cx="24" cy="23" r="3" fill="#ffffff"/>
-            <circle cx="40" cy="23" r="3" fill="#ffffff"/>
-            <!-- Улыбка -->
-            <path d="M20 38 Q32 46 44 38" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-          `;
-          break;
-
-        case 'ring': // Перстень с печаткой (Signet Ring)
-          bodyArt = `
-            <circle cx="32" cy="38" r="16" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="4"/>
-            <polygon points="22,20 42,20 46,28 32,34 18,28" fill="rgba(255,255,255,0.15)" stroke="#ffffff" stroke-width="1.5"/>
-            <line x1="22" y1="20" x2="32" y2="34" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
-            <line x1="42" y1="20" x2="32" y2="34" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
-          `;
-          break;
-
-        case 'star': // Звезда Telegram
-          bodyArt = `
-            <polygon points="32,8 39,23 55,23 42,34 47,50 32,40 17,50 22,34 9,23 25,23" fill="rgba(255,255,255,0.12)" stroke="#ffffff" stroke-width="1.5"/>
-            <circle cx="32" cy="29" r="6" fill="#ffffff" opacity="0.3"/>
-          `;
-          break;
-
-        case 'gem': // TON Diamond
-          bodyArt = `
-            <polygon points="32,10 52,24 32,54 12,24" fill="rgba(255,255,255,0.08)" stroke="#ffffff" stroke-width="1.5"/>
-            <polygon points="20,24 32,14 44,24 32,48" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
-          `;
-          break;
-
-        case 'trophy': // Кубок Telegram
-          bodyArt = `
-            <path d="M20 16 H44 V28 C44 38 20 38 20 28 Z" fill="rgba(255,255,255,0.12)" stroke="#ffffff" stroke-width="1.5"/>
-            <path d="M20 20 C12 20 12 28 20 28" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
-            <path d="M44 20 C52 20 52 28 44 28" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
-            <rect x="28" y="38" width="8" height="8" fill="rgba(255,255,255,0.3)"/>
-            <rect x="22" y="46" width="20" height="6" rx="2" fill="rgba(255,255,255,0.2)" stroke="#ffffff" stroke-width="1"/>
-          `;
-          break;
-
-        case 'rose': // Вечная Роза
-          bodyArt = `
-            <circle cx="32" cy="26" r="14" fill="rgba(255,255,255,0.08)" stroke="#ffffff" stroke-width="1.5"/>
-            <path d="M24 24 C28 16 36 16 40 24 C38 32 26 32 24 24 Z" fill="rgba(255,255,255,0.2)"/>
-            <path d="M32 40 L32 54" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
-            <path d="M32 46 Q40 44 42 40" fill="none" stroke="#ffffff" stroke-width="1.5"/>
-          `;
-          break;
-
-        case 'potion': // Магическое зелье
-          bodyArt = `
-            <path d="M28 14 H36 V20 L46 38 C48 44 44 50 36 50 H28 C20 50 16 44 18 38 L28 20 Z" fill="rgba(255,255,255,0.08)" stroke="#ffffff" stroke-width="1.5"/>
-            <circle cx="30" cy="38" r="3" fill="#ffffff" opacity="0.6"/>
-            <circle cx="36" cy="42" r="2" fill="#ffffff" opacity="0.8"/>
-            <rect x="29" y="10" width="6" height="4" rx="1" fill="#ffffff"/>
-          `;
-          break;
-
-        case 'watch': // Durov's Tourbillon
-          bodyArt = `
-            <circle cx="32" cy="32" r="18" fill="rgba(255,255,255,0.08)" stroke="#ffffff" stroke-width="2"/>
-            <rect x="24" y="6" width="16" height="8" rx="2" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-            <rect x="24" y="50" width="16" height="8" rx="2" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-            <line x1="32" y1="32" x2="32" y2="20" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
-            <line x1="32" y1="32" x2="40" y2="32" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
-            <circle cx="32" cy="32" r="3" fill="#ffffff"/>
-          `;
-          break;
-
-        case 'key': // Ключ Генезиса
-          bodyArt = `
-            <circle cx="32" cy="18" r="9" fill="none" stroke="#ffffff" stroke-width="2"/>
-            <circle cx="32" cy="18" r="4" fill="rgba(255,255,255,0.2)"/>
-            <line x1="32" y1="27" x2="32" y2="52" stroke="#ffffff" stroke-width="3"/>
-            <path d="M32 42 H40 M32 48 H38" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
-          `;
-          break;
-
-        default: // Singularity Core
-          bodyArt = `
-            <circle cx="32" cy="32" r="16" fill="rgba(255,255,255,0.06)" stroke="#ffffff" stroke-width="1.5"/>
-            <ellipse cx="32" cy="32" rx="24" ry="8" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" transform="rotate(-25 32 32)"/>
-            <circle cx="32" cy="32" r="8" fill="#ffffff"/>
-          `;
-          break;
+    // ПРОЦЕДУРНЫЙ ГЕНЕРАТОР УНИКАЛЬНЫХ LIQUID-GLASS МОДЕЛЕЙ ДЛЯ ПОДАРКОВ
+    function renderUniqueGiftSvg(seed) {
+      function rnd(s) {
+        const x = Math.sin(seed * 997 + s * 1337) * 10000;
+        return x - Math.floor(x);
       }
 
+      const archetype = Math.floor(rnd(1) * 8);
+      const rot = Math.floor(rnd(2) * 360);
+      const innerScale = 0.4 + rnd(3) * 0.35;
+      const facetCount = 4 + Math.floor(rnd(4) * 5);
+
+      let outerShape = '';
+      let innerDetails = '';
+
+      if (archetype === 0) {
+        const p1 = 15 + rnd(5) * 15;
+        const p2 = 85 - rnd(6) * 15;
+        outerShape = `<polygon points="50,8 ${p2},35 70,88 30,88 ${p1},35" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>`;
+        innerDetails = `
+          <polygon points="50,8 70,88 30,88" fill="rgba(255,255,255,0.12)"/>
+          <line x1="50" y1="8" x2="50" y2="88" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+        `;
+      } else if (archetype === 1) {
+        outerShape = `<circle cx="50" cy="50" r="38" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>`;
+        innerDetails = `
+          <ellipse cx="50" cy="50" rx="38" ry="${10 + rnd(7)*20}" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" transform="rotate(${rot} 50 50)"/>
+          <circle cx="50" cy="50" r="${15 * innerScale}" fill="rgba(255,255,255,0.2)"/>
+        `;
+      } else if (archetype === 2) {
+        let pts = [];
+        for (let i = 0; i < facetCount * 2; i++) {
+          const r = i % 2 === 0 ? 40 : 18 + rnd(8)*10;
+          const a = (i * Math.PI) / facetCount;
+          pts.push(`${50 + r * Math.sin(a)},${50 - r * Math.cos(a)}`);
+        }
+        outerShape = `<polygon points="${pts.join(' ')}" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>`;
+        innerDetails = `<circle cx="50" cy="50" r="8" fill="#ffffff" opacity="0.8"/>`;
+      } else if (archetype === 3) {
+        outerShape = `<polygon points="18,72 24,30 40,52 50,18 60,52 76,30 82,72" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>`;
+        innerDetails = `
+          <rect x="18" y="72" width="64" height="10" rx="3" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)"/>
+          <circle cx="50" cy="18" r="4" fill="#fff"/>
+        `;
+      } else if (archetype === 4) {
+        outerShape = `<polygon points="20,38 35,18 65,18 80,38 50,86" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>`;
+        innerDetails = `
+          <polygon points="35,18 65,18 58,38 42,38" fill="rgba(255,255,255,0.18)"/>
+          <line x1="20" y1="38" x2="80" y2="38" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        `;
+      } else if (archetype === 5) {
+        outerShape = `<circle cx="50" cy="50" r="34" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="8"/>`;
+        innerDetails = `
+          <polygon points="50,14 62,26 50,38 38,26" fill="#ffffff" opacity="0.85"/>
+          <circle cx="50" cy="50" r="12" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+        `;
+      } else if (archetype === 6) {
+        outerShape = `<path d="M50 14 C62 25 70 48 68 70 L32 70 C30 48 38 25 50 14 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>`;
+        innerDetails = `
+          <circle cx="50" cy="38" r="8" fill="none" stroke="#fff" stroke-width="2.5"/>
+          <polygon points="32,60 18,74 34,74" fill="rgba(255,255,255,0.25)"/>
+          <polygon points="68,60 82,74 66,74" fill="rgba(255,255,255,0.25)"/>
+        `;
+      } else {
+        outerShape = `<polygon points="50,6 61,32 88,32 67,50 75,76 50,60 25,76 33,50 12,32 39,32" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>`;
+        innerDetails = `
+          <circle cx="50" cy="46" r="10" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+          <circle cx="50" cy="46" r="4" fill="#ffffff"/>
+        `;
+      }
+
+      const gloss = `<path d="M25,20 Q50,10 75,20 Q50,30 25,20 Z" fill="#ffffff" opacity="0.2"/>`;
+
       return `
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Фоновый Telegram NFT паттерн -->
-          <circle cx="32" cy="32" r="28" fill="rgba(255,255,255,0.02)"/>
-          <circle cx="32" cy="32" r="27" stroke="rgba(255,255,255,0.05)" stroke-dasharray="2 4"/>
-          ${bodyArt}
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <radialGradient id="glassGrad_${seed}" cx="50%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.6"/>
+            </radialGradient>
+          </defs>
+          ${outerShape}
+          ${innerDetails}
+          ${gloss}
         </svg>
       `;
     }
 
-    /* ==========================================================================
-       2. БАЗА ДАННЫХ: 1,046 NFT ПОДАРКОВ (ОТ 1 ₽ ДО 100 МИЛЛИАРДОВ ₽)
-       ========================================================================== */
-    const TG_CATALOG = [
-      { type: 'star', name: "Telegram Star", model: "Spark" },
-      { type: 'rose', name: "Eternal Rose", model: "Silver Leaf" },
-      { type: 'potion', name: "Magic Potion", model: "Mana Vapor" },
-      { type: 'gem', name: "TON Diamond", model: "Prism Crystal" },
-      { type: 'ring', name: "Signet Ring", model: "Onyx Shadow" },
-      { type: 'trophy', name: "Champion Trophy", model: "Titanium" },
-      { type: 'pepe', name: "Plush Pepe", model: "Cozy Plush" },
-      { type: 'cap', name: "Durov's Cap", model: "Midnight" },
-      { type: 'watch', name: "Durov's Watch", model: "Chronograph" },
-      { type: 'key', name: "Genesis Key", model: "Cipher" },
-      { type: 'core', name: "Singularity Core", model: "Dark Void" }
-    ];
-
+    // БАЗА 1 041 УНИКАЛЬНОГО ПОДАРКА
     const ALL_GIFTS_DB = [];
+    const GIFTS_BY_ID = {};
 
-    // 1. Первые 1,001 подарков (1 ₽ -> 10,000,000 ₽)
-    for (let i = 1; i <= 1001; i++) {
-      const rank = 1002 - i;
-      let price;
-      if (rank === 1) price = 1;
-      else if (rank === 1001) price = 10000000;
-      else {
-        const factor = (rank - 1) / 1000;
-        price = Math.round(Math.pow(factor, 3.4) * 10000000);
-        if (price < 1) price = rank;
+    (function generateAllGifts() {
+      const prefixes = ["Liquid Glass", "Obsidian", "Frosted", "Chrome", "Platinum", "Vapor", "Aether", "Quantum", "Hyper", "Null", "Carbon"];
+      const nouns = ["Кристалл", "Сфера", "Призма", "Звезда", "Корона", "Осколок", "Ядро", "Реликвия", "Куб", "Артефакт"];
+
+      // 1..100 ₽ -> 100 шт
+      for (let i = 1; i <= 100; i++) {
+        const seed = 1002 - i;
+        const name = (i === 1) ? `Фрагмент Стекла #1001` : `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`;
+        ALL_GIFTS_DB.push({ id: `g_${i}`, seed, name, price: i });
       }
 
-      const catIdx = (i - 1) % TG_CATALOG.length;
-      const cat = TG_CATALOG[catIdx];
-      const numberStr = `#${String(i).padStart(4, '0')}`;
-
-      ALL_GIFTS_DB.push({
-        id: i,
-        type: cat.type,
-        name: `${cat.name}`,
-        number: numberStr,
-        model: cat.model,
-        price: price
-      });
-    }
-
-    // 2. 45 легендарных хай-тир NFT подарков (10 млн ₽ -> 100 МИЛЛИАРДОВ ₽)
-    const APEX_COUNT = 45;
-    const START_P = 10000000;
-    const END_P = 100000000000; // 100 Млрд ₽
-
-    const APEX_SPECIFIC = [
-      { type: 'cap', name: "Durov's Cap", number: "#1111", model: "Black Velvet" },
-      { type: 'pepe', name: "Plush Pepe", number: "#0777", model: "Lucky Froggo" },
-      { type: 'gem', name: "TON Diamond", number: "#1111", model: "Pure Obsidian" },
-      { type: 'ring', name: "Signet Ring", number: "#0007", model: "Black Diamond" },
-      { type: 'watch', name: "Durov's Watch", number: "#0010", model: "Tourbillon Space" },
-      { type: 'pepe', name: "Plush Pepe", number: "#1111", model: "Monochrome Matte" },
-      { type: 'cap', name: "Durov's Cap", number: "#0777", model: "Triple Seven" },
-      { type: 'trophy', name: "Champion Trophy", number: "#0001", model: "Absolute Chrome" },
-      { type: 'key', name: "Genesis Key", number: "#0001", model: "Decrypted Root" },
-      { type: 'pepe', name: "Plush Pepe", number: "#0001", model: "Genesis Pepe" },
-      { type: 'cap', name: "Durov's Cap", number: "#0001", model: "Founder Edition" },
-      { type: 'core', name: "Singularity Core", number: "#0001", model: "Event Horizon" },
-      { type: 'star', name: "Durov's Star", number: "#0001", model: "Genesis Absolute" }
-    ];
-
-    for (let k = 0; k < APEX_COUNT; k++) {
-      const step = (k + 1) / APEX_COUNT;
-      let price = Math.round(START_P * Math.pow(END_P / START_P, step));
-
-      if (price > 1000000000) {
-        price = Math.round(price / 100000000) * 100000000;
-      } else if (price > 100000000) {
-        price = Math.round(price / 10000000) * 10000000;
-      } else {
-        price = Math.round(price / 500000) * 500000;
-      }
-      if (k === APEX_COUNT - 1) price = END_P;
-
-      const id = 1001 + (k + 1);
-
-      // Подбираем имя из культовых или генерируем
-      let itemMeta;
-      if (k >= APEX_COUNT - APEX_SPECIFIC.length) {
-        itemMeta = APEX_SPECIFIC[k - (APEX_COUNT - APEX_SPECIFIC.length)];
-      } else {
-        const cat = TG_CATALOG[k % TG_CATALOG.length];
-        const num = [ '0333', '0555', '0888', '0999', '1337', '0042', '0023' ][k % 7];
-        itemMeta = {
-          type: cat.type,
-          name: cat.name,
-          number: `#${num}`,
-          model: `High Roller Tier`
-        };
+      // 105..1 000 ₽ -> 150 шт
+      for (let i = 1; i <= 150; i++) {
+        const seed = 901 - i;
+        const price = Math.round(100 + i * 6);
+        ALL_GIFTS_DB.push({ id: `g_${100+i}`, seed, name: `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`, price });
       }
 
-      ALL_GIFTS_DB.push({
-        id: id,
-        type: itemMeta.type,
-        name: itemMeta.name,
-        number: itemMeta.number,
-        model: itemMeta.model,
-        price: price
-      });
-    }
+      // 1 050..10 000 ₽ -> 200 шт
+      for (let i = 1; i <= 200; i++) {
+        const seed = 751 - i;
+        const price = Math.round(1000 + i * 45);
+        ALL_GIFTS_DB.push({ id: `g_${250+i}`, seed, name: `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`, price });
+      }
 
-    // Сортировка строго по возрастанию цены
-    ALL_GIFTS_DB.sort((a, b) => a.price - b.price);
+      // 10 500..100 000 ₽ -> 200 шт
+      for (let i = 1; i <= 200; i++) {
+        const seed = 551 - i;
+        const price = Math.round(10000 + i * 450);
+        ALL_GIFTS_DB.push({ id: `g_${450+i}`, seed, name: `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`, price });
+      }
 
-    /* ==========================================================================
-       3. СТЕЙТ ПРИЛОЖЕНИЯ И АНТИ-АБУЗ F5
-       ========================================================================== */
-    const STORAGE_KEY = 'nft_upgrader_save_v3';
-    const CHEAT_SEQUENCE = [75, 30, 20, 50, 10];
-    let recentPercentClicks = [];
+      // 105 000..1 000 000 ₽ -> 200 шт
+      for (let i = 1; i <= 200; i++) {
+        const seed = 351 - i;
+        const price = Math.round(100000 + i * 4500);
+        ALL_GIFTS_DB.push({ id: `g_${650+i}`, seed, name: `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`, price });
+      }
 
+      // 1 050 000..10 000 000 ₽ -> 151 шт
+      for (let i = 1; i <= 151; i++) {
+        const seed = 152 - i;
+        let price = Math.round(1000000 + i * 59600);
+        let name = `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`;
+        if (i === 151) {
+          price = 10000000;
+          name = "Звезда Дурова #0001";
+        }
+        ALL_GIFTS_DB.push({ id: `g_${850+i}`, seed, name, price });
+      }
+
+      // 10 000 000..100 000 000 000 ₽ -> 40 шт (плавный рост цены, ×1.2589 за шаг)
+      for (let k = 1; k <= 40; k++) {
+        const seed = 1001 + k; // уникальные seed 1002..1041 (модели не повторяются)
+        let price = Math.pow(10, 7 + k / 10);
+        const mag = Math.pow(10, Math.floor(Math.log10(price)) - 2); // округление до 3 значащих цифр
+        price = Math.round(price / mag) * mag;
+        let name = `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`;
+        if (k === 40) {
+          price = 100000000000;
+          name = "Сингулярность #1041";
+        }
+        ALL_GIFTS_DB.push({ id: `g_${1001 + k}`, seed, name, price });
+      }
+
+      ALL_GIFTS_DB.sort((a, b) => a.price - b.price);
+      ALL_GIFTS_DB.forEach(g => { GIFTS_BY_ID[g.id] = g; });
+    })();
+
+    // Игровое состояние
     let playerBalance = 100;
     let inventory = [];
-    let itemUidCounter = 1;
+    let nextUid = 1;
 
-    let currentInputItem = null;
-    let currentTargetItem = null;
-    let currentChance = 0;
+    let selectedMyGift = null;
+    let selectedTargetGift = null;
+
+    let currentChance = 50.0;
+    let displayedChance = 50.0;
+    let animFrameId = null;
+
+    let currentNeedleRotation = 0;
     let isSpinning = false;
-    let isInStreak = false;
-    let streakAccumulatedItem = null;
+    let currentTab = 'inventory';
+    let renderedCount = 30;
 
-    // Форматирование цен до 100 МЛРД ₽
-    function formatPrice(val) {
-      if (val >= 1000000000) {
-        const b = val / 1000000000;
-        return (b % 1 === 0 ? b : b.toFixed(2).replace(/\.?0+$/, '')) + ' млрд ₽';
-      }
-      if (val >= 1000000) {
-        const m = val / 1000000;
-        return (m % 1 === 0 ? m : m.toFixed(2).replace(/\.?0+$/, '')) + ' млн ₽';
-      }
-      return val.toLocaleString('ru-RU') + ' ₽';
+    let streakActive = false;
+    let streakSavedGift = null;
+
+    // СЕКРЕТНАЯ КОМБИНАЦИЯ: 75 -> 30 -> 20 -> 50 -> 10 => +15 000 000 ₽
+    const CHEAT_SEQUENCE = [75, 30, 20, 50, 10];
+    let cheatProgressIndex = 0;
+
+    // ===================== СОХРАНЕНИЕ =====================
+    const SAVE_KEY = 'nft_upgrader_save_v1';
+
+    // Компактная упаковка предмета (в облаке Telegram лимит 4096 символов)
+    function packItem(it) {
+      if (!it) return null;
+      return GIFTS_BY_ID[it.id] ? { id: it.id, uid: it.uid } : it;
+    }
+    function unpackItem(it) {
+      if (!it) return null;
+      const base = GIFTS_BY_ID[it.id];
+      return base ? { ...base, uid: it.uid } : it;
     }
 
-    // Инициализация Telegram WebApp с блокировкой свайпа релоада
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.expand();
-      tg.ready();
-      // Запрещаем жест "pull to refresh" / "swipe down to close"
-      if (tg.disableVerticalSwipes) {
-        tg.disableVerticalSwipes();
-      }
-      if (tg.initDataUnsafe?.user) {
-        const u = tg.initDataUnsafe.user;
-        document.getElementById('userName').textContent = u.first_name || 'Владелец NFT';
-        document.getElementById('userAvatar').textContent = (u.first_name || 'U')[0].toUpperCase();
-      }
-    }
+    // invOverride / streakGiftOverride — для фиксации результата ДО анимации (защита от F5)
+    function saveProgress(invOverride, streakGiftOverride) {
+      const inv = invOverride || inventory;
+      const sg = (streakGiftOverride !== undefined)
+        ? streakGiftOverride
+        : ((streakActive && streakSavedGift) ? streakSavedGift : null);
 
-    // Загрузка сейва
-    function loadProgress() {
-      const applyData = (data) => {
-        if (!data) return;
-        try {
-          const parsed = typeof data === 'string' ? JSON.parse(data) : data;
-          if (parsed.balance !== undefined) playerBalance = parsed.balance;
-          if (Array.isArray(parsed.inventory)) inventory = parsed.inventory;
-          if (parsed.uidCounter !== undefined) itemUidCounter = parsed.uidCounter;
-        } catch (e) {
-          console.error("Ошибка парсинга", e);
-        }
-        updateHeaderUI();
-        renderInventory();
-      };
-
-      if (tg?.CloudStorage) {
-        tg.CloudStorage.getItem(STORAGE_KEY, (err, val) => {
-          if (!err && val) applyData(val);
-          else {
-            const local = localStorage.getItem(STORAGE_KEY);
-            if (local) applyData(local);
-            else updateHeaderUI();
-          }
-        });
-      } else {
-        const local = localStorage.getItem(STORAGE_KEY);
-        if (local) applyData(local);
-        else updateHeaderUI();
-      }
-    }
-
-    // Моментальное сохранение (Атомарно)
-    function saveProgress() {
-      const payload = JSON.stringify({
-        balance: playerBalance,
-        inventory: inventory,
-        uidCounter: itemUidCounter
+      const data = JSON.stringify({
+        playerBalance,
+        inventory: inv.map(packItem),
+        streakGift: sg ? packItem(sg) : null,
+        nextUid,
+        ts: Date.now()
       });
 
+      // 1) синхронно в localStorage — мгновенно, переживает F5
+      try { localStorage.setItem(SAVE_KEY, data); } catch (e) {}
+
+      // 2) в облако Telegram
       try {
-        localStorage.setItem(STORAGE_KEY, payload);
+        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.CloudStorage) {
+          window.Telegram.WebApp.CloudStorage.setItem(SAVE_KEY, data, () => {});
+        }
+      } catch (e) {}
+    }
+
+    async function loadProgress() {
+      let local = null;
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) local = JSON.parse(raw);
       } catch (e) {}
 
-      if (tg?.CloudStorage) {
-        tg.CloudStorage.setItem(STORAGE_KEY, payload, () => {});
-      }
+      const cloud = await new Promise((resolve) => {
+        let done = false;
+        const finish = (v) => { if (!done) { done = true; resolve(v); } };
+        try {
+          if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.CloudStorage) {
+            window.Telegram.WebApp.CloudStorage.getItem(SAVE_KEY, (err, val) => {
+              if (!err && val) {
+                try { finish(JSON.parse(val)); return; } catch (e) {}
+              }
+              finish(null);
+            });
+            setTimeout(() => finish(null), 2500);
+          } else {
+            finish(null);
+          }
+        } catch (e) { finish(null); }
+      });
 
-      updateHeaderUI();
+      // берём более свежее сохранение
+      if (local && cloud) return ((local.ts || 0) >= (cloud.ts || 0)) ? local : cloud;
+      return local || cloud || null;
     }
 
-    function updateHeaderUI() {
-      document.getElementById('userBalance').textContent = formatPrice(playerBalance);
-      
-      const topUpBtn = document.getElementById('topUpBtn');
-      // Кнопка строго при балансе < 100 ₽ И пустом инвентаре
-      if (playerBalance < 100 && inventory.length === 0) {
-        topUpBtn.style.display = 'block';
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.expand();
+        window.Telegram.WebApp.ready();
+
+        const user = window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+        if (user && user.first_name) {
+          document.getElementById('userNameLabel').innerText = user.first_name;
+        }
+      }
+
+      const saved = await loadProgress();
+      let resumeStreakGift = null;
+
+      if (saved && typeof saved.playerBalance === 'number') {
+        playerBalance = saved.playerBalance;
+        inventory = Array.isArray(saved.inventory) ? saved.inventory.map(unpackItem).filter(Boolean) : [];
+        resumeStreakGift = saved.streakGift ? unpackItem(saved.streakGift) : null;
+
+        let maxUid = 0;
+        inventory.forEach(i => { if (i.uid > maxUid) maxUid = i.uid; });
+        if (resumeStreakGift && resumeStreakGift.uid > maxUid) maxUid = resumeStreakGift.uid;
+        nextUid = Math.max(saved.nextUid || 1, maxUid + 1);
       } else {
-        topUpBtn.style.display = 'none';
+        playerBalance = 100;
+        inventory = [{ ...ALL_GIFTS_DB[29], uid: nextUid++ }];
+        saveProgress();
       }
-    }
 
-    function handleTopUp() {
+      if (resumeStreakGift) {
+        // Страница обновлена посреди авто-стрика — стрик продолжается, обойти его нельзя
+        streakActive = true;
+        streakSavedGift = resumeStreakGift;
+        selectedMyGift = resumeStreakGift;
+        currentChance = 50.0;
+        document.querySelectorAll('.btn-pct').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-pct') === '50');
+        });
+        document.getElementById('streakBanner').style.display = 'block';
+        document.getElementById('streakPriceText').innerText = `${formatRub(streakSavedGift.price)} ₽`;
+        prepareNextStreakTarget();
+        smoothTransitionChance(50.0);
+      } else {
+        selectedMyGift = inventory.length > 0 ? inventory[0] : null;
+        if (selectedMyGift) {
+          autoPickTargetForChance(50);
+        } else {
+          selectedTargetGift = ALL_GIFTS_DB[49];
+          smoothTransitionChance(50.0);
+        }
+      }
+
+      updateUI();
+      renderCurrentCatalog();
+
+      if (resumeStreakGift) {
+        setTimeout(() => {
+          if (streakActive && !isSpinning) startUpgrade();
+        }, 1600);
+      }
+    });
+
+    function resetBalanceTo100() {
+      if (isSpinning || streakActive) return;
       if (playerBalance < 100 && inventory.length === 0) {
         playerBalance = 100;
         saveProgress();
-        showToast('Баланс пополнен до 100 ₽!', 'win');
+        updateUI();
+        renderCurrentCatalog();
       }
     }
 
-    /* ==========================================================================
-       4. GAUGE & АНИМАЦИЯ (6 O'CLOCK, 5% СЕКТОР СТРИКА)
-       ========================================================================== */
-    const canvas = document.getElementById('gaugeCanvas');
-    const ctx = canvas.getContext('2d');
+    function switchTab(tab) {
+      currentTab = tab;
+      renderedCount = 30;
+      document.getElementById('tabBtnInv').classList.toggle('active', tab === 'inventory');
+      document.getElementById('tabBtnShop').classList.toggle('active', tab === 'shop');
+      document.getElementById('tabBtnTarget').classList.toggle('active', tab === 'target');
 
-    const NEEDLE_BASE_ANGLE = Math.PI / 2; // 6 часов
-    let currentNeedleAngle = NEEDLE_BASE_ANGLE;
-    let targetArcSpan = 0;
-    let animatedArcSpan = 0;
-
-    function drawGauge() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const cx = canvas.width / 2;
-      const cy = canvas.height / 2;
-      const radius = 180;
-
-      animatedArcSpan += (targetArcSpan - animatedArcSpan) * 0.12;
-
-      // Окружность подложки
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
-      ctx.lineWidth = 14;
-      ctx.lineCap = 'round';
-      ctx.stroke();
-
-      // Сектор победы (в центре на 6 часах)
-      if (animatedArcSpan > 0.01) {
-        const startA = NEEDLE_BASE_ANGLE - animatedArcSpan / 2;
-        const endA = NEEDLE_BASE_ANGLE + animatedArcSpan / 2;
-
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius, startA, endA);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
-        ctx.lineWidth = 14;
-        ctx.lineCap = 'round';
-        ctx.shadowColor = 'rgba(255, 255, 255, 0.35)';
-        ctx.shadowBlur = 14;
-        ctx.stroke();
-        ctx.shadowBlur = 0;
-      }
-
-      // Физический сектор стрика (5% от 360° = 18°)
-      const streakSpan = (5 / 100) * (Math.PI * 2);
-      const sStart = NEEDLE_BASE_ANGLE - streakSpan / 2;
-      const sEnd = NEEDLE_BASE_ANGLE + streakSpan / 2;
-
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius + 12, sStart, sEnd);
-      ctx.strokeStyle = isInStreak ? 'var(--win)' : 'rgba(255, 255, 255, 0.35)';
-      ctx.lineWidth = 4;
-      ctx.stroke();
-
-      // Стрелка
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(currentNeedleAngle);
-
-      ctx.beginPath();
-      ctx.moveTo(-7, 0);
-      ctx.lineTo(7, 0);
-      ctx.lineTo(0, radius - 10);
-      ctx.closePath();
-      ctx.fillStyle = isInStreak ? '#00ff88' : '#ffffff';
-      ctx.shadowColor = isInStreak ? 'rgba(0,255,136,0.6)' : 'rgba(255,255,255,0.4)';
-      ctx.shadowBlur = 12;
-      ctx.fill();
-
-      ctx.beginPath();
-      ctx.arc(0, 0, 10, 0, Math.PI * 2);
-      ctx.fillStyle = '#030305';
-      ctx.strokeStyle = isInStreak ? '#00ff88' : '#ffffff';
-      ctx.lineWidth = 3;
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.restore();
-
-      requestAnimationFrame(drawGauge);
-    }
-    requestAnimationFrame(drawGauge);
-
-    function updateGaugeArc() {
-      const cappedChance = Math.min(80, Math.max(0, currentChance));
-      targetArcSpan = (cappedChance / 100) * (Math.PI * 2);
-      document.getElementById('chanceDisplay').textContent = cappedChance.toFixed(1) + '%';
-
-      const btn = document.getElementById('upgradeBtn');
-      btn.disabled = (!currentInputItem || !currentTargetItem || isSpinning || cappedChance <= 0);
+      document.getElementById('priceFilterBox').style.display = (tab === 'shop' || tab === 'target') ? 'flex' : 'none';
+      renderCurrentCatalog();
     }
 
-    /* ==========================================================================
-       5. КАТАЛОГИ, МАГАЗИН И ИНВЕНТАРЬ (СТРОГО 2 В РЯД)
-       ========================================================================== */
+    function handleFilterInput() {
+      renderedCount = 30;
+      renderCurrentCatalog();
+    }
+
+    function renderCurrentCatalog() {
+      if (currentTab === 'inventory') renderInventory();
+      else if (currentTab === 'shop') renderShop();
+      else if (currentTab === 'target') renderTargetCatalog();
+    }
+
+    // 1. ИНВЕНТАРЬ
     function renderInventory() {
-      const grid = document.getElementById('inventoryGrid');
+      const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
+      document.getElementById('invCount').innerText = inventory.length;
 
       if (inventory.length === 0) {
-        grid.innerHTML = '<div class="empty-state">Инвентарь пуст.<br>Купи NFT в магазине или пополни баланс!</div>';
+        grid.innerHTML = `<div class="empty-state">Инвентарь пуст. Купи предмет в магазине!</div>`;
         return;
       }
 
       inventory.forEach(item => {
+        const isSel = selectedMyGift && selectedMyGift.uid === item.uid;
         const card = document.createElement('div');
-        card.className = 'glass-card item-card';
+        card.className = `gift-card ${isSel ? 'selected' : ''}`;
+        card.onclick = () => selectMyGift(item);
         card.innerHTML = `
-          <div class="tg-num-badge">${item.number}</div>
-          <div class="tg-gift-art">${generateTelegramGiftSVG(item.type, item.id)}</div>
-          <div class="item-card-title">${item.name}</div>
-          <div class="item-card-model">${item.model}</div>
-          <div class="item-card-price">${formatPrice(item.price)}</div>
-          <button class="card-btn" onclick="sellItem(${item.uid}, event)">Продать</button>
+          <div class="gift-card-icon">${renderUniqueGiftSvg(item.seed)}</div>
+          <div class="gift-card-name">${item.name}</div>
+          <div class="gift-card-price">${formatRub(item.price)} ₽</div>
+          <button class="card-action-btn btn-sell-act" onclick="sellGift(${item.uid}, event)">
+            Продать за ${formatRub(item.price)} ₽
+          </button>
         `;
-        card.onclick = () => {
-          if (isSpinning) return;
-          currentInputItem = item;
-          updateUpgradeUI();
-          switchTab('upgrade');
-        };
         grid.appendChild(card);
       });
     }
 
-    function sellItem(uid, ev) {
-      if (ev) ev.stopPropagation();
+    function sellGift(uid, event) {
+      event.stopPropagation();
       if (isSpinning) return;
-      const idx = inventory.findIndex(x => x.uid === uid);
-      if (idx !== -1) {
-        const item = inventory[idx];
-        playerBalance += item.price;
-        inventory.splice(idx, 1);
-        if (currentInputItem?.uid === uid) currentInputItem = null;
-        saveProgress();
-        renderInventory();
-        updateUpgradeUI();
-        showToast(`Продано за +${formatPrice(item.price)}!`, 'win');
+
+      const item = inventory.find(i => i.uid === uid);
+      if (!item) return;
+
+      playerBalance += item.price;
+      inventory = inventory.filter(i => i.uid !== uid);
+
+      if (selectedMyGift && selectedMyGift.uid === uid) {
+        selectedMyGift = inventory.length > 0 ? inventory[0] : null;
+        if (selectedMyGift) autoPickTargetForChance(50);
+        else selectedTargetGift = null;
       }
+
+      saveProgress();
+      updateUI();
+      renderCurrentCatalog();
     }
 
+    // 2. МАГАЗИН
     function renderShop() {
-      const grid = document.getElementById('shopGrid');
-      const min = parseFloat(document.getElementById('shopMinPrice').value) || 0;
-      const max = parseFloat(document.getElementById('shopMaxPrice').value) || Infinity;
-
+      const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
-      const filtered = ALL_GIFTS_DB.filter(x => x.price >= min && x.price <= max);
-      const itemsToShow = filtered.slice(0, 100);
 
-      itemsToShow.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'glass-card item-card';
-        card.innerHTML = `
-          <div class="tg-num-badge">${item.number}</div>
-          <div class="tg-gift-art">${generateTelegramGiftSVG(item.type, item.id)}</div>
-          <div class="item-card-title">${item.name}</div>
-          <div class="item-card-model">${item.model}</div>
-          <div class="item-card-price">${formatPrice(item.price)}</div>
-          <button class="card-btn" onclick="buyItem(${item.id})">Купить</button>
-        `;
-        grid.appendChild(card);
-      });
-    }
+      const minVal = parseFloat(document.getElementById('filterPriceMin').value) || 0;
+      const maxVal = parseFloat(document.getElementById('filterPriceMax').value) || Infinity;
 
-    function buyItem(id) {
-      if (isSpinning) return;
-      const gift = ALL_GIFTS_DB.find(x => x.id === id);
-      if (!gift) return;
+      const filtered = ALL_GIFTS_DB.filter(s => s.price >= minVal && s.price <= maxVal);
 
-      if (playerBalance < gift.price) {
-        showToast('Недостаточно баланса!', 'fail');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Подарков в этом диапазоне не найдено.</div>`;
         return;
       }
+
+      const slice = filtered.slice(0, renderedCount);
+
+      slice.forEach(item => {
+        const canBuy = playerBalance >= item.price;
+        const card = document.createElement('div');
+        card.className = 'gift-card';
+        card.innerHTML = `
+          <div class="gift-card-icon">${renderUniqueGiftSvg(item.seed)}</div>
+          <div class="gift-card-name">${item.name}</div>
+          <div class="gift-card-price">${formatRub(item.price)} ₽</div>
+          <button class="card-action-btn btn-buy-act" ${canBuy ? '' : 'disabled style="opacity:0.35"'} onclick="buyGift('${item.id}', event)">
+            ${canBuy ? 'Купить' : 'Мало ₽'}
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+
+      if (filtered.length > renderedCount) {
+        const btn = document.createElement('button');
+        btn.className = 'load-more-btn';
+        btn.innerText = `Показать ещё (осталось ${filtered.length - renderedCount})`;
+        btn.onclick = () => {
+          renderedCount += 30;
+          renderShop();
+        };
+        grid.appendChild(btn);
+      }
+    }
+
+    function buyGift(id, event) {
+      event.stopPropagation();
+      if (isSpinning) return;
+
+      const gift = ALL_GIFTS_DB.find(s => s.id === id);
+      if (!gift || playerBalance < gift.price) return;
 
       playerBalance -= gift.price;
-      const newItem = { ...gift, uid: ++itemUidCounter };
-      inventory.push(newItem);
+      const newGift = { ...gift, uid: nextUid++ };
+      inventory.push(newGift);
+
+      if (!selectedMyGift) {
+        selectedMyGift = newGift;
+        autoPickTargetForChance(50);
+      }
+
       saveProgress();
-      renderInventory();
-      showToast(`Куплено: ${gift.name} ${gift.number}`, 'win');
+      updateUI();
+      switchTab('inventory');
     }
 
-    /* ==========================================================================
-       6. ВЫБОР ЦЕЛИ
-       ========================================================================== */
-    function openTargetModal() {
-      if (isSpinning) return;
-      document.getElementById('targetModal').classList.add('open');
-      renderTargetGrid();
-    }
-
-    function closeTargetModal() {
-      document.getElementById('targetModal').classList.remove('open');
-    }
-
-    function renderTargetGrid() {
-      const grid = document.getElementById('targetGrid');
-      const min = parseFloat(document.getElementById('targetMinPrice').value) || 0;
-      const max = parseFloat(document.getElementById('targetMaxPrice').value) || Infinity;
-
+    // 3. ЖЕЛАЕМЫЙ NFT
+    function renderTargetCatalog() {
+      const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
-      const filtered = ALL_GIFTS_DB.filter(x => x.price >= min && x.price <= max);
-      const itemsToShow = filtered.slice(0, 100);
 
-      itemsToShow.forEach(item => {
+      const minVal = parseFloat(document.getElementById('filterPriceMin').value) || 0;
+      const maxVal = parseFloat(document.getElementById('filterPriceMax').value) || Infinity;
+
+      const filtered = ALL_GIFTS_DB.filter(s => s.price >= minVal && s.price <= maxVal);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">Подарков в этом диапазоне не найдено.</div>`;
+        return;
+      }
+
+      const slice = filtered.slice(0, renderedCount);
+
+      slice.forEach(item => {
+        const isSel = selectedTargetGift && selectedTargetGift.id === item.id;
         const card = document.createElement('div');
-        card.className = 'glass-card item-card';
+        card.className = `gift-card ${isSel ? 'selected' : ''}`;
+        card.onclick = () => selectTargetGiftManually(item);
         card.innerHTML = `
-          <div class="tg-num-badge">${item.number}</div>
-          <div class="tg-gift-art">${generateTelegramGiftSVG(item.type, item.id)}</div>
-          <div class="item-card-title">${item.name}</div>
-          <div class="item-card-model">${item.model}</div>
-          <div class="item-card-price">${formatPrice(item.price)}</div>
-          <button class="card-btn">Выбрать</button>
+          <div class="gift-card-icon">${renderUniqueGiftSvg(item.seed)}</div>
+          <div class="gift-card-name">${item.name}</div>
+          <div class="gift-card-price">${formatRub(item.price)} ₽</div>
         `;
-        card.onclick = () => {
-          currentTargetItem = item;
-          closeTargetModal();
-          recalcChance();
-          updateUpgradeUI();
-        };
         grid.appendChild(card);
       });
+
+      if (filtered.length > renderedCount) {
+        const btn = document.createElement('button');
+        btn.className = 'load-more-btn';
+        btn.innerText = `Показать ещё (осталось ${filtered.length - renderedCount})`;
+        btn.onclick = () => {
+          renderedCount += 30;
+          renderTargetCatalog();
+        };
+        grid.appendChild(btn);
+      }
     }
 
-    function openInventorySelect() {
-      if (isSpinning) return;
-      switchTab('inventory');
-      showToast('Выбери NFT скин из своего инвентаря!');
+    function selectMyGift(gift) {
+      if (isSpinning || streakActive) return;
+      selectedMyGift = gift;
+
+      const activeBtn = document.querySelector('.btn-pct.active');
+      if (activeBtn) {
+        const pct = parseFloat(activeBtn.getAttribute('data-pct'));
+        autoPickTargetForChance(pct);
+      } else if (selectedTargetGift) {
+        calculateRealCustomChance();
+      }
+      updateUI();
+      renderCurrentCatalog();
     }
 
-    function selectPresetPercent(pct) {
-      if (isSpinning) return;
+    function handlePresetClick(pct) {
+      if (isSpinning || streakActive) return;
 
-      // ЧИТ-КОД: 75 -> 30 -> 20 -> 50 -> 10
-      recentPercentClicks.push(pct);
-      if (recentPercentClicks.length > 5) recentPercentClicks.shift();
+      document.querySelectorAll('.btn-pct').forEach(b => b.classList.remove('active'));
+      const btn = document.querySelector(`.btn-pct[data-pct="${pct}"]`);
+      if (btn) btn.classList.add('active');
 
-      if (recentPercentClicks.join(',') === CHEAT_SEQUENCE.join(',')) {
-        playerBalance += 15000000;
-        saveProgress();
-        showToast('⚡ ЧИТ АКТИВИРОВАН: +15,000,000 ₽', 'win');
-        recentPercentClicks = [];
-      }
+      autoPickTargetForChance(pct);
+      updateUI();
+    }
 
-      if (!currentInputItem) {
-        showToast('Сначала выбери предмет из инвентаря!', 'fail');
-        return;
-      }
+    function autoPickTargetForChance(pct) {
+      if (!selectedMyGift) return;
+      currentChance = Math.min(pct, 80.0);
 
-      const requiredPrice = currentInputItem.price / (pct / 100);
-      let bestItem = ALL_GIFTS_DB.reduce((prev, curr) => {
-        return (Math.abs(curr.price - requiredPrice) < Math.abs(prev.price - requiredPrice) ? curr : prev);
+      const idealPrice = selectedMyGift.price / (currentChance / 100);
+      let closest = null;
+      let minDiff = Infinity;
+
+      ALL_GIFTS_DB.forEach(s => {
+        if (s.price > selectedMyGift.price) {
+          const diff = Math.abs(s.price - idealPrice);
+          if (diff < minDiff) {
+            minDiff = diff;
+            closest = s;
+          }
+        }
       });
 
-      currentTargetItem = bestItem;
-      recalcChance();
-      updateUpgradeUI();
+      // Если дороже подарка нет (например, у тебя самый дорогой в базе) — цель не выбрана
+      selectedTargetGift = closest;
+      smoothTransitionChance(currentChance);
     }
 
-    function recalcChance() {
-      if (!currentInputItem || !currentTargetItem) {
-        currentChance = 0;
-      } else {
-        const raw = (currentInputItem.price / currentTargetItem.price) * 100;
-        currentChance = Math.min(80.0, raw); // Жесткий кап 80%
-      }
-      updateGaugeArc();
+    function selectTargetGiftManually(targetGift) {
+      if (isSpinning || streakActive) return;
+      selectedTargetGift = targetGift;
+
+      document.querySelectorAll('.btn-pct').forEach(b => b.classList.remove('active'));
+      calculateRealCustomChance();
+      updateUI();
+      renderCurrentCatalog();
     }
 
-    function updateUpgradeUI() {
-      // Input
-      const inputSlot = document.getElementById('inputSlotContent');
-      if (currentInputItem) {
-        inputSlot.innerHTML = `
-          <div class="tg-num-badge">${currentInputItem.number}</div>
-          <div class="tg-gift-art">${generateTelegramGiftSVG(currentInputItem.type, currentInputItem.id)}</div>
-          <div class="slot-title">${currentInputItem.name}</div>
-          <div class="slot-sub">${currentInputItem.model}</div>
-          <div class="slot-price">${formatPrice(currentInputItem.price)}</div>
-        `;
-      } else {
-        inputSlot.innerHTML = `
-          <div class="slot-empty-icon">+</div>
-          <div class="slot-title">Выбрать предмет</div>
-        `;
-      }
+    function calculateRealCustomChance() {
+      if (!selectedMyGift || !selectedTargetGift) return;
 
-      // Target
-      const targetSlot = document.getElementById('targetSlotContent');
-      if (currentTargetItem) {
-        targetSlot.innerHTML = `
-          <div class="tg-num-badge">${currentTargetItem.number}</div>
-          <div class="tg-gift-art">${generateTelegramGiftSVG(currentTargetItem.type, currentTargetItem.id)}</div>
-          <div class="slot-title">${currentTargetItem.name}</div>
-          <div class="slot-sub">${currentTargetItem.model}</div>
-          <div class="slot-price">${formatPrice(currentTargetItem.price)}</div>
-        `;
+      if (selectedTargetGift.price <= selectedMyGift.price) {
+        currentChance = 80.0;
       } else {
-        targetSlot.innerHTML = `
-          <div class="slot-empty-icon">🎯</div>
-          <div class="slot-title">Выбрать цель</div>
-        `;
+        let calc = (selectedMyGift.price / selectedTargetGift.price) * 100;
+        if (calc > 80.0) calc = 80.0;
+        if (calc < 0.001) calc = 0.001;
+        currentChance = calc;
       }
-
-      recalcChance();
+      smoothTransitionChance(currentChance);
     }
 
-    /* ==========================================================================
-       7. МОМЕНТАЛЬНЫЙ АПГРЕЙД БЕЗ ШАНСА НА АБУЗ F5
-       ========================================================================== */
+    function smoothTransitionChance(target) {
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+
+      function step() {
+        const diff = target - displayedChance;
+        if (Math.abs(diff) > 0.01) {
+          displayedChance += diff * 0.18;
+          drawBottomGaugeArc(displayedChance);
+          renderChanceNumbers(displayedChance);
+          animFrameId = requestAnimationFrame(step);
+        } else {
+          displayedChance = target;
+          drawBottomGaugeArc(displayedChance);
+          renderChanceNumbers(displayedChance);
+          animFrameId = null;
+        }
+      }
+      step();
+    }
+
+    function renderChanceNumbers(val) {
+      let txt = '';
+      if (val < 0.01) txt = val.toFixed(4) + '%';
+      else if (val < 1) txt = val.toFixed(3) + '%';
+      else txt = val.toFixed(2) + '%';
+      document.getElementById('chanceDisplay').innerText = txt;
+    }
+
+    function updateUI() {
+      document.getElementById('playerBalance').innerText = `${formatRub(playerBalance)} ₽`;
+
+      const resetBtn = document.getElementById('btnResetBalance');
+      if (playerBalance < 100 && inventory.length === 0 && !streakActive) {
+        resetBtn.style.display = 'block';
+      } else {
+        resetBtn.style.display = 'none';
+      }
+
+      if (selectedMyGift) {
+        document.getElementById('mySlotIcon').innerHTML = renderUniqueGiftSvg(selectedMyGift.seed);
+        document.getElementById('mySlotName').innerText = selectedMyGift.name;
+        document.getElementById('mySlotPrice').innerText = `${formatRub(selectedMyGift.price)} ₽`;
+      } else {
+        document.getElementById('mySlotIcon').innerHTML = '';
+        document.getElementById('mySlotName').innerText = 'Выбери подарок';
+        document.getElementById('mySlotPrice').innerText = '0 ₽';
+      }
+
+      if (selectedTargetGift) {
+        document.getElementById('targetSlotIcon').innerHTML = renderUniqueGiftSvg(selectedTargetGift.seed);
+        document.getElementById('targetSlotName').innerText = selectedTargetGift.name;
+        document.getElementById('targetSlotPrice').innerText = `${formatRub(selectedTargetGift.price)} ₽`;
+      } else {
+        document.getElementById('targetSlotIcon').innerHTML = '';
+        document.getElementById('targetSlotName').innerText = 'Выбери цель';
+        document.getElementById('targetSlotPrice').innerText = '0 ₽';
+      }
+
+      if (selectedMyGift && selectedTargetGift && selectedMyGift.price > 0) {
+        const mult = (selectedTargetGift.price / selectedMyGift.price).toFixed(2);
+        document.getElementById('multiplierDisplay').innerText = `x${mult}`;
+      } else {
+        document.getElementById('multiplierDisplay').innerText = `x${(100 / currentChance).toFixed(2)}`;
+      }
+
+      const btn = document.getElementById('btnUpgrade');
+      btn.disabled = isSpinning || !selectedMyGift || !selectedTargetGift;
+      btn.innerText = streakActive ? '⚡ АВТО-СТРИК КРУТИТ...' : 'Крутить апгрейд';
+    }
+
+    function drawBottomGaugeArc(chance) {
+      const arcPath = document.getElementById('gaugeArc');
+      const cx = 130, cy = 130, r = 105;
+
+      let angleSpan = (chance / 100) * 360;
+      if (angleSpan < 1.5) angleSpan = 1.5;
+
+      const centerAngle = 90;
+      const startAngle = centerAngle - (angleSpan / 2);
+      const endAngle = centerAngle + (angleSpan / 2);
+
+      const rad = Math.PI / 180;
+      const x1 = cx + r * Math.cos(startAngle * rad);
+      const y1 = cy + r * Math.sin(startAngle * rad);
+      const x2 = cx + r * Math.cos(endAngle * rad);
+      const y2 = cy + r * Math.sin(endAngle * rad);
+
+      const largeArc = angleSpan > 180 ? 1 : 0;
+      arcPath.setAttribute('d', `M ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2}`);
+    }
+
+    // ЗАПУСК АПГРЕЙДА
+    // Результат определяется и сохраняется СРАЗУ при нажатии (защита от F5),
+    // анимация только показывает уже зафиксированный итог.
     function startUpgrade() {
-      if (isSpinning) return;
-      if (!currentInputItem || !currentTargetItem) return;
-
-      const inputIdx = inventory.findIndex(x => x.uid === currentInputItem.uid);
-      if (inputIdx === -1) {
-        showToast('Предмет не найден в инвентаре!', 'fail');
-        currentInputItem = null;
-        updateUpgradeUI();
-        return;
-      }
+      if (isSpinning || !selectedMyGift || !selectedTargetGift) return;
 
       isSpinning = true;
-      document.getElementById('upgradeBtn').disabled = true;
+      updateUI();
 
-      // АТОМАРНО: Скин удаляется и результат пишется ДО анимации!
-      const burnedItem = inventory.splice(inputIdx, 1)[0];
+      const arc = document.getElementById('gaugeArc');
+      arc.classList.remove('win', 'fail');
 
-      const cappedChance = Math.min(80, Math.max(0, currentChance));
+      const bottomAngle = 180;
+      const lightningHalfSpan = 9;
+      const halfSpan = (currentChance / 100) * 180;
+
+      const streakWas = streakActive;
       const roll = Math.random() * 100;
-      const isWin = roll <= cappedChance;
+      const hitLightningSector = (!streakWas && roll < 5.0);
+      const isWin = hitLightningSector || (roll < currentChance);
 
-      // Физический 5% сектор стрика
-      const streakRoll = Math.random() * 100;
-      const isStreakHit = streakRoll < 5.0;
+      // ===== ФИКСИРУЕМ РЕЗУЛЬТАТ СРАЗУ =====
+      const spentGift = selectedMyGift;
+      const outcomeGift = isWin ? { ...selectedTargetGift, uid: nextUid++ } : null;
+      const baseInv = inventory.filter(i => i.uid !== spentGift.uid);
 
-      let wonItem = null;
-      if (isWin) {
-        wonItem = { ...currentTargetItem, uid: ++itemUidCounter };
-        inventory.push(wonItem);
-      }
+      let persistInv;
+      let persistStreak = null;
 
-      // МОМЕНТАЛЬНАЯ ФИКСАЦИЯ В ОБЛАКЕ ДО ДВИЖЕНИЯ СТРЕЛКИ
-      saveProgress();
-
-      // Угол остановки стрелки
-      const fullRotations = (4 + Math.floor(Math.random() * 3)) * (Math.PI * 2);
-      const arcSpan = (cappedChance / 100) * (Math.PI * 2);
-
-      let stopOffset = 0;
-      if (isStreakHit) {
-        const streakSpan = (5 / 100) * (Math.PI * 2);
-        stopOffset = (Math.random() - 0.5) * (streakSpan * 0.8);
+      if (streakWas) {
+        if (isWin) {
+          // стрик продолжается с новым подарком
+          persistInv = baseInv;
+          persistStreak = outcomeGift;
+        } else {
+          // стрик закончился — остаётся страховочный подарок
+          persistInv = [...baseInv, streakSavedGift];
+        }
+      } else if (hitLightningSector) {
+        // молния — старт стрика с выигранным подарком
+        persistInv = baseInv;
+        persistStreak = outcomeGift;
       } else if (isWin) {
-        stopOffset = (Math.random() - 0.5) * (arcSpan * 0.85);
+        persistInv = [...baseInv, outcomeGift];
       } else {
-        const safeHalf = arcSpan / 2 + 0.15;
-        const failZoneSpan = (Math.PI * 2) - arcSpan - 0.3;
-        stopOffset = safeHalf + Math.random() * Math.max(0.1, failZoneSpan);
-        if (Math.random() > 0.5) stopOffset = -stopOffset;
+        persistInv = baseInv;
+      }
+      saveProgress(persistInv, persistStreak);
+      // =====================================
+
+      let finalAngle = 0;
+
+      if (hitLightningSector) {
+        finalAngle = bottomAngle + (Math.random() * (lightningHalfSpan * 2) - lightningHalfSpan);
+      } else if (isWin) {
+        let offset = (Math.random() * 2 - 1) * (halfSpan * 0.88);
+        if (Math.abs(offset) < lightningHalfSpan) {
+          offset = (offset >= 0 ? 1 : -1) * (lightningHalfSpan + 2 + Math.random() * (halfSpan - lightningHalfSpan - 3));
+        }
+        finalAngle = bottomAngle + offset;
+      } else {
+        const deadZoneStart = bottomAngle + halfSpan + 8;
+        const deadZoneEnd = bottomAngle - halfSpan - 8 + 360;
+        finalAngle = deadZoneStart + Math.random() * (deadZoneEnd - deadZoneStart);
       }
 
-      const finalAngle = NEEDLE_BASE_ANGLE + fullRotations + stopOffset;
-      animateNeedleSpin(finalAngle, () => {
-        if (isStreakHit) {
-          triggerStreakMode(wonItem || burnedItem);
-        } else if (isWin) {
-          showToast(`УСПЕХ! Получен ${wonItem.name} ${wonItem.number}`, 'win');
-          currentInputItem = wonItem;
-        } else {
-          showToast('НЕУДАЧА! Предмет сгорел', 'fail');
-          currentInputItem = null;
-        }
+      finalAngle = (finalAngle % 360 + 360) % 360;
+      const fullSpins = 5 + Math.floor(Math.random() * 2);
+      const targetRotation = currentNeedleRotation + (360 - (currentNeedleRotation % 360)) + (fullSpins * 360) + finalAngle;
 
+      const spinner = document.getElementById('needleSpinner');
+      spinner.style.transition = 'transform 3.8s cubic-bezier(0.12, 0.8, 0.15, 1)';
+      spinner.style.transform = `rotate(${targetRotation}deg)`;
+      currentNeedleRotation = targetRotation;
+
+      // Фиксируем сыгранный процент
+      const playedChance = Math.round(currentChance);
+
+      setTimeout(() => {
         isSpinning = false;
-        renderInventory();
-        updateUpgradeUI();
-      });
-    }
 
-    function animateNeedleSpin(targetAngle, onComplete) {
-      const startAngle = currentNeedleAngle;
-      const distance = targetAngle - startAngle;
-      const duration = 4000;
-      const startTime = performance.now();
+        if (isWin) {
+          arc.classList.add('win');
 
-      function easeOutCubic(t) {
-        return (--t) * t * t + 1;
-      }
-
-      function frame(now) {
-        const elapsed = now - startTime;
-        const progress = Math.min(1, elapsed / duration);
-        const eased = easeOutCubic(progress);
-
-        currentNeedleAngle = startAngle + distance * eased;
-
-        if (progress < 1) {
-          requestAnimationFrame(frame);
-        } else {
-          currentNeedleAngle = NEEDLE_BASE_ANGLE + ((currentNeedleAngle - NEEDLE_BASE_ANGLE) % (Math.PI * 2));
-          if (onComplete) onComplete();
-        }
-      }
-
-      requestAnimationFrame(frame);
-    }
-
-    /* ==========================================================================
-       8. РЕЖИМ СТРИКА (SKINBRO STREAK, СОХРАНЕНИЕ СКИНА ПРИ СЛЁТЕ)
-       ========================================================================== */
-    function triggerStreakMode(startItem) {
-      isInStreak = true;
-      streakAccumulatedItem = startItem;
-      document.getElementById('streakBadge').classList.add('active-streak');
-      showToast('⚡ СТРИК АКТИВИРОВАН! АВТО-УДВОЕНИЕ X2', 'win');
-
-      runStreakStep();
-    }
-
-    function runStreakStep() {
-      currentChance = 50.0;
-      updateGaugeArc();
-
-      setTimeout(() => {
-        const roll = Math.random() * 100;
-        const isWin = roll <= 50.0;
-
-        const fullRotations = (3 + Math.floor(Math.random() * 2)) * (Math.PI * 2);
-        const arcSpan = (50 / 100) * (Math.PI * 2);
-        const offset = isWin ? (Math.random() - 0.5) * (arcSpan * 0.7) : (arcSpan / 2 + 0.3);
-        const finalAngle = NEEDLE_BASE_ANGLE + fullRotations + offset;
-
-        animateNeedleSpin(finalAngle, () => {
-          if (isWin) {
-            const doublePrice = streakAccumulatedItem.price * 2;
-            let nextItem = ALL_GIFTS_DB.reduce((prev, curr) => {
-              return (Math.abs(curr.price - doublePrice) < Math.abs(prev.price - doublePrice) ? curr : prev);
-            });
-
-            streakAccumulatedItem = { ...nextItem, uid: ++itemUidCounter };
-            showToast(`🔥 СТРИК X2! ${streakAccumulatedItem.name} ${streakAccumulatedItem.number}`, 'win');
-            runStreakStep();
+          if (hitLightningSector) {
+            triggerSkinBroStreak(outcomeGift);
+          } else if (streakWas) {
+            handleStreakSuccessStep(outcomeGift);
           } else {
-            // СОХРАНЕНИЕ: накопленный скин не сгорает, а зачисляется в инвентарь!
-            inventory.push(streakAccumulatedItem);
-            saveProgress();
-            showToast(`Стрик окончен! Сохранён: ${streakAccumulatedItem.name}`, 'win');
-
-            isInStreak = false;
-            document.getElementById('streakBadge').classList.remove('active-streak');
-            currentInputItem = streakAccumulatedItem;
-            streakAccumulatedItem = null;
-            isSpinning = false;
-            renderInventory();
-            updateUpgradeUI();
+            handleNormalWin(outcomeGift);
           }
-        });
-      }, 900);
+        } else {
+          arc.classList.add('fail');
+
+          if (streakWas) {
+            handleStreakFailWithSave();
+          } else {
+            handleNormalFail();
+          }
+        }
+
+        // ПРОВЕРКА СЕКРЕТНОГО КОДА (после применения итога): 75 -> 30 -> 20 -> 50 -> 10
+        if (!streakWas) {
+          if (playedChance === CHEAT_SEQUENCE[cheatProgressIndex]) {
+            cheatProgressIndex++;
+            if (cheatProgressIndex === CHEAT_SEQUENCE.length) {
+              triggerCheatActivation();
+              cheatProgressIndex = 0;
+            }
+          } else {
+            cheatProgressIndex = (playedChance === CHEAT_SEQUENCE[0]) ? 1 : 0;
+          }
+        }
+      }, 3850);
     }
 
-    /* ==========================================================================
-       9. НАВИГАЦИЯ И ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
-       ========================================================================== */
-    function switchTab(tabId) {
-      if (isSpinning) return;
+    // АКТИВАЦИЯ ПАСХАЛКИ (+15КК)
+    function triggerCheatActivation() {
+      playerBalance += 15000000;
+      saveProgress();
+      updateUI();
 
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+      const banner = document.getElementById('cheatBanner');
+      banner.style.display = 'block';
 
-      document.getElementById(`tab-${tabId}`).classList.add('active');
-
-      const tabs = ['upgrade', 'inventory', 'shop'];
-      const idx = tabs.indexOf(tabId);
-      if (idx !== -1) {
-        document.querySelectorAll('.nav-item')[idx].classList.add('active');
-      }
-
-      if (tabId === 'inventory') renderInventory();
-      if (tabId === 'shop') renderShop();
-    }
-
-    function showToast(text, type = '') {
-      const toast = document.getElementById('toast');
-      toast.textContent = text;
-      toast.className = `toast show ${type}`;
+      // Авто-скрытие баннера через 5 сек
       setTimeout(() => {
-        toast.className = 'toast';
-      }, 2800);
+        banner.style.display = 'none';
+      }, 5000);
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      loadProgress();
-      renderShop();
-      renderInventory();
-      updateGaugeArc();
-    });
+    function handleNormalWin(wonGift) {
+      inventory = inventory.filter(i => i.uid !== selectedMyGift.uid);
+      inventory.push(wonGift);
+
+      selectedMyGift = wonGift;
+      autoPickTargetForChance(50);
+      saveProgress();
+      updateUI();
+      renderCurrentCatalog();
+    }
+
+    function handleNormalFail() {
+      inventory = inventory.filter(i => i.uid !== selectedMyGift.uid);
+      selectedMyGift = inventory.length > 0 ? inventory[0] : null;
+
+      if (selectedMyGift) {
+        autoPickTargetForChance(50);
+      } else {
+        selectedTargetGift = null;
+      }
+      saveProgress();
+      updateUI();
+      renderCurrentCatalog();
+    }
+
+    function triggerSkinBroStreak(firstGift) {
+      streakActive = true;
+      inventory = inventory.filter(i => i.uid !== selectedMyGift.uid);
+      streakSavedGift = firstGift;
+      selectedMyGift = streakSavedGift;
+
+      currentChance = 50.0;
+      smoothTransitionChance(50.0);
+      document.querySelectorAll('.btn-pct').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-pct') === '50');
+      });
+
+      const banner = document.getElementById('streakBanner');
+      banner.style.display = 'block';
+      document.getElementById('streakPriceText').innerText = `${formatRub(streakSavedGift.price)} ₽`;
+
+      prepareNextStreakTarget();
+      saveProgress();
+      updateUI();
+      renderCurrentCatalog();
+
+      setTimeout(() => {
+        if (streakActive) startUpgrade();
+      }, 1600);
+    }
+
+    function handleStreakSuccessStep(nextGift) {
+      streakSavedGift = nextGift;
+      selectedMyGift = streakSavedGift;
+
+      document.getElementById('streakPriceText').innerText = `${formatRub(streakSavedGift.price)} ₽`;
+      prepareNextStreakTarget();
+      saveProgress();
+      updateUI();
+
+      setTimeout(() => {
+        if (streakActive) startUpgrade();
+      }, 1600);
+    }
+
+    function prepareNextStreakTarget() {
+      const doublePrice = selectedMyGift.price * 2;
+      let nextTarget = ALL_GIFTS_DB.find(s => s.price >= doublePrice);
+      if (!nextTarget) {
+        nextTarget = {
+          id: 'custom_streak_' + doublePrice,
+          seed: 9999,
+          name: `Liquid Артефакт x2 [${formatRub(doublePrice)} ₽]`,
+          price: doublePrice
+        };
+      }
+      selectedTargetGift = nextTarget;
+    }
+
+    function handleStreakFailWithSave() {
+      streakActive = false;
+      document.getElementById('streakBanner').style.display = 'none';
+
+      inventory.push(streakSavedGift);
+      selectedMyGift = streakSavedGift;
+
+      autoPickTargetForChance(50);
+      saveProgress();
+      updateUI();
+      renderCurrentCatalog();
+    }
+
+    function formatRub(num) {
+      return num.toLocaleString('ru-RU');
+    }
   </script>
 </body>
