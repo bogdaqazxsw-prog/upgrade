@@ -33,6 +33,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       background: rgba(14, 14, 18, 0.65);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
@@ -45,6 +46,60 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
+      flex: 1;
+    }
+    .top-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    /* Стикеры (приклеенные NFT) рядом с ником */
+    .nick-stickers {
+      display: flex;
+      gap: 4px;
+      align-items: flex-start;
+      transition: opacity 0.2s;
+    }
+    .nick-stickers.locked { opacity: 0.55; }
+    .nick-slot {
+      width: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+    .nick-slot-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px dashed rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .nick-slot:active .nick-slot-box { transform: scale(0.92); border-color: #ffffff; }
+    .nick-slot-box.filled { border: 1px solid rgba(255, 255, 255, 0.2); background: none; }
+    .nick-slot-box svg { width: 100%; height: 100%; display: block; }
+    .nick-plus {
+      font-size: 16px;
+      font-weight: 800;
+      color: #718096;
+      line-height: 1;
+    }
+    .nick-slot-price {
+      font-size: 8px;
+      font-weight: 800;
+      color: #a0aec0;
+      margin-top: 2px;
+      height: 10px;
+      line-height: 10px;
+      white-space: nowrap;
+      text-align: center;
     }
     .user-tag {
       font-size: 10px;
@@ -778,9 +833,6 @@
       overflow: hidden;
     }
     .res-item-price, .cc-price { font-size: 10px; font-weight: 900; color: #a0aec0; margin-top: 2px; }
-    .cc-item.up { border-color: rgba(0, 230, 118, 0.35); }
-    .cc-item.up .cc-price { color: #00e676; }
-    .cc-chance { font-size: 9px; font-weight: 700; color: #718096; margin-top: 1px; }
     .res-sell { padding: 11px 0; font-size: 11px; }
     .res-note { text-align: center; font-size: 9px; color: #4a5568; font-weight: 700; margin-top: 8px; }
     .case-contents-title {
@@ -790,6 +842,40 @@
       font-weight: 800;
       letter-spacing: 0.5px;
       margin-top: 20px;
+    }
+    /* ===================== ВЫБОР NFT ДЛЯ ЯЧЕЙКИ СТИКЕРА ===================== */
+    .cc-item.pick { cursor: pointer; transition: border-color 0.15s, transform 0.15s; }
+    .cc-item.pick:active { border-color: #ffffff; transform: scale(0.96); }
+    .nick-cur {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 4px;
+    }
+    .nick-cur-ico { width: 64px; height: 64px; flex-shrink: 0; }
+    .nick-cur-ico svg { width: 100%; height: 100%; display: block; }
+    .nick-cur-info { flex: 1; min-width: 0; }
+    .nick-cur-name {
+      font-size: 11px;
+      font-weight: 700;
+      color: #e2e8f0;
+      line-height: 1.3;
+    }
+    .nick-cur-price {
+      font-size: 12px;
+      font-weight: 900;
+      color: #a0aec0;
+      margin-top: 3px;
+    }
+    .nick-cur .card-action-btn {
+      width: auto;
+      margin-top: 0;
+      padding: 9px 14px;
+      flex-shrink: 0;
     }
     /* ===================== СТИКЕР-ПАКИ ===================== */
     .stk-idle {
@@ -887,7 +973,6 @@
       text-align: center;
     }
     .stk-pr { font-size: 11px; font-weight: 900; color: #a0aec0; margin-top: 2px; }
-    .stk-ch { font-size: 8px; font-weight: 700; color: #718096; margin-top: 1px; }
     .stk-card.chosen .stk-pr { color: #ffffff; }
   </style>
 </head>
@@ -910,8 +995,12 @@
         </div>
       </div>
     </div>
-    <!-- Показывается ТОЛЬКО если баланс < 100 ₽ И инвентарь пуст -->
-    <button class="btn-reset-bal" id="btnResetBalance" onclick="resetBalanceTo100()">Пополнить до 100 ₽</button>
+    <div class="top-right">
+      <!-- 5 ячеек стикеров (приклеенные NFT) -->
+      <div class="nick-stickers" id="nickStickers"></div>
+      <!-- Показывается ТОЛЬКО если баланс < 100 ₽ И инвентарь пуст -->
+      <button class="btn-reset-bal" id="btnResetBalance" onclick="resetBalanceTo100()">Пополнить до 100 ₽</button>
+    </div>
   </div>
   <!-- Баннер секретного кода -->
   <div class="cheat-banner" id="cheatBanner">
@@ -949,20 +1038,20 @@
         <path d="M7 2v11h3v9l7-12h-4l4-8z"/>
       </svg>
     </div>
-    <!-- Стрелка: острый кончик ровно на радиусе линии (r=105), нижние углы скруглены -->
+    <!-- Стрелка: чёрно-белый градиент, целиком внутри полосы линии (r 97…113), остриё наружу, кончик на внешнем краю -->
     <div class="needle-container" id="needleSpinner">
       <svg class="needle-svg" viewBox="0 0 260 260">
         <defs>
           <linearGradient id="needleGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#fff3b0"/>
-            <stop offset="0.5" stop-color="#ffb300"/>
-            <stop offset="1" stop-color="#ff7a00"/>
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="0.5" stop-color="#9aa0a6"/>
+            <stop offset="1" stop-color="#1a1a1a"/>
           </linearGradient>
-          <filter id="needleGlow" x="-60%" y="-60%" width="220%" height="220%">
-            <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#ff9a00" flood-opacity="0.85"/>
-          </filter>
+          <path id="needleShape" d="M130 17 L135.2 29.5 Q136 33 132 33 L128 33 Q124 33 124.8 29.5 Z"/>
+          <clipPath id="needleClip"><use href="#needleShape"/></clipPath>
         </defs>
-        <path d="M130 25 L138.8 51.4 Q141 58 134 58 L126 58 Q119 58 121.2 51.4 Z" fill="url(#needleGrad)" filter="url(#needleGlow)" />
+        <use href="#needleShape" fill="url(#needleGrad)"/>
+        <use href="#needleShape" fill="none" stroke="#000000" stroke-width="2" clip-path="url(#needleClip)"/>
       </svg>
     </div>
     <!-- Инфо по центру -->
@@ -1048,6 +1137,21 @@
       </div>
       <div class="case-contents-title" id="stkContentsTitle">Содержимое пака</div>
       <div class="cc-grid" id="stkContents"></div>
+    </div>
+  </div>
+  <!-- ===================== МОДАЛЬНОЕ ОКНО ВЫБОРА NFT ДЛЯ ЯЧЕЙКИ ===================== -->
+  <div class="case-modal" id="nickModal">
+    <div class="case-modal-inner">
+      <div class="case-modal-head">
+        <button class="case-close" onclick="closeNickModal()">✕</button>
+        <div class="case-head-text">
+          <div class="case-modal-title" id="nickModalTitle">Ячейка</div>
+          <div class="case-modal-sub" id="nickModalSub"></div>
+        </div>
+      </div>
+      <div id="nickCurrent"></div>
+      <div class="case-contents-title" id="nickListTitle">Выбери NFT из инвентаря</div>
+      <div class="cc-grid" id="nickList"></div>
     </div>
   </div>
   <script>
@@ -2004,6 +2108,9 @@
     let renderedCount = 30;
     let streakActive = false;
     let streakSavedGift = null;
+    // Стикеры у ника: 5 ячеек, в каждой приклеенный NFT (объект с uid) или null
+    let nickStickers = [null, null, null, null, null];
+    let nickSlot = -1;           // какая ячейка открыта в окне выбора
     // Состояние кейсов
     let caseBusy = false;        // идёт открытие кейса
     let hiddenNftValue = 0;      // выпавшее, но ещё не показанное (чтобы не спойлерить индикатор «В NFT»)
@@ -2047,6 +2154,7 @@
         playerBalance,
         inventory: inv.map(packItem),
         streakGift: sg ? packItem(sg) : null,
+        stickers: nickStickers.map(packItem),
         nextUid,
         ts: Date.now()
       });
@@ -2133,14 +2241,22 @@
       }
       const saved = await loadProgress();
       let resumeStreakGift = null;
+      nickStickers = [null, null, null, null, null];
       if (saved && typeof saved.playerBalance === 'number') {
         playerBalance = saved.playerBalance;
         inventory = Array.isArray(saved.inventory) ? saved.inventory.map(unpackItem).filter(Boolean) : [];
         resumeStreakGift = saved.streakGift ? unpackItem(saved.streakGift) : null;
+        // стикеры у ника (поле необязательное — в старых сохранениях его нет)
+        const stSaved = Array.isArray(saved.stickers) ? saved.stickers : [];
+        for (let i = 0; i < 5; i++) nickStickers[i] = unpackItem(stSaved[i]) || null;
         let maxUid = 0;
         inventory.forEach(i => { if (i.uid > maxUid) maxUid = i.uid; });
+        nickStickers.forEach(s => { if (s && s.uid > maxUid) maxUid = s.uid; });
         if (resumeStreakGift && resumeStreakGift.uid > maxUid) maxUid = resumeStreakGift.uid;
         nextUid = Math.max(saved.nextUid || 1, maxUid + 1);
+        // приклеенный NFT не может одновременно лежать в инвентаре
+        const pinned = new Set(nickStickers.filter(Boolean).map(s => s.uid));
+        if (pinned.size) inventory = inventory.filter(i => !pinned.has(i.uid));
       } else {
         playerBalance = 100;
         inventory = [{ ...nearestGift(30), uid: nextUid++ }];
@@ -2178,7 +2294,7 @@
     });
     function resetBalanceTo100() {
       if (isSpinning || streakActive || caseBusy || stkBusy) return;
-      if (playerBalance < 100 && inventory.length === 0) {
+      if (playerBalance < 100 && inventory.length === 0 && !nickStickers.some(Boolean)) {
         playerBalance = 100;
         saveProgress();
         updateUI();
@@ -2218,6 +2334,10 @@
         selectedTargetGift = null;
       }
     }
+    // Копия списка, отсортированная по цене от дорогих к дешёвым
+    function sortedByPriceDesc(list) {
+      return [...list].sort((a, b) => b.price - a.price);
+    }
     // 1. ИНВЕНТАРЬ
     function renderInventory() {
       const grid = document.getElementById('catalogGrid');
@@ -2227,7 +2347,7 @@
         grid.innerHTML = `<div class="empty-state">Инвентарь пуст. Открой кейс во вкладке «Кейсы» или пак во вкладке «Стикеры»!</div>`;
         return;
       }
-      inventory.forEach(item => {
+      sortedByPriceDesc(inventory).forEach(item => {
         const isSel = selectedMyGift && selectedMyGift.uid === item.uid;
         const card = document.createElement('div');
         card.className = `gift-card ${isSel ? 'selected' : ''}`;
@@ -2330,13 +2450,13 @@
       updateUI();
       renderCurrentCatalog();
     }
+    // Содержимое кейса: от дорогих к дешёвым, только картинка и цена
     function renderCaseContents(c) {
       const list = [...c.drops].sort((a, b) => b.g.price - a.g.price);
       document.getElementById('caseContents').innerHTML = list.map(o => `
-        <div class="cc-item ${o.g.price >= c.price ? 'up' : ''}">
+        <div class="cc-item">
           <div class="res-ico">${renderGiftSvg(o.g, 'm')}</div>
           <div class="cc-price">${formatRub(o.g.price)} ₽</div>
-          <div class="cc-chance">${fmtChance(o.p * 100)}</div>
         </div>
       `).join('');
     }
@@ -2372,7 +2492,8 @@
       const total = c.price * caseQty;
       const afford = playerBalance >= total;
       document.getElementById('caseModalSub').innerHTML =
-        `Шанс окупиться: ${fmtChance(c.profitChance * 100)} · Макс. ×${fmtMult(c.maxMult)}<br>` +
+        `Шанс окупиться: ${fmtChance(c.profitChance * 100)} · Макс. ×${fmtMult(c.maxMult)}
+` +
         `Баланс: ${formatRub(playerBalance)} ₽`;
       const btn = document.getElementById('caseOpenBtn');
       btn.disabled = caseBusy || !afford;
@@ -2646,18 +2767,119 @@
       else txt = val.toFixed(2) + '%';
       document.getElementById('chanceDisplay').innerText = txt;
     }
-    // Сколько ₽ лежит в NFT (инвентарь + подарок, удерживаемый стриком)
+    // Сколько ₽ лежит в NFT (инвентарь + приклеенные стикеры + подарок, удерживаемый стриком)
     function calcNftValue() {
       let s = 0;
       inventory.forEach(i => { s += i.price; });
+      nickStickers.forEach(i => { if (i) s += i.price; });
       if (streakActive && streakSavedGift) s += streakSavedGift.price;
       return s;
+    }
+    // ===================== СТИКЕРЫ У НИКА =====================
+    // Короткая подпись цены: 1000 → 1к, 100000 → 100к, 1000000 → 1кк, 100000000 → 100кк, 1e9 → 1ккк
+    function fmtShort(n) {
+      n = Math.max(0, Number(n) || 0);
+      if (n < 1000) return String(Math.round(n));
+      let k = 0, v = n;
+      while (v >= 1000 && k < 6) { v /= 1000; k++; }
+      let r = v >= 100 ? Math.round(v) : Math.round(v * 10) / 10;
+      if (r >= 1000 && k < 6) { r = 1; k++; }
+      return String(r) + 'к'.repeat(k);
+    }
+    function nickLocked() {
+      return isSpinning || caseBusy || stkBusy || streakActive;
+    }
+    function renderNickStickers() {
+      const box = document.getElementById('nickStickers');
+      if (!box) return;
+      box.classList.toggle('locked', nickLocked());
+      let h = '';
+      for (let i = 0; i < 5; i++) {
+        const s = nickStickers[i];
+        h += `<div class="nick-slot" onclick="openNickModal(${i})">
+          <div class="nick-slot-box ${s ? 'filled' : ''}">${s ? renderGiftSvg(s, 'n') : '<span class="nick-plus">+</span>'}</div>
+          <div class="nick-slot-price">${s ? fmtShort(s.price) : ''}</div>
+        </div>`;
+      }
+      box.innerHTML = h;
+    }
+    function openNickModal(slot) {
+      if (nickLocked()) return;
+      nickSlot = slot;
+      const modal = document.getElementById('nickModal');
+      modal.classList.add('open');
+      modal.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+      renderNickModal();
+    }
+    function closeNickModal() {
+      document.getElementById('nickModal').classList.remove('open');
+      document.body.style.overflow = '';
+      document.getElementById('nickList').innerHTML = '';
+      document.getElementById('nickCurrent').innerHTML = '';
+      nickSlot = -1;
+    }
+    function renderNickModal() {
+      if (nickSlot < 0) return;
+      const cur = nickStickers[nickSlot];
+      document.getElementById('nickModalTitle').innerText = `Ячейка ${nickSlot + 1}`;
+      document.getElementById('nickModalSub').innerText = cur
+        ? 'Выбери другой NFT для замены или сними текущий'
+        : 'Пустая ячейка — выбери NFT из инвентаря';
+      document.getElementById('nickCurrent').innerHTML = cur ? `
+        <div class="nick-cur">
+          <div class="nick-cur-ico">${renderGiftSvg(cur, 'n')}</div>
+          <div class="nick-cur-info">
+            <div class="nick-cur-name">${cur.name}</div>
+            <div class="nick-cur-price">${formatRub(cur.price)} ₽</div>
+          </div>
+          <button class="card-action-btn btn-sell-act" onclick="removeNickSticker()">Снять</button>
+        </div>` : '';
+      document.getElementById('nickListTitle').innerText = cur
+        ? 'Заменить на NFT из инвентаря'
+        : 'Выбери NFT из инвентаря';
+      const list = sortedByPriceDesc(inventory);
+      document.getElementById('nickList').innerHTML = list.length
+        ? list.map(i => `
+          <div class="cc-item pick" onclick="pickNickSticker(${i.uid})">
+            <div class="res-ico">${renderGiftSvg(i, 'n')}</div>
+            <div class="res-item-name">${i.name}</div>
+            <div class="cc-price">${formatRub(i.price)} ₽</div>
+          </div>`).join('')
+        : '<div class="empty-state" style="grid-column: 1 / -1;">В инвентаре нет подарков для стикера.</div>';
+    }
+    function pickNickSticker(uid) {
+      if (nickSlot < 0 || nickLocked()) return;
+      const item = inventory.find(i => i.uid === uid);
+      if (!item) return;
+      const old = nickStickers[nickSlot];
+      inventory = inventory.filter(i => i.uid !== uid);
+      if (old) inventory.push(old);      // прежний подарок возвращается в инвентарь
+      nickStickers[nickSlot] = item;
+      afterNickChange();
+    }
+    function removeNickSticker() {
+      if (nickSlot < 0 || nickLocked()) return;
+      const old = nickStickers[nickSlot];
+      if (!old) return;
+      nickStickers[nickSlot] = null;
+      inventory.push(old);
+      afterNickChange();
+    }
+    function afterNickChange() {
+      haptic('light');
+      closeNickModal();
+      ensureSelection();
+      saveProgress();
+      updateUI();
+      renderCurrentCatalog();
     }
     function updateUI() {
       document.getElementById('playerBalance').innerText = `${formatRub(playerBalance)} ₽`;
       document.getElementById('nftBalance').innerText = `${formatRub(Math.max(0, calcNftValue() - hiddenNftValue))} ₽`;
+      renderNickStickers();
       const resetBtn = document.getElementById('btnResetBalance');
-      if (playerBalance < 100 && inventory.length === 0 && !streakActive && !caseBusy && !stkBusy) {
+      if (playerBalance < 100 && inventory.length === 0 && !nickStickers.some(Boolean) && !streakActive && !caseBusy && !stkBusy) {
         resetBtn.style.display = 'block';
       } else {
         resetBtn.style.display = 'none';
@@ -2957,12 +3179,12 @@
       document.getElementById('stkTitle').innerText = `${p.name} · ${formatRub(p.price)} ₽`;
       document.getElementById('stkIcon').innerHTML = renderPackSvg(p);
       document.getElementById('stkContentsTitle').innerText = `Содержимое пака · ${p.drops.length} NFT`;
+      // содержимое пака: от дорогих к дешёвым, только картинка и цена
       const list = [...p.drops].sort((a, b) => b.g.price - a.g.price);
       document.getElementById('stkContents').innerHTML = list.map(o => `
-        <div class="cc-item ${o.g.price >= p.price ? 'up' : ''}">
+        <div class="cc-item">
           <div class="res-ico">${renderGiftSvg(o.g, 'm')}</div>
           <div class="cc-price">${formatRub(o.g.price)} ₽</div>
-          <div class="cc-chance">${fmtChance(o.p * 100)}</div>
         </div>
       `).join('');
       hideStickerResults();
@@ -2973,7 +3195,9 @@
       document.getElementById('stkStage').innerHTML = `
         <div class="stk-idle">
           <div class="stk-idle-ico">${renderPackSvg(currentPack)}</div>
-          <div class="stk-idle-txt">В паке 5 закрытых стикеров.<br>Выбери один — он и достанется тебе.<br>Потом откроются остальные, чтобы ты увидел, что мог выбить.</div>
+          <div class="stk-idle-txt">В паке 5 закрытых стикеров.
+Выбери один — он и достанется тебе.
+Потом откроются остальные, чтобы ты увидел, что мог выбить.</div>
         </div>`;
     }
     function closeStickerModal() {
@@ -3003,12 +3227,9 @@
       document.getElementById('stkStage').innerHTML = h;
     }
     function stickerFaceHtml(g) {
-      const o = currentPack.drops.find(x => x.g.id === g.id);
-      const ch = o ? fmtChance(o.p * 100) : '';
       return `<div class="stk-ico">${renderGiftSvg(g, 'k')}</div>
         <div class="stk-nm">${g.name}</div>
-        <div class="stk-pr">${formatRub(g.price)} ₽</div>
-        <div class="stk-ch">${ch}</div>`;
+        <div class="stk-pr">${formatRub(g.price)} ₽</div>`;
     }
     function openStickerPack() {
       if (stkBusy || caseBusy || isSpinning || streakActive || !currentPack) return;
@@ -3105,9 +3326,11 @@
       const afford = playerBalance >= p.price;
       const sub = document.getElementById('stkSub');
       if (stk && stk.phase === 'pick') {
-        sub.innerHTML = `Выбери один из 5 стикеров<br>Баланс: ${formatRub(playerBalance)} ₽`;
+        sub.innerHTML = `Выбери один из 5 стикеров
+Баланс: ${formatRub(playerBalance)} ₽`;
       } else {
-        sub.innerHTML = `Шанс окупиться: ${fmtChance(p.profitChance * 100)} · Макс. ×${fmtMult(p.maxMult)}<br>Баланс: ${formatRub(playerBalance)} ₽`;
+        sub.innerHTML = `Шанс окупиться: ${fmtChance(p.profitChance * 100)} · Макс. ×${fmtMult(p.maxMult)}
+Баланс: ${formatRub(playerBalance)} ₽`;
       }
       const btn = document.getElementById('stkOpenBtn');
       if (stkBusy) {
