@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Liquid Glass NFT Upgrader</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -280,6 +283,24 @@
       font-weight: 900;
       color: #4a5568;
       font-style: italic;
+    }
+    /* Надпись «2lose» над колесом (bubble) */
+    .bubble-wrap {
+      width: 200px;
+      margin: 2px auto -4px;
+      pointer-events: none;
+      animation: bubbleFloat 3.2s ease-in-out infinite;
+    }
+    .bubble-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 6px 14px rgba(255, 255, 255, 0.12));
+    }
+    @keyframes bubbleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
     }
     /* КРУГ АПГРЕЙДА */
     .wheel-section {
@@ -1004,7 +1025,7 @@
   </div>
   <!-- Баннер секретного кода -->
   <div class="cheat-banner" id="cheatBanner">
-    💎 СЕКРЕТНЫЙ КОД АКТИВИРОВАН! +15 000 000 ₽
+    💎 СЕКРЕТНЫЙ КОД АКТИВИРОВАН! +100 000 000 ₽
   </div>
   <!-- Баннер авто-стрика -->
   <div class="streak-banner" id="streakBanner">
@@ -1026,6 +1047,39 @@
       <div class="slot-price" id="targetSlotPrice">0 ₽</div>
     </div>
   </div>
+  <!-- Надпись 2lose в стиле bubble -->
+  <div class="bubble-wrap">
+    <svg class="bubble-svg" viewBox="0 0 220 84">
+      <defs>
+        <text id="bubTxt" x="35" y="62" textLength="150" lengthAdjust="spacingAndGlyphs" font-size="60" font-weight="800" font-family="'Baloo 2','Arial Rounded MT Bold','Nunito','Trebuchet MS',sans-serif">2lose</text>
+        <linearGradient id="bubFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset="0.55" stop-color="#d5dae1"/>
+          <stop offset="1" stop-color="#8e97a3"/>
+        </linearGradient>
+        <linearGradient id="bubGloss" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="bubClip"><use href="#bubTxt"/></clipPath>
+      </defs>
+      <!-- тень -->
+      <use href="#bubTxt" transform="translate(0 5)" fill="#4a505a" stroke="#4a505a" stroke-width="14" stroke-linejoin="round" opacity="0.7"/>
+      <!-- внешний белый контур -->
+      <use href="#bubTxt" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round"/>
+      <!-- тёмная внутренняя окантовка -->
+      <use href="#bubTxt" fill="#2a2e36" stroke="#2a2e36" stroke-width="6" stroke-linejoin="round"/>
+      <!-- тело букв (надутый градиент) -->
+      <use href="#bubTxt" fill="url(#bubFill)"/>
+      <!-- глянцевый блик -->
+      <g clip-path="url(#bubClip)">
+        <rect x="0" y="12" width="220" height="26" fill="url(#bubGloss)" opacity="0.8"/>
+      </g>
+      <!-- блики-точки -->
+      <circle cx="46" cy="30" r="2.6" fill="#ffffff" opacity="0.95"/>
+      <circle cx="170" cy="28" r="2" fill="#ffffff" opacity="0.8"/>
+    </svg>
+  </div>
   <!-- КРУГ АПГРЕЙДА -->
   <div class="wheel-section">
     <svg class="wheel-svg" viewBox="0 0 260 260">
@@ -1038,20 +1092,11 @@
         <path d="M7 2v11h3v9l7-12h-4l4-8z"/>
       </svg>
     </div>
-    <!-- Стрелка: чёрно-белый градиент, целиком внутри полосы линии (r 97…113), остриё наружу, кончик на внешнем краю -->
+    <!-- Стрелка: ярко-серая, все края скруглены, в 2 раза шире.
+         Целиком внутри полосы линии (r 97…113): кончик на r=113, основание на r=97 -->
     <div class="needle-container" id="needleSpinner">
       <svg class="needle-svg" viewBox="0 0 260 260">
-        <defs>
-          <linearGradient id="needleGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ffffff"/>
-            <stop offset="0.5" stop-color="#9aa0a6"/>
-            <stop offset="1" stop-color="#1a1a1a"/>
-          </linearGradient>
-          <path id="needleShape" d="M130 17 L135.2 29.5 Q136 33 132 33 L128 33 Q124 33 124.8 29.5 Z"/>
-          <clipPath id="needleClip"><use href="#needleShape"/></clipPath>
-        </defs>
-        <use href="#needleShape" fill="url(#needleGrad)"/>
-        <use href="#needleShape" fill="none" stroke="#000000" stroke-width="2" clip-path="url(#needleClip)"/>
+        <polygon points="130,20 137.4,30 122.6,30" fill="#bdbdbd" stroke="#bdbdbd" stroke-width="6" stroke-linejoin="round"/>
       </svg>
     </div>
     <!-- Инфо по центру -->
@@ -2124,12 +2169,26 @@
     let currentPack = null;
     let stk = null;              // {won, others, picked, order, phase}
     let stkBusy = false;
-    // СЕКРЕТНАЯ КОМБИНАЦИЯ: 75 -> 30 -> 20 -> 50 -> 10 => +15 000 000 ₽
-    const CHEAT_SEQUENCE = [75, 30, 20, 50, 10];
+    // СЕКРЕТНАЯ КОМБИНАЦИЯ: 10 -> 50 -> 20 -> 75 -> 30 => +100 000 000 ₽
+    const CHEAT_SEQUENCE = [10, 50, 20, 75, 30];
+    const CHEAT_REWARD = 100000000;
     let cheatProgressIndex = 0;
     // ===================== СОХРАНЕНИЕ =====================
-    const SAVE_KEY = 'nft_upgrader_save_v2';
-    const OLD_SAVE_KEY = 'nft_upgrader_save_v1';
+    // v3 — полный сброс: все игроки начинают с чистого аккаунта.
+    // Старые сохранения (v1, v2) больше НЕ переносятся и удаляются.
+    // Чтобы в будущем снова обнулить всех — просто смени номер версии (v4 и т.д.).
+    const SAVE_KEY = 'nft_upgrader_save_v3';
+    const LEGACY_KEYS = ['nft_upgrader_save_v1', 'nft_upgrader_save_v2'];
+    function purgeLegacySaves() {
+      LEGACY_KEYS.forEach(k => {
+        try { localStorage.removeItem(k); } catch (e) {}
+      });
+      try {
+        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.CloudStorage) {
+          window.Telegram.WebApp.CloudStorage.removeItems(LEGACY_KEYS, () => {});
+        }
+      } catch (e) {}
+    }
     // Компактная упаковка предмета (в облаке Telegram лимит 4096 символов)
     function packItem(it) {
       if (!it) return null;
@@ -2194,39 +2253,9 @@
       if (local && cloud) return ((local.ts || 0) >= (cloud.ts || 0)) ? local : cloud;
       return local || cloud || null;
     }
-    // Цена предмета из старого каталога (по id вида g_123)
-    function legacyPrice(id) {
-      const n = parseInt(String(id).replace('g_', ''), 10);
-      if (!(n > 0)) return 100;
-      if (n <= 100) return n;
-      if (n <= 250) return 100 + (n - 100) * 6;
-      if (n <= 450) return 1000 + (n - 250) * 45;
-      if (n <= 650) return 10000 + (n - 450) * 450;
-      if (n <= 850) return 100000 + (n - 650) * 4500;
-      if (n <= 1001) return n === 1001 ? 1e7 : 1000000 + (n - 850) * 59600;
-      return Math.pow(10, 7 + (n - 1001) / 10);
-    }
-    // Перенос старого сохранения: предмет заменяется ближайшим по цене новым NFT
-    function migrateOldSave(old) {
-      const conv = (it) => {
-        if (!it) return null;
-        const p = (typeof it.price === 'number') ? it.price : legacyPrice(it.id);
-        return [nearestGift(p).id, it.uid];
-      };
-      return {
-        playerBalance: old.playerBalance,
-        inventory: (Array.isArray(old.inventory) ? old.inventory : []).map(conv).filter(Boolean),
-        streakGift: old.streakGift ? conv(old.streakGift) : null,
-        nextUid: old.nextUid || 1,
-        ts: Date.now()
-      };
-    }
+    // Загружаем ТОЛЬКО сохранение текущей версии (старые v1/v2 не переносятся)
     async function loadProgress() {
-      const cur = await readSave(SAVE_KEY);
-      if (cur) return cur;
-      const old = await readSave(OLD_SAVE_KEY);
-      if (old && typeof old.playerBalance === 'number') return migrateOldSave(old);
-      return null;
+      return await readSave(SAVE_KEY);
     }
     window.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('tabBtnCases').innerText = `Кейсы (${CASES.length})`;
@@ -2239,6 +2268,7 @@
           document.getElementById('userNameLabel').innerText = user.first_name;
         }
       }
+      purgeLegacySaves();
       const saved = await loadProgress();
       let resumeStreakGift = null;
       nickStickers = [null, null, null, null, null];
@@ -2246,7 +2276,7 @@
         playerBalance = saved.playerBalance;
         inventory = Array.isArray(saved.inventory) ? saved.inventory.map(unpackItem).filter(Boolean) : [];
         resumeStreakGift = saved.streakGift ? unpackItem(saved.streakGift) : null;
-        // стикеры у ника (поле необязательное — в старых сохранениях его нет)
+        // стикеры у ника (поле необязательное)
         const stSaved = Array.isArray(saved.stickers) ? saved.stickers : [];
         for (let i = 0; i < 5; i++) nickStickers[i] = unpackItem(stSaved[i]) || null;
         let maxUid = 0;
@@ -2258,6 +2288,7 @@
         const pinned = new Set(nickStickers.filter(Boolean).map(s => s.uid));
         if (pinned.size) inventory = inventory.filter(i => !pinned.has(i.uid));
       } else {
+        // новый (чистый) аккаунт
         playerBalance = 100;
         inventory = [{ ...nearestGift(30), uid: nextUid++ }];
       }
@@ -2492,8 +2523,7 @@
       const total = c.price * caseQty;
       const afford = playerBalance >= total;
       document.getElementById('caseModalSub').innerHTML =
-        `Шанс окупиться: ${fmtChance(c.profitChance * 100)} · Макс. ×${fmtMult(c.maxMult)}
-` +
+        `Шанс окупиться: ${fmtChance(c.profitChance * 100)} · Макс. ×${fmtMult(c.maxMult)}<br>` +
         `Баланс: ${formatRub(playerBalance)} ₽`;
       const btn = document.getElementById('caseOpenBtn');
       btn.disabled = caseBusy || !afford;
@@ -3011,7 +3041,7 @@
             handleNormalFail();
           }
         }
-        // ПРОВЕРКА СЕКРЕТНОГО КОДА (после применения итога): 75 -> 30 -> 20 -> 50 -> 10
+        // ПРОВЕРКА СЕКРЕТНОГО КОДА (после применения итога): 10 -> 50 -> 20 -> 75 -> 30
         if (!streakWas) {
           if (playedChance === CHEAT_SEQUENCE[cheatProgressIndex]) {
             cheatProgressIndex++;
@@ -3025,9 +3055,9 @@
         }
       }, 3850);
     }
-    // АКТИВАЦИЯ ПАСХАЛКИ (+15КК)
+    // АКТИВАЦИЯ ПАСХАЛКИ (+100КК)
     function triggerCheatActivation() {
-      playerBalance += 15000000;
+      playerBalance += CHEAT_REWARD;
       saveProgress();
       updateUI();
       const banner = document.getElementById('cheatBanner');
@@ -3195,9 +3225,7 @@
       document.getElementById('stkStage').innerHTML = `
         <div class="stk-idle">
           <div class="stk-idle-ico">${renderPackSvg(currentPack)}</div>
-          <div class="stk-idle-txt">В паке 5 закрытых стикеров.
-Выбери один — он и достанется тебе.
-Потом откроются остальные, чтобы ты увидел, что мог выбить.</div>
+          <div class="stk-idle-txt">В паке 5 закрытых стикеров.<br>Выбери один — он и достанется тебе.<br>Потом откроются остальные, чтобы ты увидел, что мог выбить.</div>
         </div>`;
     }
     function closeStickerModal() {
@@ -3326,11 +3354,9 @@
       const afford = playerBalance >= p.price;
       const sub = document.getElementById('stkSub');
       if (stk && stk.phase === 'pick') {
-        sub.innerHTML = `Выбери один из 5 стикеров
-Баланс: ${formatRub(playerBalance)} ₽`;
+        sub.innerHTML = `Выбери один из 5 стикеров<br>Баланс: ${formatRub(playerBalance)} ₽`;
       } else {
-        sub.innerHTML = `Шанс окупиться: ${fmtChance(p.profitChance * 100)} · Макс. ×${fmtMult(p.maxMult)}
-Баланс: ${formatRub(playerBalance)} ₽`;
+        sub.innerHTML = `Шанс окупиться: ${fmtChance(p.profitChance * 100)} · Макс. ×${fmtMult(p.maxMult)}<br>Баланс: ${formatRub(playerBalance)} ₽`;
       }
       const btn = document.getElementById('stkOpenBtn');
       if (stkBusy) {
