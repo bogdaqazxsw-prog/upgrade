@@ -185,8 +185,8 @@
     }
 
     .slot-icon-wrap {
-      width: 60px;
-      height: 60px;
+      width: 64px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -195,7 +195,7 @@
     .slot-icon-wrap svg {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8));
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.85));
     }
 
     .slot-name {
@@ -485,8 +485,8 @@
     }
 
     .gift-card-icon {
-      width: 76px;
-      height: 76px;
+      width: 82px;
+      height: 82px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -495,7 +495,8 @@
     .gift-card-icon svg {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.8));
+      border-radius: 14px;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.85));
     }
 
     .gift-card-name {
@@ -690,168 +691,574 @@
   <div class="catalog-grid" id="catalogGrid"></div>
 
   <script>
-    // ПРОЦЕДУРНЫЙ ГЕНЕРАТОР УНИКАЛЬНЫХ LIQUID-GLASS МОДЕЛЕЙ ДЛЯ ПОДАРКОВ
-    function renderUniqueGiftSvg(seed) {
-      function rnd(s) {
-        const x = Math.sin(seed * 997 + s * 1337) * 10000;
-        return x - Math.floor(x);
+    // ==================== ВЕКТОРНЫЙ ГЕНЕРАТОР TELEGRAM NFT ПОДАРКОВ ====================
+    function renderTelegramNftSvg(item) {
+      const seed = item.seed || 1;
+      const model = item.model || 'star';
+      const bg = item.bg || 'slate';
+      const isMono = !!item.isMono;
+      const topRank = item.topRank || null;
+
+      const sid = `nft_${item.id || seed}`;
+
+      // 1. Палитра фона
+      let bgDefs = '';
+      let bgFill = '';
+      let borderStroke = 'rgba(255,255,255,0.12)';
+
+      if (bg === 'noir') {
+        // Черный фон (самый дорогой и престижный)
+        bgDefs = `
+          <radialGradient id="bg_${sid}" cx="50%" cy="40%" r="65%">
+            <stop offset="0%" stop-color="#141419"/>
+            <stop offset="85%" stop-color="#050507"/>
+            <stop offset="100%" stop-color="#000000"/>
+          </radialGradient>
+        `;
+        bgFill = `url(#bg_${sid})`;
+        borderStroke = 'rgba(255,255,255,0.35)';
+      } else if (bg === 'mono_gold') {
+        bgDefs = `
+          <linearGradient id="bg_${sid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3d2c06"/>
+            <stop offset="50%" stop-color="#1f1602"/>
+            <stop offset="100%" stop-color="#080601"/>
+          </linearGradient>
+        `;
+        bgFill = `url(#bg_${sid})`;
+        borderStroke = '#ffd700';
+      } else if (bg === 'mono_emerald') {
+        bgDefs = `
+          <linearGradient id="bg_${sid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#06381e"/>
+            <stop offset="60%" stop-color="#021a0d"/>
+            <stop offset="100%" stop-color="#010a05"/>
+          </linearGradient>
+        `;
+        bgFill = `url(#bg_${sid})`;
+        borderStroke = '#00e676';
+      } else if (bg === 'mono_violet') {
+        bgDefs = `
+          <linearGradient id="bg_${sid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2a0642"/>
+            <stop offset="60%" stop-color="#12021d"/>
+            <stop offset="100%" stop-color="#050008"/>
+          </linearGradient>
+        `;
+        bgFill = `url(#bg_${sid})`;
+        borderStroke = '#d500f9';
+      } else if (bg === 'mono_white') {
+        bgDefs = `
+          <linearGradient id="bg_${sid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3a3d45"/>
+            <stop offset="60%" stop-color="#1a1c22"/>
+            <stop offset="100%" stop-color="#0d0e12"/>
+          </linearGradient>
+        `;
+        bgFill = `url(#bg_${sid})`;
+        borderStroke = '#ffffff';
+      } else if (bg === 'aurora') {
+        bgDefs = `
+          <linearGradient id="bg_${sid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00f2fe"/>
+            <stop offset="50%" stop-color="#4facfe"/>
+            <stop offset="100%" stop-color="#000428"/>
+          </linearGradient>
+        `;
+        bgFill = `url(#bg_${sid})`;
+        borderStroke = 'rgba(79, 172, 254, 0.4)';
+      } else if (bg === 'sunset') {
+        bgDefs = `
+          <linearGradient id="bg_${sid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff0844"/>
+            <stop offset="60%" stop-color="#ffb199"/>
+            <stop offset="100%" stop-color="#1a0007"/>
+          </linearGradient>
+        `;
+        bgFill = `url(#bg_${sid})`;
+        borderStroke = 'rgba(255, 8, 68, 0.4)';
+      } else if (bg === 'cyber') {
+        bgDefs = `
+          <linearGradient id="bg_${sid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8a2387"/>
+            <stop offset="50%" stop-color="#e94057"/>
+            <stop offset="100%" stop-color="#f27121"/>
+          </linearGradient>
+        `;
+        bgFill = `url(#bg_${sid})`;
+        borderStroke = 'rgba(233, 64, 87, 0.5)';
+      } else if (bg === 'neon_purple') {
+        bgDefs = `
+          <radialGradient id="bg_${sid}" cx="50%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#7b1fa2"/>
+            <stop offset="60%" stop-color="#311b92"/>
+            <stop offset="100%" stop-color="#08031a"/>
+          </radialGradient>
+        `;
+        bgFill = `url(#bg_${sid})`;
+        borderStroke = 'rgba(123, 31, 162, 0.4)';
+      } else {
+        // Slate (обычный)
+        bgDefs = `
+          <linearGradient id="bg_${sid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#232733"/>
+            <stop offset="60%" stop-color="#13161f"/>
+            <stop offset="100%" stop-color="#0b0c10"/>
+          </linearGradient>
+        `;
+        bgFill = `url(#bg_${sid})`;
+        borderStroke = 'rgba(255,255,255,0.1)';
       }
 
-      const archetype = Math.floor(rnd(1) * 8);
-      const rot = Math.floor(rnd(2) * 360);
-      const innerScale = 0.4 + rnd(3) * 0.35;
-      const facetCount = 4 + Math.floor(rnd(4) * 5);
+      // 2. Цвета модели
+      let mainColor = '#ffffff';
+      let secColor = 'rgba(255,255,255,0.6)';
+      let glowColor = 'rgba(255,255,255,0.4)';
 
-      let outerShape = '';
-      let innerDetails = '';
-
-      if (archetype === 0) {
-        const p1 = 15 + rnd(5) * 15;
-        const p2 = 85 - rnd(6) * 15;
-        outerShape = `<polygon points="50,8 ${p2},35 70,88 30,88 ${p1},35" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>`;
-        innerDetails = `
-          <polygon points="50,8 70,88 30,88" fill="rgba(255,255,255,0.12)"/>
-          <line x1="50" y1="8" x2="50" y2="88" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
-        `;
-      } else if (archetype === 1) {
-        outerShape = `<circle cx="50" cy="50" r="38" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>`;
-        innerDetails = `
-          <ellipse cx="50" cy="50" rx="38" ry="${10 + rnd(7)*20}" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" transform="rotate(${rot} 50 50)"/>
-          <circle cx="50" cy="50" r="${15 * innerScale}" fill="rgba(255,255,255,0.2)"/>
-        `;
-      } else if (archetype === 2) {
-        let pts = [];
-        for (let i = 0; i < facetCount * 2; i++) {
-          const r = i % 2 === 0 ? 40 : 18 + rnd(8)*10;
-          const a = (i * Math.PI) / facetCount;
-          pts.push(`${50 + r * Math.sin(a)},${50 - r * Math.cos(a)}`);
+      if (isMono) {
+        if (bg === 'noir') {
+          mainColor = '#f0f0f5';
+          secColor = '#808595';
+          glowColor = 'rgba(255,255,255,0.8)';
+        } else if (bg === 'mono_gold') {
+          mainColor = '#ffe066';
+          secColor = '#d4af37';
+          glowColor = '#ffd700';
+        } else if (bg === 'mono_emerald') {
+          mainColor = '#69f0ae';
+          secColor = '#00c853';
+          glowColor = '#00e676';
+        } else if (bg === 'mono_violet') {
+          mainColor = '#ea80fc';
+          secColor = '#aa00ff';
+          glowColor = '#d500f9';
+        } else if (bg === 'mono_white') {
+          mainColor = '#ffffff';
+          secColor = '#b0bec5';
+          glowColor = '#ffffff';
         }
-        outerShape = `<polygon points="${pts.join(' ')}" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>`;
-        innerDetails = `<circle cx="50" cy="50" r="8" fill="#ffffff" opacity="0.8"/>`;
-      } else if (archetype === 3) {
-        outerShape = `<polygon points="18,72 24,30 40,52 50,18 60,52 76,30 82,72" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>`;
-        innerDetails = `
-          <rect x="18" y="72" width="64" height="10" rx="3" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)"/>
-          <circle cx="50" cy="18" r="4" fill="#fff"/>
+      } else {
+        if (bg === 'noir') {
+          mainColor = '#ffffff';
+          secColor = '#a0aec0';
+          glowColor = 'rgba(255,255,255,0.7)';
+        } else if (bg === 'aurora') {
+          mainColor = '#80d8ff';
+          secColor = '#00b0ff';
+          glowColor = '#00e5ff';
+        } else if (bg === 'sunset') {
+          mainColor = '#ff8a80';
+          secColor = '#ff5252';
+          glowColor = '#ff1744';
+        } else if (bg === 'cyber') {
+          mainColor = '#ffd180';
+          secColor = '#ff9100';
+          glowColor = '#ff6d00';
+        } else if (bg === 'neon_purple') {
+          mainColor = '#e1bee7';
+          secColor = '#ba68c8';
+          glowColor = '#ab47bc';
+        }
+      }
+
+      // 3. Векторные модели Telegram NFT
+      let modelSvg = '';
+
+      if (model === 'pepe') {
+        // Plush Pepe (Топ NFT Telegram)
+        modelSvg = `
+          <!-- Plush Frog Body/Head -->
+          <ellipse cx="50" cy="54" rx="33" ry="26" fill="${secColor}" opacity="0.95"/>
+          <ellipse cx="50" cy="54" rx="31" ry="24" fill="${mainColor}" opacity="0.25"/>
+          
+          <!-- Plush Eye Sockets -->
+          <circle cx="36" cy="36" r="13" fill="${secColor}"/>
+          <circle cx="64" cy="36" r="13" fill="${secColor}"/>
+          <circle cx="36" cy="36" r="10.5" fill="#ffffff"/>
+          <circle cx="64" cy="36" r="10.5" fill="#ffffff"/>
+          
+          <!-- Pepe Pupils (Classic Sad/Chill Eyes) -->
+          <ellipse cx="38" cy="37" rx="5" ry="6" fill="#111115"/>
+          <ellipse cx="62" cy="37" rx="5" ry="6" fill="#111115"/>
+          <circle cx="36" cy="34" r="2" fill="#ffffff"/>
+          <circle cx="60" cy="34" r="2" fill="#ffffff"/>
+          
+          <!-- Plush Stitches on Forehead -->
+          <line x1="50" y1="30" x2="50" y2="44" stroke="rgba(0,0,0,0.35)" stroke-width="2" stroke-dasharray="2 2"/>
+          
+          <!-- Pepe Eyelids -->
+          <path d="M 24 33 Q 36 24 48 33" stroke="#111115" stroke-width="2.5" fill="none"/>
+          <path d="M 52 33 Q 64 24 76 33" stroke="#111115" stroke-width="2.5" fill="none"/>
+          
+          <!-- Pepe Mouth / Lips -->
+          <path d="M 28 62 Q 50 74 72 62" stroke="#991b1b" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <path d="M 30 62 Q 50 71 70 62" stroke="#ef4444" stroke-width="2" stroke-linecap="round" fill="none"/>
+          
+          <!-- Fluffy Plush Cheeks -->
+          <circle cx="27" cy="56" r="4.5" fill="#ff7675" opacity="0.5"/>
+          <circle cx="73" cy="56" r="4.5" fill="#ff7675" opacity="0.5"/>
         `;
-      } else if (archetype === 4) {
-        outerShape = `<polygon points="20,38 35,18 65,18 80,38 50,86" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>`;
-        innerDetails = `
-          <polygon points="35,18 65,18 58,38 42,38" fill="rgba(255,255,255,0.18)"/>
-          <line x1="20" y1="38" x2="80" y2="38" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+      } else if (model === 'star') {
+        // Звезда Дурова (Telegram Star)
+        modelSvg = `
+          <!-- 3D Faceted Star -->
+          <polygon points="50,14 62,38 88,40 68,58 74,84 50,70 26,84 32,58 12,40 38,38" fill="${mainColor}" opacity="0.95"/>
+          <!-- Shaded facets -->
+          <polygon points="50,14 50,70 26,84 32,58 12,40 38,38" fill="${secColor}" opacity="0.75"/>
+          <polygon points="50,14 50,70 74,84 68,58 88,40 62,38" fill="#ffffff" opacity="0.3"/>
+          <polygon points="50,14 62,38 50,70" fill="#ffffff" opacity="0.6"/>
+          <!-- Center Core Specular Glow -->
+          <circle cx="50" cy="50" r="10" fill="${glowColor}" opacity="0.8" filter="blur(2px)"/>
+          <circle cx="50" cy="50" r="4" fill="#ffffff"/>
         `;
-      } else if (archetype === 5) {
-        outerShape = `<circle cx="50" cy="50" r="34" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="8"/>`;
-        innerDetails = `
-          <polygon points="50,14 62,26 50,38 38,26" fill="#ffffff" opacity="0.85"/>
-          <circle cx="50" cy="50" r="12" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+      } else if (model === 'diamond') {
+        // Brilliant Diamond / Gem
+        modelSvg = `
+          <!-- Top Crown -->
+          <polygon points="26,34 74,34 86,50 14,50" fill="${mainColor}" opacity="0.9"/>
+          <!-- Top facets -->
+          <polygon points="38,34 62,34 68,50 32,50" fill="#ffffff" opacity="0.5"/>
+          <polygon points="26,34 38,34 32,50 14,50" fill="${secColor}" opacity="0.8"/>
+          <polygon points="62,34 74,34 86,50 68,50" fill="${secColor}" opacity="0.8"/>
+          <!-- Bottom Pavilion -->
+          <polygon points="14,50 86,50 50,86" fill="${secColor}" opacity="0.95"/>
+          <polygon points="32,50 68,50 50,86" fill="${mainColor}" opacity="0.7"/>
+          <polygon points="14,50 32,50 50,86" fill="${secColor}" opacity="0.95"/>
+          <!-- Highlight sparkle -->
+          <circle cx="50" cy="50" r="12" fill="${glowColor}" opacity="0.5" filter="blur(3px)"/>
+          <polygon points="50,30 53,35 58,35 54,38 56,43 50,40 44,43 46,38 42,35 47,35" fill="#ffffff"/>
         `;
-      } else if (archetype === 6) {
-        outerShape = `<path d="M50 14 C62 25 70 48 68 70 L32 70 C30 48 38 25 50 14 Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>`;
-        innerDetails = `
-          <circle cx="50" cy="38" r="8" fill="none" stroke="#fff" stroke-width="2.5"/>
-          <polygon points="32,60 18,74 34,74" fill="rgba(255,255,255,0.25)"/>
-          <polygon points="68,60 82,74 66,74" fill="rgba(255,255,255,0.25)"/>
+      } else if (model === 'rocket') {
+        // Space Rocket
+        modelSvg = `
+          <!-- Exhaust Flame -->
+          <polygon points="50,88 42,72 58,72" fill="#ff3d00"/>
+          <polygon points="50,82 45,72 55,72" fill="#ffeb3b"/>
+          <!-- Rocket Body -->
+          <path d="M 50 14 C 36 28 36 68 36 72 L 64 72 C 64 68 64 28 50 14 Z" fill="${mainColor}"/>
+          <!-- Rocket Shading -->
+          <path d="M 50 14 C 36 28 36 68 36 72 L 50 72 Z" fill="${secColor}" opacity="0.65"/>
+          <!-- Wings -->
+          <polygon points="36,54 20,74 36,70" fill="${secColor}"/>
+          <polygon points="64,54 80,74 64,70" fill="${secColor}"/>
+          <!-- Porthole Window -->
+          <circle cx="50" cy="40" r="9" fill="#0d1b2a" stroke="${secColor}" stroke-width="2.5"/>
+          <circle cx="50" cy="40" r="6.5" fill="#00e5ff" opacity="0.85"/>
+          <circle cx="48" cy="38" r="2" fill="#ffffff"/>
+        `;
+      } else if (model === 'crown') {
+        // Imperial Crown
+        modelSvg = `
+          <!-- Base Band -->
+          <rect x="22" y="68" width="56" height="12" rx="4" fill="${secColor}"/>
+          <rect x="24" y="70" width="52" height="8" rx="3" fill="${mainColor}" opacity="0.8"/>
+          <!-- Jewels on band -->
+          <circle cx="32" cy="74" r="2.5" fill="#ff1744"/>
+          <circle cx="50" cy="74" r="3" fill="#00e5ff"/>
+          <circle cx="68" cy="74" r="2.5" fill="#00e676"/>
+          <!-- Crown Spikes -->
+          <polygon points="22,68 22,40 36,54 50,24 64,54 78,40 78,68" fill="${mainColor}"/>
+          <polygon points="22,68 22,40 36,54 50,24 50,68" fill="${secColor}" opacity="0.5"/>
+          <!-- Orbs on spikes -->
+          <circle cx="22" cy="38" r="4" fill="#ffffff"/>
+          <circle cx="50" cy="22" r="5" fill="#ffffff"/>
+          <circle cx="78" cy="38" r="4" fill="#ffffff"/>
+        `;
+      } else if (model === 'duck') {
+        // Telegram Rubber / Golden Duck
+        modelSvg = `
+          <!-- Duck Body -->
+          <path d="M 32 50 C 22 50 16 62 24 74 C 32 84 68 84 76 74 C 84 64 80 54 70 54 C 64 54 58 58 50 58 C 42 58 38 50 32 50 Z" fill="${mainColor}"/>
+          <path d="M 32 50 C 22 50 16 62 24 74 C 32 84 50 84 50 58 Z" fill="${secColor}" opacity="0.5"/>
+          <!-- Duck Head -->
+          <circle cx="60" cy="38" r="16" fill="${mainColor}"/>
+          <circle cx="60" cy="38" r="16" fill="${secColor}" opacity="0.3"/>
+          <!-- Eye with sunglasses/spark -->
+          <ellipse cx="64" cy="35" rx="4" ry="4.5" fill="#111115"/>
+          <circle cx="63" cy="34" r="1.5" fill="#ffffff"/>
+          <!-- Duck Bill / Beak -->
+          <path d="M 72 38 Q 88 40 76 48 Z" fill="#ff6d00"/>
+          <!-- Wing -->
+          <ellipse cx="44" cy="66" rx="14" ry="7" fill="${secColor}" transform="rotate(-15 44 66)"/>
+        `;
+      } else if (model === 'skull') {
+        // Crystal / Cyber Skull
+        modelSvg = `
+          <!-- Cranium -->
+          <path d="M 30 46 C 30 26 70 26 70 46 C 70 54 66 60 62 64 L 62 74 L 38 74 L 38 64 C 34 60 30 54 30 46 Z" fill="${mainColor}"/>
+          <path d="M 30 46 C 30 26 50 26 50 74 L 38 74 L 38 64 C 34 60 30 54 30 46 Z" fill="${secColor}" opacity="0.6"/>
+          <!-- Eye Cavities -->
+          <ellipse cx="41" cy="48" rx="6.5" ry="7.5" fill="#0c0e14"/>
+          <ellipse cx="59" cy="48" rx="6.5" ry="7.5" fill="#0c0e14"/>
+          <circle cx="41" cy="48" r="3" fill="${glowColor}"/>
+          <circle cx="59" cy="48" r="3" fill="${glowColor}"/>
+          <!-- Nose Cavity -->
+          <polygon points="50,56 46,63 54,63" fill="#0c0e14"/>
+          <!-- Teeth / Jaw -->
+          <line x1="44" y1="68" x2="44" y2="74" stroke="#0c0e14" stroke-width="2"/>
+          <line x1="50" y1="68" x2="50" y2="74" stroke="#0c0e14" stroke-width="2"/>
+          <line x1="56" y1="68" x2="56" y2="74" stroke="#0c0e14" stroke-width="2"/>
+        `;
+      } else if (model === 'rose') {
+        // Crystal / Cyber Rose
+        modelSvg = `
+          <!-- Stem and Leaves -->
+          <path d="M 50 56 Q 48 76 50 86" stroke="#00c853" stroke-width="3" fill="none"/>
+          <path d="M 49 68 Q 36 64 34 72 Q 44 76 49 70" fill="#00e676"/>
+          <path d="M 50 62 Q 64 58 66 66 Q 56 70 50 64" fill="#00e676"/>
+          <!-- Rose Outer Petals -->
+          <circle cx="50" cy="40" r="22" fill="${secColor}"/>
+          <!-- Layered Petals -->
+          <path d="M 34 38 C 34 26 66 26 66 38 C 66 52 34 52 34 38 Z" fill="${mainColor}"/>
+          <path d="M 40 38 C 40 30 60 30 60 38 C 60 46 40 46 40 38 Z" fill="${secColor}"/>
+          <ellipse cx="50" cy="38" rx="5" ry="4" fill="#ffffff" opacity="0.9"/>
+          <!-- Petal highlights -->
+          <circle cx="50" cy="38" r="16" fill="${glowColor}" opacity="0.3" filter="blur(4px)"/>
+        `;
+      } else if (model === 'champagne') {
+        // Luxury Champagne Bottle
+        modelSvg = `
+          <!-- Bottle Body -->
+          <path d="M 42 36 L 42 22 L 58 22 L 58 36 C 64 42 66 50 66 60 L 66 84 L 34 84 L 34 60 C 34 50 36 42 42 36 Z" fill="${mainColor}"/>
+          <path d="M 42 36 L 42 22 L 50 22 L 50 84 L 34 84 L 34 60 C 34 50 36 42 42 36 Z" fill="${secColor}" opacity="0.6"/>
+          <!-- Gold Foil Neck -->
+          <rect x="42" y="16" width="16" height="18" rx="2" fill="#ffd700"/>
+          <circle cx="50" cy="16" r="4" fill="#ffab00"/>
+          <!-- Label -->
+          <rect x="38" y="52" width="24" height="18" rx="3" fill="#ffffff" opacity="0.95"/>
+          <polygon points="50,56 53,62 47,62" fill="#d4af37"/>
+          <line x1="42" y1="65" x2="58" y2="65" stroke="#333" stroke-width="1.5"/>
+          <!-- Sparkles -->
+          <circle cx="28" cy="24" r="2" fill="#fff"/>
+          <circle cx="72" cy="30" r="3" fill="#ffd700"/>
+          <circle cx="68" cy="18" r="1.5" fill="#fff"/>
+        `;
+      } else if (model === 'potion') {
+        // Magic Elixir / Potion Flask
+        modelSvg = `
+          <!-- Cork -->
+          <rect x="44" y="16" width="12" height="8" rx="2" fill="#8d6e63"/>
+          <!-- Flask Glass Body -->
+          <path d="M 46 24 L 54 24 L 54 36 L 72 68 C 76 76 70 84 60 84 L 40 84 C 30 84 24 76 28 68 L 46 36 Z" fill="rgba(255,255,255,0.2)" stroke="${mainColor}" stroke-width="2.5"/>
+          <!-- Liquid Inside -->
+          <path d="M 32 64 L 68 64 L 63 76 C 60 81 56 81 50 81 C 44 81 40 81 37 76 Z" fill="${secColor}"/>
+          <!-- Glowing Bubbles -->
+          <circle cx="46" cy="70" r="3" fill="#ffffff" opacity="0.8"/>
+          <circle cx="56" cy="67" r="2" fill="#ffffff" opacity="0.9"/>
+          <circle cx="50" cy="58" r="2.5" fill="${glowColor}"/>
+        `;
+      } else if (model === 'ghost') {
+        // Cute Phantom / Ghost
+        modelSvg = `
+          <!-- Ghost Body -->
+          <path d="M 28 48 C 28 26 72 26 72 48 C 72 62 76 74 72 82 C 68 76 64 82 58 76 C 52 82 48 76 42 82 C 36 76 32 82 28 78 C 24 72 28 62 28 48 Z" fill="${mainColor}"/>
+          <path d="M 28 48 C 28 26 50 26 50 78 C 48 76 42 82 36 76 C 32 82 28 78 Z" fill="${secColor}" opacity="0.5"/>
+          <!-- Eyes -->
+          <ellipse cx="42" cy="44" rx="4.5" ry="6" fill="#0b0d13"/>
+          <ellipse cx="58" cy="44" rx="4.5" ry="6" fill="#0b0d13"/>
+          <circle cx="43" cy="42" r="1.5" fill="#ffffff"/>
+          <circle cx="59" cy="42" r="1.5" fill="#ffffff"/>
+          <!-- Blush -->
+          <ellipse cx="36" cy="52" rx="3.5" ry="2" fill="#ff4081" opacity="0.6"/>
+          <ellipse cx="64" cy="52" rx="3.5" ry="2" fill="#ff4081" opacity="0.6"/>
         `;
       } else {
-        outerShape = `<polygon points="50,6 61,32 88,32 67,50 75,76 50,60 25,76 33,50 12,32 39,32" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>`;
-        innerDetails = `
-          <circle cx="50" cy="46" r="10" fill="none" stroke="#ffffff" stroke-width="2.5"/>
-          <circle cx="50" cy="46" r="4" fill="#ffffff"/>
+        // Cyber Cat
+        modelSvg = `
+          <!-- Cat Head with Ears -->
+          <polygon points="26,24 38,44 62,44 74,24 70,58 50,78 30,58" fill="${mainColor}"/>
+          <polygon points="26,24 38,44 50,44 50,78 30,58" fill="${secColor}" opacity="0.6"/>
+          <!-- Inner Ears -->
+          <polygon points="30,30 38,42 32,42" fill="#ff4081"/>
+          <polygon points="70,30 62,42 68,42" fill="#ff4081"/>
+          <!-- Neon Eye Visor -->
+          <path d="M 32 48 Q 50 54 68 48 Q 50 60 32 48 Z" fill="#00e5ff" opacity="0.95"/>
+          <circle cx="44" cy="51" r="2" fill="#ffffff"/>
+          <circle cx="56" cy="51" r="2" fill="#ffffff"/>
+          <!-- Nose & Whiskers -->
+          <polygon points="50,62 47,59 53,59" fill="#ffffff"/>
+          <line x1="28" y1="60" x2="16" y2="58" stroke="${mainColor}" stroke-width="1.5"/>
+          <line x1="28" y1="64" x2="16" y2="66" stroke="${mainColor}" stroke-width="1.5"/>
+          <line x1="72" y1="60" x2="84" y2="58" stroke="${mainColor}" stroke-width="1.5"/>
+          <line x1="72" y1="64" x2="84" y2="66" stroke="${mainColor}" stroke-width="1.5"/>
         `;
       }
 
-      const gloss = `<path d="M25,20 Q50,10 75,20 Q50,30 25,20 Z" fill="#ffffff" opacity="0.2"/>`;
+      // 4. Плашка с номером для Топ-20 самых дорогих скинов (от №20 до №1)
+      let topRankBadge = '';
+      if (topRank && topRank >= 1 && topRank <= 20) {
+        const badgeBg = topRank === 1 ? '#ffd700' : (topRank <= 3 ? '#e0e0e0' : 'rgba(255,255,255,0.18)');
+        const badgeText = topRank === 1 ? '#000000' : (topRank <= 3 ? '#000000' : '#ffffff');
+        const badgeStroke = topRank === 1 ? '#ffffff' : 'rgba(255,255,255,0.6)';
+
+        topRankBadge = `
+          <!-- Top-20 Engraved Number Badge -->
+          <g transform="translate(50, 88)">
+            <rect x="-18" y="-7" width="36" height="14" rx="7" fill="${badgeBg}" stroke="${badgeStroke}" stroke-width="1.2" filter="drop-shadow(0 2px 5px rgba(0,0,0,0.9))"/>
+            <text x="0" y="3.5" text-anchor="middle" font-size="8.5" font-weight="900" font-family="-apple-system, sans-serif" fill="${badgeText}" letter-spacing="0.5">№${topRank}</text>
+          </g>
+        `;
+      }
+
+      // 5. Блик стекла Liquid Glass
+      const glossSweep = `
+        <path d="M 12 12 Q 50 2 88 12 Q 50 26 12 12 Z" fill="#ffffff" opacity="0.16"/>
+      `;
 
       return `
-        <svg viewBox="0 0 100 100">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="glassGrad_${seed}" cx="50%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
-              <stop offset="100%" stop-color="#000000" stop-opacity="0.6"/>
-            </radialGradient>
+            ${bgDefs}
           </defs>
-          ${outerShape}
-          ${innerDetails}
-          ${gloss}
+          <!-- Background Card -->
+          <rect x="2" y="2" width="96" height="96" rx="18" fill="${bgFill}" stroke="${borderStroke}" stroke-width="1.5"/>
+          ${glossSweep}
+          <!-- NFT Model -->
+          <g id="model_${sid}">
+            ${modelSvg}
+          </g>
+          <!-- Specular Shimmer -->
+          <circle cx="28" cy="24" r="1.5" fill="#ffffff" opacity="0.8"/>
+          <circle cx="74" cy="76" r="1.2" fill="#ffffff" opacity="0.5"/>
+          ${topRankBadge}
         </svg>
       `;
     }
 
-    // БАЗА 1 041 УНИКАЛЬНОГО ПОДАРКА
+    // ==================== БАЗА 1 041 TELEGRAM NFT ПОДАРКА ====================
     const ALL_GIFTS_DB = [];
     const GIFTS_BY_ID = {};
 
-    (function generateAllGifts() {
-      const prefixes = ["Liquid Glass", "Obsidian", "Frosted", "Chrome", "Platinum", "Vapor", "Aether", "Quantum", "Hyper", "Null", "Carbon"];
-      const nouns = ["Кристалл", "Сфера", "Призма", "Звезда", "Корона", "Осколок", "Ядро", "Реликвия", "Куб", "Артефакт"];
+    (function generateTelegramNftDb() {
+      const models = [
+        { id: 'duck', name: 'Утка' },
+        { id: 'potion', name: 'Зелье' },
+        { id: 'rose', name: 'Роза' },
+        { id: 'star', name: 'Звезда' },
+        { id: 'diamond', name: 'Бриллиант' },
+        { id: 'ghost', name: 'Призрак' },
+        { id: 'cyber_cat', name: 'Кибер-Кот' },
+        { id: 'rocket', name: 'Ракета' },
+        { id: 'champagne', name: 'Шампанское' },
+        { id: 'skull', name: 'Череп' },
+        { id: 'crown', name: 'Корона' },
+        { id: 'pepe', name: 'Плюшевый Пепе' }
+      ];
 
-      // 1..100 ₽ -> 100 шт
+      const backgrounds = ['slate', 'aurora', 'sunset', 'cyber', 'neon_purple', 'mono_white', 'mono_gold', 'mono_emerald', 'mono_violet', 'noir'];
+
+      // 1..100 ₽ -> 100 шт (Базовые подарки)
       for (let i = 1; i <= 100; i++) {
-        const seed = 1002 - i;
-        const name = (i === 1) ? `Фрагмент Стекла #1001` : `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`;
-        ALL_GIFTS_DB.push({ id: `g_${i}`, seed, name, price: i });
+        const m = models[i % 6];
+        const seed = 2000 - i;
+        const name = (i === 1) ? `Осколок Стекла #1001` : `${m.name} Slate #${seed}`;
+        ALL_GIFTS_DB.push({ id: `g_${i}`, seed, model: m.id, bg: 'slate', isMono: false, name, price: i });
       }
 
-      // 105..1 000 ₽ -> 150 шт
+      // 105..1 000 ₽ -> 150 шт (Яркие неоновые и цветные фоны)
       for (let i = 1; i <= 150; i++) {
-        const seed = 901 - i;
+        const m = models[(i + 2) % 8];
+        const bg = backgrounds[1 + (i % 4)]; // aurora, sunset, cyber, neon_purple
+        const seed = 1850 - i;
         const price = Math.round(100 + i * 6);
-        ALL_GIFTS_DB.push({ id: `g_${100+i}`, seed, name: `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`, price });
+        ALL_GIFTS_DB.push({ id: `g_${100+i}`, seed, model: m.id, bg, isMono: false, name: `${m.name} Neon #${seed}`, price });
       }
 
-      // 1 050..10 000 ₽ -> 200 шт
+      // 1 050..10 000 ₽ -> 200 шт (Редкие модели + градиенты)
       for (let i = 1; i <= 200; i++) {
-        const seed = 751 - i;
+        const m = models[(i + 4) % 10];
+        const bg = backgrounds[(i % 5)];
+        const seed = 1650 - i;
         const price = Math.round(1000 + i * 45);
-        ALL_GIFTS_DB.push({ id: `g_${250+i}`, seed, name: `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`, price });
+        ALL_GIFTS_DB.push({ id: `g_${250+i}`, seed, model: m.id, bg, isMono: false, name: `${m.name} Prism #${seed}`, price });
       }
 
-      // 10 500..100 000 ₽ -> 200 шт
+      // 10 500..100 000 ₽ -> 200 шт (Первые монохромные издания)
       for (let i = 1; i <= 200; i++) {
-        const seed = 551 - i;
+        const m = models[(i + 5) % 11];
+        const monoBgs = ['mono_white', 'mono_emerald', 'mono_violet', 'mono_gold'];
+        const isMono = (i % 2 === 0);
+        const bg = isMono ? monoBgs[i % monoBgs.length] : backgrounds[i % 5];
+        const seed = 1450 - i;
         const price = Math.round(10000 + i * 450);
-        ALL_GIFTS_DB.push({ id: `g_${450+i}`, seed, name: `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`, price });
+        const prefix = isMono ? 'Mono Edition' : 'Cyber';
+        ALL_GIFTS_DB.push({ id: `g_${450+i}`, seed, model: m.id, bg, isMono, name: `${prefix} ${m.name} #${seed}`, price });
       }
 
-      // 105 000..1 000 000 ₽ -> 200 шт
+      // 105 000..1 000 000 ₽ -> 200 шт (Элитные Монохромные и Пепе)
       for (let i = 1; i <= 200; i++) {
-        const seed = 351 - i;
+        const m = models[(i + 3) % 12];
+        const monoBgs = ['mono_gold', 'mono_emerald', 'mono_violet', 'noir'];
+        const bg = monoBgs[i % monoBgs.length];
+        const isMono = (bg !== 'noir') || (i % 3 === 0);
+        const seed = 1250 - i;
         const price = Math.round(100000 + i * 4500);
-        ALL_GIFTS_DB.push({ id: `g_${650+i}`, seed, name: `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`, price });
+        const prefix = (bg === 'noir') ? 'Noir' : 'Monochrome';
+        ALL_GIFTS_DB.push({ id: `g_${650+i}`, seed, model: m.id, bg, isMono, name: `${prefix} ${m.name} #${seed}`, price });
       }
 
-      // 1 050 000..10 000 000 ₽ -> 151 шт
+      // 1 050 000..9 900 000 ₽ -> 151 шт (Премиум Obsidian и Звезды)
       for (let i = 1; i <= 151; i++) {
-        const seed = 152 - i;
-        let price = Math.round(1000000 + i * 59600);
-        let name = `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`;
-        if (i === 151) {
-          price = 10000000;
-          name = "Звезда Дурова #0001";
-        }
-        ALL_GIFTS_DB.push({ id: `g_${850+i}`, seed, name, price });
+        const m = models[i % 12];
+        const bg = (i % 2 === 0) ? 'noir' : 'mono_gold';
+        const isMono = true;
+        const seed = 1050 - i;
+        const price = Math.round(1000000 + i * 58000);
+        ALL_GIFTS_DB.push({ id: `g_${850+i}`, seed, model: m.id, bg, isMono, name: `Obsidian ${m.name} #${seed}`, price });
       }
 
-      // 10 000 000..100 000 000 000 ₽ -> 40 шт (плавный рост цены, ×1.2589 за шаг)
-      for (let k = 1; k <= 40; k++) {
-        const seed = 1001 + k; // уникальные seed 1002..1041 (модели не повторяются)
+      // 10 000 000..100 000 000 000 ₽ -> 40 шт (Включая ТОП-20 с номерами)
+      // Первые 20 (места 40..21)
+      for (let k = 1; k <= 20; k++) {
+        const m = models[(k * 3) % 12];
+        const seed = 899 + k;
         let price = Math.pow(10, 7 + k / 10);
-        const mag = Math.pow(10, Math.floor(Math.log10(price)) - 2); // округление до 3 значащих цифр
+        const mag = Math.pow(10, Math.floor(Math.log10(price)) - 2);
         price = Math.round(price / mag) * mag;
-        let name = `${prefixes[seed % prefixes.length]} ${nouns[seed % nouns.length]} #${seed}`;
-        if (k === 40) {
-          price = 100000000000;
-          name = "Сингулярность #1041";
+        ALL_GIFTS_DB.push({ id: `g_${1001 + k}`, seed, model: m.id, bg: 'noir', isMono: true, name: `Noir ${m.name} #${seed}`, price });
+      }
+
+      // ТОП 20 САМЫХ ДОРОГИХ (места №20 -> №1)
+      const top20Models = ['pepe', 'crown', 'star', 'diamond', 'skull', 'rocket', 'champagne', 'cyber_cat', 'rose', 'duck', 'potion', 'ghost', 'pepe', 'crown', 'star', 'diamond', 'skull', 'rocket', 'pepe', 'pepe'];
+
+      for (let k = 21; k <= 40; k++) {
+        const rank = 41 - k; // 20 down to 1
+        const seed = 1000 + rank;
+        let price = Math.pow(10, 7 + k / 10);
+        const mag = Math.pow(10, Math.floor(Math.log10(price)) - 2);
+        price = Math.round(price / mag) * mag;
+
+        const mId = top20Models[k - 21];
+        let name = '';
+
+        if (rank === 1) {
+          price = 100000000000; // 100 МИЛЛИАРДОВ ₽
+          name = 'Плюшевый Пепе Noir #0001';
+        } else if (rank === 2) {
+          name = 'Корона Дурова Noir #0002';
+        } else if (rank === 3) {
+          name = 'Звезда Telegram Noir #0003';
+        } else {
+          name = `Plush Pepe Noir #${String(rank).padStart(4, '0')}`;
         }
-        ALL_GIFTS_DB.push({ id: `g_${1001 + k}`, seed, name, price });
+
+        ALL_GIFTS_DB.push({
+          id: `g_${1001 + k}`,
+          seed,
+          model: (rank === 1 ? 'pepe' : mId),
+          bg: 'noir', // САМЫЙ ДОРОГОЙ ЧЕРНЫЙ ФОН
+          isMono: true,
+          topRank: rank, // Номер на плашке от №20 до №1
+          name,
+          price
+        });
       }
 
       ALL_GIFTS_DB.sort((a, b) => a.price - b.price);
       ALL_GIFTS_DB.forEach(g => { GIFTS_BY_ID[g.id] = g; });
     })();
 
-    // Игровое состояние
+    // ==================== ИГРОВОЕ СОСТОЯНИЕ ====================
     let playerBalance = 100;
     let inventory = [];
     let nextUid = 1;
@@ -875,10 +1282,9 @@
     const CHEAT_SEQUENCE = [75, 30, 20, 50, 10];
     let cheatProgressIndex = 0;
 
-    // ===================== СОХРАНЕНИЕ =====================
-    const SAVE_KEY = 'nft_upgrader_save_v1';
+    // ==================== ОБЛАЧНОЕ И ЛОКАЛЬНОЕ СОХРАНЕНИЕ ====================
+    const SAVE_KEY = 'nft_upgrader_save_v2';
 
-    // Компактная упаковка предмета (в облаке Telegram лимит 4096 символов)
     function packItem(it) {
       if (!it) return null;
       return GIFTS_BY_ID[it.id] ? { id: it.id, uid: it.uid } : it;
@@ -889,7 +1295,6 @@
       return base ? { ...base, uid: it.uid } : it;
     }
 
-    // invOverride / streakGiftOverride — для фиксации результата ДО анимации (защита от F5)
     function saveProgress(invOverride, streakGiftOverride) {
       const inv = invOverride || inventory;
       const sg = (streakGiftOverride !== undefined)
@@ -904,10 +1309,10 @@
         ts: Date.now()
       });
 
-      // 1) синхронно в localStorage — мгновенно, переживает F5
+      // 1) Синхронная запись в localStorage (F5 Safe)
       try { localStorage.setItem(SAVE_KEY, data); } catch (e) {}
 
-      // 2) в облако Telegram
+      // 2) Запись в облако Telegram
       try {
         if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.CloudStorage) {
           window.Telegram.WebApp.CloudStorage.setItem(SAVE_KEY, data, () => {});
@@ -940,7 +1345,6 @@
         } catch (e) { finish(null); }
       });
 
-      // берём более свежее сохранение
       if (local && cloud) return ((local.ts || 0) >= (cloud.ts || 0)) ? local : cloud;
       return local || cloud || null;
     }
@@ -975,7 +1379,7 @@
       }
 
       if (resumeStreakGift) {
-        // Страница обновлена посреди авто-стрика — стрик продолжается, обойти его нельзя
+        // Рестарт стрика после F5
         streakActive = true;
         streakSavedGift = resumeStreakGift;
         selectedMyGift = resumeStreakGift;
@@ -1046,7 +1450,7 @@
       document.getElementById('invCount').innerText = inventory.length;
 
       if (inventory.length === 0) {
-        grid.innerHTML = `<div class="empty-state">Инвентарь пуст. Купи предмет в магазине!</div>`;
+        grid.innerHTML = `<div class="empty-state">Инвентарь пуст. Купи NFT в магазине!</div>`;
         return;
       }
 
@@ -1056,7 +1460,7 @@
         card.className = `gift-card ${isSel ? 'selected' : ''}`;
         card.onclick = () => selectMyGift(item);
         card.innerHTML = `
-          <div class="gift-card-icon">${renderUniqueGiftSvg(item.seed)}</div>
+          <div class="gift-card-icon">${renderTelegramNftSvg(item)}</div>
           <div class="gift-card-name">${item.name}</div>
           <div class="gift-card-price">${formatRub(item.price)} ₽</div>
           <button class="card-action-btn btn-sell-act" onclick="sellGift(${item.uid}, event)">
@@ -1099,7 +1503,7 @@
       const filtered = ALL_GIFTS_DB.filter(s => s.price >= minVal && s.price <= maxVal);
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">Подарков в этом диапазоне не найдено.</div>`;
+        grid.innerHTML = `<div class="empty-state">NFT в этом диапазоне не найдено.</div>`;
         return;
       }
 
@@ -1110,7 +1514,7 @@
         const card = document.createElement('div');
         card.className = 'gift-card';
         card.innerHTML = `
-          <div class="gift-card-icon">${renderUniqueGiftSvg(item.seed)}</div>
+          <div class="gift-card-icon">${renderTelegramNftSvg(item)}</div>
           <div class="gift-card-name">${item.name}</div>
           <div class="gift-card-price">${formatRub(item.price)} ₽</div>
           <button class="card-action-btn btn-buy-act" ${canBuy ? '' : 'disabled style="opacity:0.35"'} onclick="buyGift('${item.id}', event)">
@@ -1164,7 +1568,7 @@
       const filtered = ALL_GIFTS_DB.filter(s => s.price >= minVal && s.price <= maxVal);
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">Подарков в этом диапазоне не найдено.</div>`;
+        grid.innerHTML = `<div class="empty-state">NFT в этом диапазоне не найдено.</div>`;
         return;
       }
 
@@ -1176,7 +1580,7 @@
         card.className = `gift-card ${isSel ? 'selected' : ''}`;
         card.onclick = () => selectTargetGiftManually(item);
         card.innerHTML = `
-          <div class="gift-card-icon">${renderUniqueGiftSvg(item.seed)}</div>
+          <div class="gift-card-icon">${renderTelegramNftSvg(item)}</div>
           <div class="gift-card-name">${item.name}</div>
           <div class="gift-card-price">${formatRub(item.price)} ₽</div>
         `;
@@ -1239,7 +1643,6 @@
         }
       });
 
-      // Если дороже подарка нет (например, у тебя самый дорогой в базе) — цель не выбрана
       selectedTargetGift = closest;
       smoothTransitionChance(currentChance);
     }
@@ -1307,7 +1710,7 @@
       }
 
       if (selectedMyGift) {
-        document.getElementById('mySlotIcon').innerHTML = renderUniqueGiftSvg(selectedMyGift.seed);
+        document.getElementById('mySlotIcon').innerHTML = renderTelegramNftSvg(selectedMyGift);
         document.getElementById('mySlotName').innerText = selectedMyGift.name;
         document.getElementById('mySlotPrice').innerText = `${formatRub(selectedMyGift.price)} ₽`;
       } else {
@@ -1317,7 +1720,7 @@
       }
 
       if (selectedTargetGift) {
-        document.getElementById('targetSlotIcon').innerHTML = renderUniqueGiftSvg(selectedTargetGift.seed);
+        document.getElementById('targetSlotIcon').innerHTML = renderTelegramNftSvg(selectedTargetGift);
         document.getElementById('targetSlotName').innerText = selectedTargetGift.name;
         document.getElementById('targetSlotPrice').innerText = `${formatRub(selectedTargetGift.price)} ₽`;
       } else {
@@ -1359,9 +1762,7 @@
       arcPath.setAttribute('d', `M ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2}`);
     }
 
-    // ЗАПУСК АПГРЕЙДА
-    // Результат определяется и сохраняется СРАЗУ при нажатии (защита от F5),
-    // анимация только показывает уже зафиксированный итог.
+    // ==================== АПГРЕЙД И F5 ЗАЩИТА ====================
     function startUpgrade() {
       if (isSpinning || !selectedMyGift || !selectedTargetGift) return;
 
@@ -1380,7 +1781,7 @@
       const hitLightningSector = (!streakWas && roll < 5.0);
       const isWin = hitLightningSector || (roll < currentChance);
 
-      // ===== ФИКСИРУЕМ РЕЗУЛЬТАТ СРАЗУ =====
+      // ===== МГНОВЕННЫЙ КОММИТ СОСТОЯНИЯ (F5 ЗАЩИТА) =====
       const spentGift = selectedMyGift;
       const outcomeGift = isWin ? { ...selectedTargetGift, uid: nextUid++ } : null;
       const baseInv = inventory.filter(i => i.uid !== spentGift.uid);
@@ -1390,15 +1791,12 @@
 
       if (streakWas) {
         if (isWin) {
-          // стрик продолжается с новым подарком
           persistInv = baseInv;
           persistStreak = outcomeGift;
         } else {
-          // стрик закончился — остаётся страховочный подарок
           persistInv = [...baseInv, streakSavedGift];
         }
       } else if (hitLightningSector) {
-        // молния — старт стрика с выигранным подарком
         persistInv = baseInv;
         persistStreak = outcomeGift;
       } else if (isWin) {
@@ -1407,7 +1805,7 @@
         persistInv = baseInv;
       }
       saveProgress(persistInv, persistStreak);
-      // =====================================
+      // ====================================================
 
       let finalAngle = 0;
 
@@ -1434,7 +1832,6 @@
       spinner.style.transform = `rotate(${targetRotation}deg)`;
       currentNeedleRotation = targetRotation;
 
-      // Фиксируем сыгранный процент
       const playedChance = Math.round(currentChance);
 
       setTimeout(() => {
@@ -1460,7 +1857,7 @@
           }
         }
 
-        // ПРОВЕРКА СЕКРЕТНОГО КОДА (после применения итога): 75 -> 30 -> 20 -> 50 -> 10
+        // ПРОВЕРКА СЕКРЕТНОГО КОДА: 75 -> 30 -> 20 -> 50 -> 10
         if (!streakWas) {
           if (playedChance === CHEAT_SEQUENCE[cheatProgressIndex]) {
             cheatProgressIndex++;
@@ -1475,7 +1872,6 @@
       }, 3850);
     }
 
-    // АКТИВАЦИЯ ПАСХАЛКИ (+15КК)
     function triggerCheatActivation() {
       playerBalance += 15000000;
       saveProgress();
@@ -1484,7 +1880,6 @@
       const banner = document.getElementById('cheatBanner');
       banner.style.display = 'block';
 
-      // Авто-скрытие баннера через 5 сек
       setTimeout(() => {
         banner.style.display = 'none';
       }, 5000);
@@ -1562,6 +1957,10 @@
         nextTarget = {
           id: 'custom_streak_' + doublePrice,
           seed: 9999,
+          model: 'pepe',
+          bg: 'noir',
+          isMono: true,
+          topRank: 1,
           name: `Liquid Артефакт x2 [${formatRub(doublePrice)} ₽]`,
           price: doublePrice
         };
