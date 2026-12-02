@@ -47,6 +47,7 @@
     .user-info-box {
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     .user-tag {
@@ -58,6 +59,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
+      margin-bottom: 2px;
     }
     .cloud-dot {
       width: 5px;
@@ -69,8 +71,22 @@
 
     .balance-box {
       display: flex;
-      align-items: baseline;
-      gap: 6px;
+      align-items: flex-end;
+      gap: 6px 16px;
+      flex-wrap: wrap;
+    }
+
+    .bal-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bal-label {
+      font-size: 8px;
+      color: #718096;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
     }
 
     .balance-val {
@@ -78,6 +94,13 @@
       font-weight: 900;
       color: #ffffff;
       text-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+    }
+
+    .nft-val {
+      font-size: 15px;
+      font-weight: 900;
+      color: #cbd5e0;
+      line-height: 1.35;
     }
 
     /* Кнопка сброса (видна ТОЛЬКО если баланс < 100 ₽ И инвентарь пуст) */
@@ -517,6 +540,14 @@
       margin-top: 4px;
     }
 
+    .case-card-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: #718096;
+      margin-top: 2px;
+      text-align: center;
+    }
+
     /* Кнопки на карточках */
     .card-action-btn {
       margin-top: 8px;
@@ -539,6 +570,10 @@
       background: #ffffff;
       color: #000000;
     }
+    .btn-buy-act:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
 
     .btn-sell-act {
       background: rgba(255, 255, 255, 0.04);
@@ -548,6 +583,10 @@
     .btn-sell-act:active {
       background: rgba(255, 255, 255, 0.2);
       color: #ffffff;
+    }
+    .btn-sell-act:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
     .load-more-btn {
@@ -576,6 +615,234 @@
       padding: 30px 10px;
       font-weight: 600;
     }
+
+    /* ===================== КЕЙСЫ (модальное окно) ===================== */
+    .case-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      z-index: 300;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .case-modal.open { display: block; }
+
+    .case-modal-inner {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 14px 16px 40px;
+    }
+
+    .case-modal-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .case-close {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .case-close:active { background: #ffffff; color: #000000; }
+    .case-close:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .case-head-text { flex: 1; min-width: 0; }
+    .case-modal-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .case-modal-sub {
+      font-size: 10px;
+      color: #718096;
+      font-weight: 700;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .case-head-icon { width: 48px; height: 48px; flex-shrink: 0; }
+    .case-head-icon svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8)); }
+
+    /* Рулетка */
+    .case-strips { width: 100%; --tile: 104px; }
+
+    .case-strip {
+      position: relative;
+      width: 100%;
+      height: var(--tile);
+      overflow: hidden;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 8px;
+    }
+    .case-strip::before,
+    .case-strip::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 16%;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .case-strip::before { left: 0; background: linear-gradient(90deg, rgba(0,0,0,0.9), rgba(0,0,0,0)); }
+    .case-strip::after { right: 0; background: linear-gradient(270deg, rgba(0,0,0,0.9), rgba(0,0,0,0)); }
+
+    .strip-marker {
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 2px;
+      margin-left: -1px;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .strip-marker::before,
+    .strip-marker::after {
+      content: "";
+      position: absolute;
+      left: -5px;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+    }
+    .strip-marker::before { top: 0; border-top: 7px solid #ffffff; }
+    .strip-marker::after { bottom: 0; border-bottom: 7px solid #ffffff; }
+
+    .strip-track {
+      display: flex;
+      height: 100%;
+      transform: translateX(0px);
+      will-change: transform;
+    }
+
+    .strip-tile {
+      flex: 0 0 var(--tile);
+      width: var(--tile);
+      height: 100%;
+      padding: 6px;
+      transition: opacity 0.4s ease, transform 0.35s ease, filter 0.35s ease;
+    }
+    .strip-tile svg { width: 100%; height: 100%; display: block; }
+
+    .case-strip.done .strip-tile:not(.win) { opacity: 0.28; }
+    .strip-tile.win {
+      transform: scale(1.06);
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.75));
+    }
+
+    /* Настройки открытия */
+    .case-opt-label {
+      font-size: 9px;
+      color: #718096;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin: 12px 0 5px;
+    }
+    .case-opt-row { display: flex; gap: 6px; }
+
+    .btn-opt {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 9px 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #718096;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.2s;
+    }
+    .btn-opt.active {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.2);
+    }
+    .btn-opt:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .case-open-wrap { margin-top: 14px; }
+
+    /* Итог открытия */
+    .case-results {
+      display: none;
+      margin: 6px 0 4px;
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+    }
+    .case-results.show { display: block; animation: resIn 0.35s ease; }
+    @keyframes resIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .res-total { font-size: 24px; font-weight: 900; text-align: center; color: #ffffff; }
+    .res-total.plus { color: #00e676; text-shadow: 0 0 16px rgba(0, 230, 118, 0.55); }
+    .res-total.minus { color: #ff1744; text-shadow: 0 0 16px rgba(255, 23, 68, 0.55); }
+    .res-sub { text-align: center; font-size: 11px; color: #a0aec0; font-weight: 700; margin-top: 3px; }
+
+    .res-grid, .cc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .res-item, .cc-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 6px 4px 7px;
+      text-align: center;
+    }
+    .res-ico { width: 100%; aspect-ratio: 1 / 1; }
+    .res-ico svg { width: 100%; height: 100%; display: block; }
+    .res-item-name {
+      font-size: 8px;
+      font-weight: 700;
+      color: #cbd5e0;
+      line-height: 1.25;
+      margin-top: 3px;
+      height: 20px;
+      overflow: hidden;
+    }
+    .res-item-price, .cc-price { font-size: 10px; font-weight: 900; color: #a0aec0; margin-top: 2px; }
+    .cc-item.up { border-color: rgba(0, 230, 118, 0.35); }
+    .cc-item.up .cc-price { color: #00e676; }
+    .cc-chance { font-size: 9px; font-weight: 700; color: #718096; margin-top: 1px; }
+    .res-sell { padding: 11px 0; font-size: 11px; }
+    .res-note { text-align: center; font-size: 9px; color: #4a5568; font-weight: 700; margin-top: 8px; }
+
+    .case-contents-title {
+      font-size: 11px;
+      color: #a0aec0;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-top: 20px;
+    }
   </style>
 </head>
 <body>
@@ -588,7 +855,14 @@
         <span id="userNameLabel">Игрок</span>
       </div>
       <div class="balance-box">
-        <span class="balance-val" id="playerBalance">100 ₽</span>
+        <div class="bal-item">
+          <span class="bal-label">Баланс</span>
+          <span class="balance-val" id="playerBalance">100 ₽</span>
+        </div>
+        <div class="bal-item">
+          <span class="bal-label">В NFT</span>
+          <span class="nft-val" id="nftBalance">0 ₽</span>
+        </div>
       </div>
     </div>
     <!-- Показывается ТОЛЬКО если баланс < 100 ₽ И инвентарь пуст -->
@@ -676,7 +950,7 @@
   <!-- Табы навигации -->
   <div class="tabs-nav">
     <button class="tab-btn active" id="tabBtnInv" onclick="switchTab('inventory')">Инвентарь (<span id="invCount">0</span>)</button>
-    <button class="tab-btn" id="tabBtnShop" onclick="switchTab('shop')">Магазин</button>
+    <button class="tab-btn" id="tabBtnCases" onclick="switchTab('cases')">Кейсы</button>
     <button class="tab-btn" id="tabBtnTarget" onclick="switchTab('target')">Желаемый NFT</button>
   </div>
 
@@ -688,6 +962,46 @@
 
   <!-- Каталог предметов (СТРОГО 2 В РЯД) -->
   <div class="catalog-grid" id="catalogGrid"></div>
+
+  <!-- ===================== МОДАЛЬНОЕ ОКНО КЕЙСА ===================== -->
+  <div class="case-modal" id="caseModal">
+    <div class="case-modal-inner">
+      <div class="case-modal-head">
+        <button class="case-close" id="caseCloseBtn" onclick="closeCaseModal()">✕</button>
+        <div class="case-head-text">
+          <div class="case-modal-title" id="caseModalTitle">Кейс</div>
+          <div class="case-modal-sub" id="caseModalSub"></div>
+        </div>
+        <div class="case-head-icon" id="caseModalIcon"></div>
+      </div>
+
+      <div class="case-strips" id="caseStrips"></div>
+
+      <div class="case-results" id="caseResults"></div>
+
+      <div class="case-opt-label">Количество</div>
+      <div class="case-opt-row" id="caseQtyRow">
+        <button class="btn-opt active" data-q="1" onclick="setCaseQty(1)">×1</button>
+        <button class="btn-opt" data-q="2" onclick="setCaseQty(2)">×2</button>
+        <button class="btn-opt" data-q="3" onclick="setCaseQty(3)">×3</button>
+        <button class="btn-opt" data-q="4" onclick="setCaseQty(4)">×4</button>
+        <button class="btn-opt" data-q="5" onclick="setCaseQty(5)">×5</button>
+      </div>
+
+      <div class="case-opt-label">Режим открытия</div>
+      <div class="case-opt-row">
+        <button class="btn-opt active" id="modeNormal" onclick="setCaseMode(false)">Обычное</button>
+        <button class="btn-opt" id="modeFast" onclick="setCaseMode(true)">⚡ Быстрое</button>
+      </div>
+
+      <div class="case-open-wrap">
+        <button class="btn-upgrade" id="caseOpenBtn" onclick="startOpenCase()">Открыть</button>
+      </div>
+
+      <div class="case-contents-title" id="caseContentsTitle">Содержимое кейса</div>
+      <div class="cc-grid" id="caseContents"></div>
+    </div>
+  </div>
 
   <script>
     // =====================================================================
@@ -1070,15 +1384,15 @@
 
     // =====================================================================
     //  РЕНДЕР NFT-КАРТИНКИ: фон + узор + модель (+ MONO-метка, + номер топ-20)
+    //  pfx — префикс id градиентов (для модального окна кейсов)
     // =====================================================================
-    function renderGiftSvg(item) {
+    function buildGiftSvg(item, pfx) {
       const M = MODELS[item.mi];
       const B = BACKDROPS[item.bi];
       if (!M || !B) return '';
 
       let c, a;
       if (item.mono) {
-        // монохром: модель в оттенках самого фона
         c = mixHex(B.c, '#ffffff', 0.22);
         a = mixHex(B.c, '#ffffff', 0.45);
       } else {
@@ -1086,9 +1400,8 @@
       }
       const d = mixHex(c, '#000000', 0.5);
       const w = item.mono ? mixHex(c, '#ffffff', 0.7) : '#ffffff';
-      const gid = 'bg_' + item.id;
+      const gid = 'bg_' + (pfx || '') + item.id;
 
-      // узор из символов вокруг модели
       const kind = item.mi % 3;
       const sy = (x, y, s) => {
         x = Math.round(x * 10) / 10; y = Math.round(y * 10) / 10;
@@ -1146,6 +1459,15 @@
           ${rankBadge}
         </svg>
       `;
+    }
+
+    const svgCache = {};
+    function renderGiftSvg(item, pfx) {
+      if (pfx) {
+        const k = pfx + '|' + item.id;
+        return svgCache[k] || (svgCache[k] = buildGiftSvg(item, pfx));
+      }
+      return buildGiftSvg(item, '');
     }
 
     // =====================================================================
@@ -1241,6 +1563,122 @@
       return best;
     }
 
+    // =====================================================================
+    //  КЕЙСЫ: 10 штук, по 15 NFT в каждом (топ-20 самых дорогих исключены)
+    //  Шансы подбираются так, чтобы средний возврат был ~86–91% от цены кейса:
+    //  можно и окупиться, и потерять часть потраченного
+    // =====================================================================
+    const CASE_DEFS = [
+      { id: 'c1',  name: 'Песочница',          price: 30,         color: '#8fd3f5' },
+      { id: 'c2',  name: 'Карамельный Бриз',   price: 200,        color: '#f7a1c4' },
+      { id: 'c3',  name: 'Ночной Дозор',       price: 1000,       color: '#6c7bff' },
+      { id: 'c4',  name: 'Лунный Сад',         price: 5000,       color: '#b061ff' },
+      { id: 'c5',  name: 'Огненный Шторм',     price: 15000,      color: '#ff6a3d' },
+      { id: 'c6',  name: 'Изумрудная Бездна',  price: 200000,     color: '#27c985' },
+      { id: 'c7',  name: 'Золотая Лихорадка',  price: 1000000,    color: '#f2c14e' },
+      { id: 'c8',  name: 'Королевский Сейф',   price: 3000000,    color: '#e8387a' },
+      { id: 'c9',  name: 'Квантовый Разлом',   price: 100000000,  color: '#37b4ff' },
+      { id: 'c10', name: 'Чёрная Дыра',        price: 400000000,  color: '#c9ccd6' }
+    ];
+
+    const CASES = [];
+
+    (function buildCases() {
+      // в кейсах нет топ-20 самых дорогих NFT — они выбиваются только апгрейдом
+      const pool = ALL_GIFTS_DB.filter(g => !g.rank);
+      const grid = [0.25, 0.35, 0.5, 0.65, 0.8, 0.9, 1.0, 1.15, 1.4, 1.8, 2.5, 4, 7, 14, 30];
+      const usedGlobal = new Set();
+
+      CASE_DEFS.forEach((def, idx) => {
+        const inCase = new Set();
+        const items = [];
+
+        grid.forEach(mult => {
+          const target = def.price * mult;
+          let best = null, bd = Infinity;
+          pool.forEach(g => {
+            if (inCase.has(g.id)) return;
+            let d = Math.abs(Math.log(g.price / target));
+            if (usedGlobal.has(g.id)) d += 0.6; // предпочитаем NFT, которых ещё нет в других кейсах
+            if (d < bd) { bd = d; best = g; }
+          });
+          if (best) {
+            inCase.add(best.id);
+            usedGlobal.add(best.id);
+            items.push(best);
+          }
+        });
+
+        items.sort((a, b) => a.price - b.price);
+
+        const rtp = 0.86 + idx * 0.006;
+        const ev = (alpha) => {
+          let sw = 0, se = 0;
+          items.forEach(it => {
+            const w = Math.pow(it.price / def.price, -alpha);
+            sw += w; se += w * it.price;
+          });
+          return se / sw / def.price;
+        };
+        let lo = 0, hi = 8;
+        for (let i = 0; i < 60; i++) {
+          const mid = (lo + hi) / 2;
+          if (ev(mid) > rtp) lo = mid; else hi = mid;
+        }
+        const alpha = (lo + hi) / 2;
+
+        let sw = 0;
+        items.forEach(it => { sw += Math.pow(it.price / def.price, -alpha); });
+        let acc = 0;
+        const drops = items.map(g => {
+          const p = Math.pow(g.price / def.price, -alpha) / sw;
+          acc += p;
+          return { g, p, cum: acc };
+        });
+
+        const profitChance = drops.filter(o => o.g.price >= def.price).reduce((s, o) => s + o.p, 0);
+        const maxMult = items[items.length - 1].price / def.price;
+
+        CASES.push({ ...def, idx, drops, profitChance, maxMult, rtp });
+      });
+    })();
+
+    function rollCase(c) {
+      const r = Math.random();
+      for (let i = 0; i < c.drops.length; i++) {
+        if (r <= c.drops[i].cum) return c.drops[i].g;
+      }
+      return c.drops[c.drops.length - 1].g;
+    }
+
+    // Картинка кейса (стеклянный куб)
+    function renderCaseSvg(c) {
+      const col = c.color;
+      const top = mixHex(col, '#ffffff', 0.45);
+      const left = mixHex(col, '#000000', 0.38);
+      const right = mixHex(col, '#000000', 0.62);
+      const pts = [[16, 18], [86, 14], [92, 54], [8, 56], [50, 6]];
+      const n = Math.min(5, 1 + Math.floor(c.idx / 2));
+      let spark = '';
+      for (let i = 0; i < n; i++) {
+        const x = pts[i][0], y = pts[i][1];
+        spark += `<path d="M${x} ${y - 4}Q${x} ${y} ${x + 4} ${y}Q${x} ${y} ${x} ${y + 4}Q${x} ${y} ${x - 4} ${y}Q${x} ${y} ${x} ${y - 4}Z" fill="#ffffff" opacity="0.85"/>`;
+      }
+      const st = `stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linejoin="round"`;
+      return `
+        <svg viewBox="0 0 100 100">
+          <ellipse cx="50" cy="93" rx="30" ry="5" fill="${col}" opacity="0.35"/>
+          <polygon points="12,32 50,50 50,90 12,72" fill="${left}" ${st}/>
+          <polygon points="88,32 50,50 50,90 88,72" fill="${right}" ${st}/>
+          <polygon points="50,14 88,32 50,50 12,32" fill="${top}" ${st}/>
+          <polygon points="50,22 72,32 50,42 28,32" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M12 52L50 70L88 52" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
+          <polygon points="50,58 55,66 50,74 45,66" fill="#ffffff" opacity="0.92"/>
+          ${spark}
+        </svg>
+      `;
+    }
+
     // Игровое состояние
     let playerBalance = 100;
     let inventory = [];
@@ -1260,6 +1698,16 @@
 
     let streakActive = false;
     let streakSavedGift = null;
+
+    // Состояние кейсов
+    let caseBusy = false;        // идёт открытие кейса
+    let hiddenNftValue = 0;      // выпавшее, но ещё не показанное (чтобы не спойлерить индикатор «В NFT»)
+    let currentCase = null;
+    let caseQty = 1;
+    let caseFast = false;
+    let lastDrops = [];
+    const STRIP_N = 40;          // плиток в ленте
+    const STRIP_WIN = 34;        // индекс выигрышной плитки
 
     // СЕКРЕТНАЯ КОМБИНАЦИЯ: 75 -> 30 -> 20 -> 50 -> 10 => +15 000 000 ₽
     const CHEAT_SEQUENCE = [75, 30, 20, 50, 10];
@@ -1378,7 +1826,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
-      document.getElementById('tabBtnShop').innerText = `Магазин (${formatRub(ALL_GIFTS_DB.length)})`;
+      document.getElementById('tabBtnCases').innerText = `Кейсы (${CASES.length})`;
 
       if (window.Telegram && window.Telegram.WebApp) {
         window.Telegram.WebApp.expand();
@@ -1442,7 +1890,7 @@
     });
 
     function resetBalanceTo100() {
-      if (isSpinning || streakActive) return;
+      if (isSpinning || streakActive || caseBusy) return;
       if (playerBalance < 100 && inventory.length === 0) {
         playerBalance = 100;
         saveProgress();
@@ -1452,13 +1900,14 @@
     }
 
     function switchTab(tab) {
+      if (caseBusy) return;
       currentTab = tab;
       renderedCount = 30;
       document.getElementById('tabBtnInv').classList.toggle('active', tab === 'inventory');
-      document.getElementById('tabBtnShop').classList.toggle('active', tab === 'shop');
+      document.getElementById('tabBtnCases').classList.toggle('active', tab === 'cases');
       document.getElementById('tabBtnTarget').classList.toggle('active', tab === 'target');
 
-      document.getElementById('priceFilterBox').style.display = (tab === 'shop' || tab === 'target') ? 'flex' : 'none';
+      document.getElementById('priceFilterBox').style.display = (tab === 'target') ? 'flex' : 'none';
       renderCurrentCatalog();
     }
 
@@ -1469,8 +1918,21 @@
 
     function renderCurrentCatalog() {
       if (currentTab === 'inventory') renderInventory();
-      else if (currentTab === 'shop') renderShop();
+      else if (currentTab === 'cases') renderCases();
       else if (currentTab === 'target') renderTargetCatalog();
+    }
+
+    // Если выбранного подарка больше нет в инвентаре — выбираем другой
+    function ensureSelection() {
+      if (selectedMyGift && inventory.some(i => i.uid === selectedMyGift.uid)) return;
+      selectedMyGift = inventory.length > 0 ? inventory[0] : null;
+      if (selectedMyGift) {
+        const activeBtn = document.querySelector('.btn-pct.active');
+        const pct = activeBtn ? parseFloat(activeBtn.getAttribute('data-pct')) : 50;
+        autoPickTargetForChance(pct);
+      } else {
+        selectedTargetGift = null;
+      }
     }
 
     // 1. ИНВЕНТАРЬ
@@ -1480,7 +1942,7 @@
       document.getElementById('invCount').innerText = inventory.length;
 
       if (inventory.length === 0) {
-        grid.innerHTML = `<div class="empty-state">Инвентарь пуст. Купи предмет в магазине!</div>`;
+        grid.innerHTML = `<div class="empty-state">Инвентарь пуст. Открой кейс во вкладке «Кейсы»!</div>`;
         return;
       }
 
@@ -1503,7 +1965,7 @@
 
     function sellGift(uid, event) {
       event.stopPropagation();
-      if (isSpinning) return;
+      if (isSpinning || caseBusy) return;
 
       const item = inventory.find(i => i.uid === uid);
       if (!item) return;
@@ -1522,69 +1984,305 @@
       renderCurrentCatalog();
     }
 
-    // 2. МАГАЗИН
-    function renderShop() {
+    // 2. КЕЙСЫ (список)
+    function renderCases() {
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
+      const locked = streakActive || isSpinning;
 
-      const minVal = parseFloat(document.getElementById('filterPriceMin').value) || 0;
-      const maxVal = parseFloat(document.getElementById('filterPriceMax').value) || Infinity;
-
-      const filtered = ALL_GIFTS_DB.filter(s => s.price >= minVal && s.price <= maxVal);
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">Подарков в этом диапазоне не найдено.</div>`;
-        return;
-      }
-
-      const slice = filtered.slice(0, renderedCount);
-
-      slice.forEach(item => {
-        const canBuy = playerBalance >= item.price;
+      CASES.forEach(c => {
         const card = document.createElement('div');
         card.className = 'gift-card';
+        card.onclick = () => openCaseModal(c.id);
         card.innerHTML = `
-          <div class="gift-card-icon">${renderGiftSvg(item)}</div>
-          <div class="gift-card-name">${item.name}</div>
-          <div class="gift-card-price">${formatRub(item.price)} ₽</div>
-          <button class="card-action-btn btn-buy-act" ${canBuy ? '' : 'disabled style="opacity:0.35"'} onclick="buyGift('${item.id}', event)">
-            ${canBuy ? 'Купить' : 'Мало ₽'}
+          <div class="gift-card-icon">${renderCaseSvg(c)}</div>
+          <div class="gift-card-name">${c.name}</div>
+          <div class="gift-card-price">${formatRub(c.price)} ₽</div>
+          <div class="case-card-sub">${c.drops.length} NFT · до ×${fmtMult(c.maxMult)}</div>
+          <button class="card-action-btn btn-buy-act" ${locked ? 'disabled' : ''}>
+            ${streakActive ? 'Идёт стрик' : 'Открыть'}
           </button>
         `;
         grid.appendChild(card);
       });
-
-      if (filtered.length > renderedCount) {
-        const btn = document.createElement('button');
-        btn.className = 'load-more-btn';
-        btn.innerText = `Показать ещё (осталось ${filtered.length - renderedCount})`;
-        btn.onclick = () => {
-          renderedCount += 30;
-          renderShop();
-        };
-        grid.appendChild(btn);
-      }
     }
 
-    function buyGift(id, event) {
-      event.stopPropagation();
-      if (isSpinning) return;
+    function fmtMult(x) {
+      if (x >= 100) return Math.round(x).toString();
+      if (x >= 10) return (Math.round(x * 10) / 10).toString();
+      return (Math.round(x * 100) / 100).toString();
+    }
 
-      const gift = GIFTS_BY_ID[id];
-      if (!gift || playerBalance < gift.price) return;
+    function fmtChance(pct) {
+      if (pct >= 10) return pct.toFixed(1) + '%';
+      if (pct >= 1) return pct.toFixed(2) + '%';
+      if (pct >= 0.01) return pct.toFixed(3) + '%';
+      return '<0.01%';
+    }
 
-      playerBalance -= gift.price;
-      const newGift = { ...gift, uid: nextUid++ };
-      inventory.push(newGift);
+    function haptic(kind) {
+      try {
+        const h = window.Telegram.WebApp.HapticFeedback;
+        if (kind === 'success' || kind === 'warning') h.notificationOccurred(kind);
+        else h.impactOccurred(kind || 'light');
+      } catch (e) {}
+    }
 
-      if (!selectedMyGift) {
-        selectedMyGift = newGift;
-        autoPickTargetForChance(50);
+    // ===================== МОДАЛЬНОЕ ОКНО КЕЙСА =====================
+    function openCaseModal(id) {
+      if (caseBusy || isSpinning || streakActive) return;
+      const c = CASES.find(x => x.id === id);
+      if (!c) return;
+      currentCase = c;
+      lastDrops = [];
+
+      const modal = document.getElementById('caseModal');
+      modal.classList.add('open');
+      modal.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+
+      document.getElementById('caseModalTitle').innerText = `${c.name} · ${formatRub(c.price)} ₽`;
+      document.getElementById('caseModalIcon').innerHTML = renderCaseSvg(c);
+      document.getElementById('caseContentsTitle').innerText = `Содержимое кейса · ${c.drops.length} NFT`;
+
+      renderCaseContents(c);
+      syncCaseOptionButtons();
+      hideCaseResults();
+      buildStrips(null);
+      refreshCaseControls();
+    }
+
+    function closeCaseModal() {
+      if (caseBusy) return;
+      document.getElementById('caseModal').classList.remove('open');
+      document.body.style.overflow = '';
+      document.getElementById('caseStrips').innerHTML = '';
+      document.getElementById('caseContents').innerHTML = '';
+      hideCaseResults();
+      currentCase = null;
+      lastDrops = [];
+      updateUI();
+      renderCurrentCatalog();
+    }
+
+    function renderCaseContents(c) {
+      const list = [...c.drops].sort((a, b) => b.g.price - a.g.price);
+      document.getElementById('caseContents').innerHTML = list.map(o => `
+        <div class="cc-item ${o.g.price >= c.price ? 'up' : ''}">
+          <div class="res-ico">${renderGiftSvg(o.g, 'm')}</div>
+          <div class="cc-price">${formatRub(o.g.price)} ₽</div>
+          <div class="cc-chance">${fmtChance(o.p * 100)}</div>
+        </div>
+      `).join('');
+    }
+
+    function syncCaseOptionButtons() {
+      document.querySelectorAll('#caseQtyRow .btn-opt').forEach(b => {
+        b.classList.toggle('active', parseInt(b.getAttribute('data-q'), 10) === caseQty);
+        b.disabled = caseBusy;
+      });
+      const mn = document.getElementById('modeNormal');
+      const mf = document.getElementById('modeFast');
+      mn.classList.toggle('active', !caseFast);
+      mf.classList.toggle('active', caseFast);
+      mn.disabled = caseBusy;
+      mf.disabled = caseBusy;
+    }
+
+    function setCaseQty(n) {
+      if (caseBusy || !currentCase) return;
+      caseQty = n;
+      syncCaseOptionButtons();
+      hideCaseResults();
+      lastDrops = [];
+      buildStrips(null);
+      refreshCaseControls();
+    }
+
+    function setCaseMode(fast) {
+      if (caseBusy) return;
+      caseFast = fast;
+      syncCaseOptionButtons();
+    }
+
+    function refreshCaseControls() {
+      if (!currentCase) return;
+      const c = currentCase;
+      const total = c.price * caseQty;
+      const afford = playerBalance >= total;
+
+      document.getElementById('caseModalSub').innerHTML =
+        `Шанс окупиться: ${fmtChance(c.profitChance * 100)} · Макс. ×${fmtMult(c.maxMult)}<br>` +
+        `Баланс: ${formatRub(playerBalance)} ₽`;
+
+      const btn = document.getElementById('caseOpenBtn');
+      btn.disabled = caseBusy || !afford;
+      if (caseBusy) btn.innerText = 'Открываем...';
+      else if (afford) btn.innerText = `Открыть ×${caseQty} · ${formatRub(total)} ₽`;
+      else btn.innerText = `Не хватает ${formatRub(total - playerBalance)} ₽`;
+
+      document.getElementById('caseCloseBtn').disabled = caseBusy;
+      syncCaseOptionButtons();
+    }
+
+    // Строит ленты рулетки. drops == null — спокойное состояние без вращения
+    function buildStrips(drops) {
+      const wrap = document.getElementById('caseStrips');
+      wrap.innerHTML = '';
+      const tile = caseQty === 1 ? 104 : 78;
+      wrap.style.setProperty('--tile', tile + 'px');
+
+      const strips = [];
+      for (let s = 0; s < caseQty; s++) {
+        const strip = document.createElement('div');
+        strip.className = 'case-strip';
+        const track = document.createElement('div');
+        track.className = 'strip-track';
+
+        let html = '';
+        for (let i = 0; i < STRIP_N; i++) {
+          const g = (drops && i === STRIP_WIN)
+            ? drops[s]
+            : currentCase.drops[Math.floor(Math.random() * currentCase.drops.length)].g;
+          html += `<div class="strip-tile">${renderGiftSvg(g, 'm')}</div>`;
+        }
+        track.innerHTML = html;
+        strip.appendChild(track);
+        strip.insertAdjacentHTML('beforeend', '<div class="strip-marker"></div>');
+        wrap.appendChild(strip);
+        strips.push({ strip, track });
       }
 
+      if (!drops) {
+        strips.forEach(o => {
+          const idx = 4 + Math.floor(Math.random() * 20);
+          o.track.style.transform = `translateX(${-(idx * tile)}px)`;
+        });
+        return null;
+      }
+      return strips;
+    }
+
+    // ОТКРЫТИЕ КЕЙСОВ
+    // Результат определяется, списывается и сохраняется СРАЗУ при нажатии (защита от F5),
+    // анимация только показывает уже зафиксированный итог.
+    function startOpenCase() {
+      if (caseBusy || isSpinning || streakActive || !currentCase) return;
+      const c = currentCase;
+      const qty = caseQty;
+      const total = c.price * qty;
+      if (playerBalance < total) return;
+
+      const drops = [];
+      let sum = 0;
+      for (let i = 0; i < qty; i++) {
+        const d = { ...rollCase(c), uid: nextUid++ };
+        drops.push(d);
+        sum += d.price;
+      }
+
+      playerBalance -= total;
+      inventory.push(...drops);
+      hiddenNftValue = sum;      // индикатор «В NFT» обновится после показа результата
+      caseBusy = true;
+      saveProgress();            // фиксируем результат ДО анимации
+
+      hideCaseResults();
+      lastDrops = [];
+      updateUI();
+
+      const strips = buildStrips(drops);
+      const fast = caseFast;
+      const ease = fast ? 'cubic-bezier(0.15, 0.7, 0.15, 1)' : 'cubic-bezier(0.08, 0.62, 0.12, 1)';
+      const durOf = (i) => fast ? 1300 + i * 100 : 5200 + i * 350;
+      const maxDur = durOf(qty - 1);
+
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const tileW = strips[0].track.children[0].offsetWidth;
+        strips.forEach((o, i) => {
+          const dur = durOf(i);
+          const cw = o.strip.clientWidth;
+          const off = (Math.random() * 0.64 - 0.32) * tileW;
+          const target = -(STRIP_WIN * tileW + tileW / 2 + off - cw / 2);
+          o.track.style.transition = `transform ${dur}ms ${ease}`;
+          o.track.style.transform = `translateX(${target}px)`;
+          setTimeout(() => {
+            o.strip.classList.add('done');
+            const t = o.track.children[STRIP_WIN];
+            if (t) t.classList.add('win');
+            haptic('light');
+          }, dur + 60);
+        });
+      }));
+
+      setTimeout(() => finishOpenCase(drops, total, sum), maxDur + 450);
+    }
+
+    function finishOpenCase(drops, total, sum) {
+      caseBusy = false;
+      hiddenNftValue = 0;
+      lastDrops = drops;
+      ensureSelection();
+      updateUI();
+      showCaseResults(drops, total, sum);
+      haptic(sum >= total ? 'success' : 'warning');
+    }
+
+    function showCaseResults(drops, total, sum) {
+      const diff = sum - total;
+      const cls = diff > 0 ? 'plus' : (diff < 0 ? 'minus' : 'zero');
+      const sign = diff > 0 ? '+' : (diff < 0 ? '−' : '');
+      const el = document.getElementById('caseResults');
+      el.innerHTML = `
+        <div class="res-total ${cls}">${sign}${formatRub(Math.abs(diff))} ₽</div>
+        <div class="res-sub">Потрачено ${formatRub(total)} ₽ · Выпало на ${formatRub(sum)} ₽</div>
+        <div class="res-grid">
+          ${drops.map(d => `
+            <div class="res-item">
+              <div class="res-ico">${renderGiftSvg(d, 'm')}</div>
+              <div class="res-item-name">${d.name}</div>
+              <div class="res-item-price">${formatRub(d.price)} ₽</div>
+            </div>
+          `).join('')}
+        </div>
+        <button class="card-action-btn btn-sell-act res-sell" id="resSellBtn" onclick="sellCaseDrops()">
+          Продать всё за ${formatRub(sum)} ₽
+        </button>
+        <div class="res-note">Подарки уже добавлены в инвентарь</div>
+      `;
+      el.classList.add('show');
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+    }
+
+    function hideCaseResults() {
+      const el = document.getElementById('caseResults');
+      el.classList.remove('show');
+      el.innerHTML = '';
+    }
+
+    function sellCaseDrops() {
+      if (caseBusy || !lastDrops.length) return;
+      let gain = 0;
+      const uids = new Set();
+      lastDrops.forEach(d => {
+        if (inventory.some(i => i.uid === d.uid)) {
+          gain += d.price;
+          uids.add(d.uid);
+        }
+      });
+      if (!uids.size) return;
+
+      playerBalance += gain;
+      inventory = inventory.filter(i => !uids.has(i.uid));
+      lastDrops = [];
+      ensureSelection();
       saveProgress();
       updateUI();
-      switchTab('inventory');
+
+      const b = document.getElementById('resSellBtn');
+      if (b) { b.disabled = true; b.innerText = `Продано за ${formatRub(gain)} ₽`; }
+      const note = document.querySelector('#caseResults .res-note');
+      if (note) note.innerText = 'Подарки проданы, ₽ зачислены на баланс';
     }
 
     // 3. ЖЕЛАЕМЫЙ NFT
@@ -1630,7 +2328,7 @@
     }
 
     function selectMyGift(gift) {
-      if (isSpinning || streakActive) return;
+      if (isSpinning || streakActive || caseBusy) return;
       selectedMyGift = gift;
 
       const activeBtn = document.querySelector('.btn-pct.active');
@@ -1730,11 +2428,20 @@
       document.getElementById('chanceDisplay').innerText = txt;
     }
 
+    // Сколько ₽ лежит в NFT (инвентарь + подарок, удерживаемый стриком)
+    function calcNftValue() {
+      let s = 0;
+      inventory.forEach(i => { s += i.price; });
+      if (streakActive && streakSavedGift) s += streakSavedGift.price;
+      return s;
+    }
+
     function updateUI() {
       document.getElementById('playerBalance').innerText = `${formatRub(playerBalance)} ₽`;
+      document.getElementById('nftBalance').innerText = `${formatRub(Math.max(0, calcNftValue() - hiddenNftValue))} ₽`;
 
       const resetBtn = document.getElementById('btnResetBalance');
-      if (playerBalance < 100 && inventory.length === 0 && !streakActive) {
+      if (playerBalance < 100 && inventory.length === 0 && !streakActive && !caseBusy) {
         resetBtn.style.display = 'block';
       } else {
         resetBtn.style.display = 'none';
@@ -1768,8 +2475,10 @@
       }
 
       const btn = document.getElementById('btnUpgrade');
-      btn.disabled = isSpinning || !selectedMyGift || !selectedTargetGift;
+      btn.disabled = isSpinning || caseBusy || !selectedMyGift || !selectedTargetGift;
       btn.innerText = streakActive ? '⚡ АВТО-СТРИК КРУТИТ...' : 'Крутить апгрейд';
+
+      refreshCaseControls();
     }
 
     function drawBottomGaugeArc(chance) {
@@ -1797,7 +2506,7 @@
     // Результат определяется и сохраняется СРАЗУ при нажатии (защита от F5),
     // анимация только показывает уже зафиксированный итог.
     function startUpgrade() {
-      if (isSpinning || !selectedMyGift || !selectedTargetGift) return;
+      if (isSpinning || caseBusy || !selectedMyGift || !selectedTargetGift) return;
 
       isSpinning = true;
       updateUI();
