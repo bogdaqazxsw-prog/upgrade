@@ -13,7 +13,6 @@
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
-
     body {
       background-color: #000000;
       color: #f1f3f5;
@@ -26,7 +25,6 @@
       overflow-x: hidden;
       background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.03) 0%, transparent 65%);
     }
-
     /* Верхний бар Liquid Glass */
     .top-bar {
       width: 100%;
@@ -43,13 +41,11 @@
       top: 0;
       z-index: 100;
     }
-
     .user-info-box {
       display: flex;
       flex-direction: column;
       min-width: 0;
     }
-
     .user-tag {
       font-size: 10px;
       color: #718096;
@@ -68,19 +64,16 @@
       background: #00e676;
       box-shadow: 0 0 6px #00e676;
     }
-
     .balance-box {
       display: flex;
       align-items: flex-end;
       gap: 6px 16px;
       flex-wrap: wrap;
     }
-
     .bal-item {
       display: flex;
       flex-direction: column;
     }
-
     .bal-label {
       font-size: 8px;
       color: #718096;
@@ -88,21 +81,18 @@
       text-transform: uppercase;
       letter-spacing: 0.6px;
     }
-
     .balance-val {
       font-size: 19px;
       font-weight: 900;
       color: #ffffff;
       text-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
     }
-
     .nft-val {
       font-size: 15px;
       font-weight: 900;
       color: #cbd5e0;
       line-height: 1.35;
     }
-
     /* Кнопка сброса (видна ТОЛЬКО если баланс < 100 ₽ И инвентарь пуст) */
     .btn-reset-bal {
       display: none;
@@ -122,7 +112,6 @@
       background: #ffffff;
       color: #000000;
     }
-
     /* Баннер секретного кода */
     .cheat-banner {
       display: none;
@@ -147,7 +136,6 @@
       from { box-shadow: 0 0 8px rgba(255,255,255,0.15); }
       to { box-shadow: 0 0 24px rgba(255,255,255,0.4); }
     }
-
     /* Баннер авто-стрика */
     .streak-banner {
       display: none;
@@ -171,7 +159,6 @@
       from { box-shadow: 0 0 6px rgba(0,230,118,0.25); }
       to { box-shadow: 0 0 18px rgba(0,230,118,0.6); }
     }
-
     /* Карточки слотов VS */
     .versus-container {
       width: 100%;
@@ -182,7 +169,6 @@
       padding: 12px 16px;
       gap: 12px;
     }
-
     .slot-card {
       flex: 1;
       background: rgba(255, 255, 255, 0.025);
@@ -197,7 +183,6 @@
       backdrop-filter: blur(14px);
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.06);
     }
-
     .slot-title {
       font-size: 9px;
       color: #718096;
@@ -206,7 +191,6 @@
       letter-spacing: 0.5px;
       margin-bottom: 4px;
     }
-
     .slot-icon-wrap {
       width: 60px;
       height: 60px;
@@ -220,7 +204,6 @@
       height: 100%;
       filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8));
     }
-
     .slot-name {
       font-size: 11px;
       font-weight: 700;
@@ -231,21 +214,18 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-
     .slot-price {
       font-size: 12px;
       font-weight: 900;
       color: #a0aec0;
       margin-top: 2px;
     }
-
     .vs-divider {
       font-size: 13px;
       font-weight: 900;
       color: #4a5568;
       font-style: italic;
     }
-
     /* КРУГ АПГРЕЙДА */
     .wheel-section {
       position: relative;
@@ -256,18 +236,15 @@
       align-items: center;
       justify-content: center;
     }
-
     .wheel-svg {
       width: 100%;
       height: 100%;
     }
-
     .gauge-bg {
       fill: none;
       stroke: rgba(255, 255, 255, 0.05);
       stroke-width: 16;
     }
-
     /* Активная дуга (монохром в дефолте) */
     .gauge-arc {
       fill: none;
@@ -277,7 +254,6 @@
       transition: stroke 0.3s ease, filter 0.3s ease;
       filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));
     }
-
     /* ИСХОДЫ: ТОЛЬКО ЗДЕСЬ ПОЯВЛЯЕТСЯ ЦВЕТ */
     .gauge-arc.win {
       stroke: #00e676 !important;
@@ -287,7 +263,6 @@
       stroke: #ff1744 !important;
       filter: drop-shadow(0 0 20px rgba(255, 23, 68, 0.95)) !important;
     }
-
     /* Метка сектора Молнии 5% на 6 часах */
     .lightning-sector-mark {
       position: absolute;
@@ -310,8 +285,7 @@
       height: 14px;
       fill: #00e676;
     }
-
-    /* Монохромная стрелка из матового хрома */
+    /* Стрелка */
     .needle-container {
       position: absolute;
       width: 100%;
@@ -322,13 +296,11 @@
       z-index: 10;
       transform: rotate(0deg);
     }
-
     .needle-svg {
       width: 100%;
       height: 100%;
       overflow: visible;
     }
-
     /* Инфо по центру */
     .wheel-center-info {
       position: absolute;
@@ -339,7 +311,6 @@
       text-align: center;
       pointer-events: none;
     }
-
     .chance-number {
       font-size: 32px;
       font-weight: 900;
@@ -347,14 +318,12 @@
       letter-spacing: -0.5px;
       text-shadow: 0 2px 14px rgba(0,0,0,0.9);
     }
-
     .chance-multiplier {
       font-size: 13px;
       font-weight: 800;
       color: #a0aec0;
       margin-top: -2px;
     }
-
     /* Кнопки процентов Liquid Glass */
     .pct-selector {
       width: 100%;
@@ -364,7 +333,6 @@
       gap: 6px;
       padding: 6px 16px;
     }
-
     .btn-pct {
       flex: 1;
       background: rgba(255, 255, 255, 0.03);
@@ -384,14 +352,12 @@
       color: #ffffff;
       box-shadow: 0 0 14px rgba(255, 255, 255, 0.2);
     }
-
     /* Главная кнопка */
     .action-btn-wrapper {
       width: 100%;
       max-width: 440px;
       padding: 10px 16px;
     }
-
     .btn-upgrade {
       width: 100%;
       background: #ffffff;
@@ -413,7 +379,6 @@
       box-shadow: none;
       cursor: not-allowed;
     }
-
     /* Навигация табов */
     .tabs-nav {
       width: 100%;
@@ -423,14 +388,13 @@
       margin-top: 8px;
       padding: 0 16px;
     }
-
     .tab-btn {
       flex: 1;
       background: none;
       border: none;
       color: #718096;
-      padding: 10px 4px;
-      font-size: 11px;
+      padding: 10px 2px;
+      font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
       cursor: pointer;
@@ -449,7 +413,6 @@
       background: #ffffff;
       border-radius: 2px;
     }
-
     /* Фильтр цен */
     .filter-price-box {
       width: 100%;
@@ -459,7 +422,6 @@
       align-items: center;
       gap: 8px;
     }
-
     .filter-input {
       flex: 1;
       background: rgba(255, 255, 255, 0.03);
@@ -474,7 +436,6 @@
     .filter-input:focus {
       border-color: rgba(255, 255, 255, 0.35);
     }
-
     /* СЕТКА ПОДАРКОВ (СТРОГО 2 В РЯД) */
     .catalog-grid {
       width: 100%;
@@ -484,7 +445,6 @@
       gap: 10px;
       padding: 10px 16px;
     }
-
     .gift-card {
       background: rgba(255, 255, 255, 0.02);
       border: 1px solid rgba(255, 255, 255, 0.06);
@@ -506,7 +466,6 @@
       border-color: #ffffff;
       box-shadow: 0 0 16px rgba(255, 255, 255, 0.15);
     }
-
     .gift-card-icon {
       width: 76px;
       height: 76px;
@@ -515,12 +474,18 @@
       justify-content: center;
       margin: 4px 0;
     }
+    .gift-card-icon.big {
+      width: 100%;
+      height: auto;
+      max-width: 160px;
+      aspect-ratio: 1 / 1;
+      margin: 0 0 6px;
+    }
     .gift-card-icon svg {
       width: 100%;
       height: 100%;
       filter: drop-shadow(0 6px 12px rgba(0,0,0,0.8));
     }
-
     .gift-card-name {
       font-size: 11px;
       font-weight: 700;
@@ -532,14 +497,12 @@
       align-items: center;
       justify-content: center;
     }
-
     .gift-card-price {
       font-size: 12px;
       font-weight: 900;
       color: #a0aec0;
       margin-top: 4px;
     }
-
     .case-card-sub {
       font-size: 9px;
       font-weight: 700;
@@ -547,7 +510,13 @@
       margin-top: 2px;
       text-align: center;
     }
-
+    .up-tag {
+      font-size: 8px;
+      font-weight: 800;
+      color: #ffd54f;
+      margin-top: 3px;
+      letter-spacing: 0.3px;
+    }
     /* Кнопки на карточках */
     .card-action-btn {
       margin-top: 8px;
@@ -574,7 +543,6 @@
       opacity: 0.35;
       cursor: not-allowed;
     }
-
     .btn-sell-act {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -588,7 +556,6 @@
       opacity: 0.4;
       cursor: not-allowed;
     }
-
     .load-more-btn {
       grid-column: span 2;
       background: rgba(255, 255, 255, 0.04);
@@ -606,7 +573,6 @@
       border-color: #ffffff;
       color: #ffffff;
     }
-
     .empty-state {
       grid-column: span 2;
       text-align: center;
@@ -615,7 +581,6 @@
       padding: 30px 10px;
       font-weight: 600;
     }
-
     /* ===================== КЕЙСЫ (модальное окно) ===================== */
     .case-modal {
       display: none;
@@ -629,21 +594,18 @@
       -webkit-overflow-scrolling: touch;
     }
     .case-modal.open { display: block; }
-
     .case-modal-inner {
       width: 100%;
       max-width: 440px;
       margin: 0 auto;
       padding: 14px 16px 40px;
     }
-
     .case-modal-head {
       display: flex;
       align-items: center;
       gap: 10px;
       margin-bottom: 12px;
     }
-
     .case-close {
       width: 34px;
       height: 34px;
@@ -658,7 +620,6 @@
     }
     .case-close:active { background: #ffffff; color: #000000; }
     .case-close:disabled { opacity: 0.3; cursor: not-allowed; }
-
     .case-head-text { flex: 1; min-width: 0; }
     .case-modal-title {
       font-size: 16px;
@@ -675,12 +636,10 @@
       margin-top: 2px;
       line-height: 1.4;
     }
-    .case-head-icon { width: 48px; height: 48px; flex-shrink: 0; }
+    .case-head-icon { width: 56px; height: 56px; flex-shrink: 0; }
     .case-head-icon svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8)); }
-
     /* Рулетка */
     .case-strips { width: 100%; --tile: 104px; }
-
     .case-strip {
       position: relative;
       width: 100%;
@@ -702,7 +661,6 @@
     }
     .case-strip::before { left: 0; background: linear-gradient(90deg, rgba(0,0,0,0.9), rgba(0,0,0,0)); }
     .case-strip::after { right: 0; background: linear-gradient(270deg, rgba(0,0,0,0.9), rgba(0,0,0,0)); }
-
     .strip-marker {
       position: absolute;
       left: 50%;
@@ -724,14 +682,12 @@
     }
     .strip-marker::before { top: 0; border-top: 7px solid #ffffff; }
     .strip-marker::after { bottom: 0; border-bottom: 7px solid #ffffff; }
-
     .strip-track {
       display: flex;
       height: 100%;
       transform: translateX(0px);
       will-change: transform;
     }
-
     .strip-tile {
       flex: 0 0 var(--tile);
       width: var(--tile);
@@ -740,7 +696,6 @@
       transition: opacity 0.4s ease, transform 0.35s ease, filter 0.35s ease;
     }
     .strip-tile svg { width: 100%; height: 100%; display: block; }
-
     .case-strip.done .strip-tile:not(.win) { opacity: 0.28; }
     .strip-tile.win {
       transform: scale(1.06);
@@ -748,7 +703,6 @@
       z-index: 1;
       filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.75));
     }
-
     /* Настройки открытия */
     .case-opt-label {
       font-size: 9px;
@@ -759,7 +713,6 @@
       margin: 12px 0 5px;
     }
     .case-opt-row { display: flex; gap: 6px; }
-
     .btn-opt {
       flex: 1;
       background: rgba(255, 255, 255, 0.03);
@@ -780,9 +733,7 @@
       box-shadow: 0 0 14px rgba(255, 255, 255, 0.2);
     }
     .btn-opt:disabled { opacity: 0.4; cursor: not-allowed; }
-
     .case-open-wrap { margin-top: 14px; }
-
     /* Итог открытия */
     .case-results {
       display: none;
@@ -798,12 +749,10 @@
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: none; }
     }
-
     .res-total { font-size: 24px; font-weight: 900; text-align: center; color: #ffffff; }
     .res-total.plus { color: #00e676; text-shadow: 0 0 16px rgba(0, 230, 118, 0.55); }
     .res-total.minus { color: #ff1744; text-shadow: 0 0 16px rgba(255, 23, 68, 0.55); }
     .res-sub { text-align: center; font-size: 11px; color: #a0aec0; font-weight: 700; margin-top: 3px; }
-
     .res-grid, .cc-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -834,7 +783,6 @@
     .cc-chance { font-size: 9px; font-weight: 700; color: #718096; margin-top: 1px; }
     .res-sell { padding: 11px 0; font-size: 11px; }
     .res-note { text-align: center; font-size: 9px; color: #4a5568; font-weight: 700; margin-top: 8px; }
-
     .case-contents-title {
       font-size: 11px;
       color: #a0aec0;
@@ -843,10 +791,107 @@
       letter-spacing: 0.5px;
       margin-top: 20px;
     }
+    /* ===================== СТИКЕР-ПАКИ ===================== */
+    .stk-idle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 0 4px;
+    }
+    .stk-idle-ico {
+      width: 210px;
+      height: 210px;
+      animation: stkFloat 3s ease-in-out infinite;
+    }
+    .stk-idle-ico svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.8));
+    }
+    .stk-idle-txt {
+      font-size: 11px;
+      font-weight: 700;
+      color: #718096;
+      text-align: center;
+      line-height: 1.5;
+      max-width: 300px;
+      margin-top: 6px;
+    }
+    @keyframes stkFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .stk-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .stk-card {
+      position: relative;
+      width: calc((100% - 16px) / 3);
+      aspect-ratio: 3 / 4;
+      perspective: 800px;
+      cursor: pointer;
+      animation: stkIn 0.4s ease backwards;
+    }
+    .stk-card:nth-child(2) { animation-delay: 0.06s; }
+    .stk-card:nth-child(3) { animation-delay: 0.12s; }
+    .stk-card:nth-child(4) { animation-delay: 0.18s; }
+    .stk-card:nth-child(5) { animation-delay: 0.24s; }
+    @keyframes stkIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.9); }
+      to { opacity: 1; transform: none; }
+    }
+    .stk-inner {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.4s ease;
+    }
+    .stk-card.flip .stk-inner { transform: rotateY(180deg); }
+    .stk-card.dim .stk-inner { opacity: 0.55; }
+    .stk-face {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .stk-face > svg { width: 100%; height: 100%; display: block; }
+    .stk-rev {
+      transform: rotateY(180deg);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 6px 4px;
+    }
+    .stk-card.chosen .stk-rev {
+      border-color: #ffffff;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.45);
+    }
+    .stk-ico { width: 100%; aspect-ratio: 1 / 1; }
+    .stk-ico svg { width: 100%; height: 100%; display: block; }
+    .stk-nm {
+      font-size: 8px;
+      font-weight: 700;
+      color: #cbd5e0;
+      line-height: 1.25;
+      margin-top: 3px;
+      height: 20px;
+      overflow: hidden;
+      text-align: center;
+    }
+    .stk-pr { font-size: 11px; font-weight: 900; color: #a0aec0; margin-top: 2px; }
+    .stk-ch { font-size: 8px; font-weight: 700; color: #718096; margin-top: 1px; }
+    .stk-card.chosen .stk-pr { color: #ffffff; }
   </style>
 </head>
 <body>
-
   <!-- Верхний бар -->
   <div class="top-bar">
     <div class="user-info-box">
@@ -868,17 +913,14 @@
     <!-- Показывается ТОЛЬКО если баланс < 100 ₽ И инвентарь пуст -->
     <button class="btn-reset-bal" id="btnResetBalance" onclick="resetBalanceTo100()">Пополнить до 100 ₽</button>
   </div>
-
   <!-- Баннер секретного кода -->
   <div class="cheat-banner" id="cheatBanner">
     💎 СЕКРЕТНЫЙ КОД АКТИВИРОВАН! +15 000 000 ₽
   </div>
-
   <!-- Баннер авто-стрика -->
   <div class="streak-banner" id="streakBanner">
     ⚡ СТРИК Х2 АКТИВЕН! ТЕКУЩИЙ ПОДАРОК: <span id="streakPriceText">0 ₽</span>
   </div>
-
   <!-- Блок слотов (VS) -->
   <div class="versus-container">
     <div class="slot-card" id="mySlotCard">
@@ -887,9 +929,7 @@
       <div class="slot-name" id="mySlotName">Выбери подарок</div>
       <div class="slot-price" id="mySlotPrice">0 ₽</div>
     </div>
-
     <div class="vs-divider">VS</div>
-
     <div class="slot-card" id="targetSlotCard">
       <span class="slot-title">Желаемый NFT</span>
       <div class="slot-icon-wrap" id="targetSlotIcon"></div>
@@ -897,42 +937,40 @@
       <div class="slot-price" id="targetSlotPrice">0 ₽</div>
     </div>
   </div>
-
   <!-- КРУГ АПГРЕЙДА -->
   <div class="wheel-section">
     <svg class="wheel-svg" viewBox="0 0 260 260">
       <circle class="gauge-bg" cx="130" cy="130" r="105" />
       <path id="gaugeArc" class="gauge-arc" d="" />
     </svg>
-
     <!-- Сектор молнии 5% на 6 часах -->
     <div class="lightning-sector-mark" title="Сектор Молнии 5%">
       <svg viewBox="0 0 24 24">
         <path d="M7 2v11h3v9l7-12h-4l4-8z"/>
       </svg>
     </div>
-
-    <!-- Монохромная стрелка из матового хрома -->
+    <!-- Стрелка: острый кончик ровно на радиусе линии (r=105), нижние углы скруглены -->
     <div class="needle-container" id="needleSpinner">
       <svg class="needle-svg" viewBox="0 0 260 260">
         <defs>
-          <filter id="whiteGlow" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#ffffff" flood-opacity="0.8"/>
+          <linearGradient id="needleGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff3b0"/>
+            <stop offset="0.5" stop-color="#ffb300"/>
+            <stop offset="1" stop-color="#ff7a00"/>
+          </linearGradient>
+          <filter id="needleGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#ff9a00" flood-opacity="0.85"/>
           </filter>
         </defs>
-        <polygon points="130,12 122,34 138,34" fill="#ffffff" stroke="#ffffff" stroke-width="2" filter="url(#whiteGlow)" />
-        <line x1="130" y1="34" x2="130" y2="70" stroke="#ffffff" stroke-width="3" stroke-linecap="round" filter="url(#whiteGlow)" />
-        <circle cx="130" cy="130" r="5" fill="#ffffff" />
+        <path d="M130 25 L138.8 51.4 Q141 58 134 58 L126 58 Q119 58 121.2 51.4 Z" fill="url(#needleGrad)" filter="url(#needleGlow)" />
       </svg>
     </div>
-
     <!-- Инфо по центру -->
     <div class="wheel-center-info">
       <div class="chance-number" id="chanceDisplay">50.00%</div>
       <div class="chance-multiplier" id="multiplierDisplay">x2.00</div>
     </div>
   </div>
-
   <!-- Кнопки выбора процента (макс 75% <= 80%) -->
   <div class="pct-selector">
     <button class="btn-pct" data-pct="10" onclick="handlePresetClick(10)">10%</button>
@@ -941,28 +979,24 @@
     <button class="btn-pct active" data-pct="50" onclick="handlePresetClick(50)">50%</button>
     <button class="btn-pct" data-pct="75" onclick="handlePresetClick(75)">75%</button>
   </div>
-
   <!-- Кнопка АПГРЕЙД -->
   <div class="action-btn-wrapper">
     <button class="btn-upgrade" id="btnUpgrade" onclick="startUpgrade()">Крутить апгрейд</button>
   </div>
-
   <!-- Табы навигации -->
   <div class="tabs-nav">
     <button class="tab-btn active" id="tabBtnInv" onclick="switchTab('inventory')">Инвентарь (<span id="invCount">0</span>)</button>
     <button class="tab-btn" id="tabBtnCases" onclick="switchTab('cases')">Кейсы</button>
+    <button class="tab-btn" id="tabBtnStickers" onclick="switchTab('stickers')">Стикеры</button>
     <button class="tab-btn" id="tabBtnTarget" onclick="switchTab('target')">Желаемый NFT</button>
   </div>
-
   <!-- Фильтр цен -->
   <div class="filter-price-box" id="priceFilterBox" style="display: none;">
     <input type="number" class="filter-input" id="filterPriceMin" placeholder="От (₽)" oninput="handleFilterInput()">
     <input type="number" class="filter-input" id="filterPriceMax" placeholder="До (₽)" oninput="handleFilterInput()">
   </div>
-
   <!-- Каталог предметов (СТРОГО 2 В РЯД) -->
   <div class="catalog-grid" id="catalogGrid"></div>
-
   <!-- ===================== МОДАЛЬНОЕ ОКНО КЕЙСА ===================== -->
   <div class="case-modal" id="caseModal">
     <div class="case-modal-inner">
@@ -974,11 +1008,8 @@
         </div>
         <div class="case-head-icon" id="caseModalIcon"></div>
       </div>
-
       <div class="case-strips" id="caseStrips"></div>
-
       <div class="case-results" id="caseResults"></div>
-
       <div class="case-opt-label">Количество</div>
       <div class="case-opt-row" id="caseQtyRow">
         <button class="btn-opt active" data-q="1" onclick="setCaseQty(1)">×1</button>
@@ -987,22 +1018,38 @@
         <button class="btn-opt" data-q="4" onclick="setCaseQty(4)">×4</button>
         <button class="btn-opt" data-q="5" onclick="setCaseQty(5)">×5</button>
       </div>
-
       <div class="case-opt-label">Режим открытия</div>
       <div class="case-opt-row">
         <button class="btn-opt active" id="modeNormal" onclick="setCaseMode(false)">Обычное</button>
         <button class="btn-opt" id="modeFast" onclick="setCaseMode(true)">⚡ Быстрое</button>
       </div>
-
       <div class="case-open-wrap">
         <button class="btn-upgrade" id="caseOpenBtn" onclick="startOpenCase()">Открыть</button>
       </div>
-
       <div class="case-contents-title" id="caseContentsTitle">Содержимое кейса</div>
       <div class="cc-grid" id="caseContents"></div>
     </div>
   </div>
-
+  <!-- ===================== МОДАЛЬНОЕ ОКНО СТИКЕР-ПАКА ===================== -->
+  <div class="case-modal" id="stickerModal">
+    <div class="case-modal-inner">
+      <div class="case-modal-head">
+        <button class="case-close" id="stkCloseBtn" onclick="closeStickerModal()">✕</button>
+        <div class="case-head-text">
+          <div class="case-modal-title" id="stkTitle">Стикер-пак</div>
+          <div class="case-modal-sub" id="stkSub"></div>
+        </div>
+        <div class="case-head-icon" id="stkIcon"></div>
+      </div>
+      <div id="stkStage"></div>
+      <div class="case-results" id="stkResults"></div>
+      <div class="case-open-wrap">
+        <button class="btn-upgrade" id="stkOpenBtn" onclick="openStickerPack()">Открыть пак</button>
+      </div>
+      <div class="case-contents-title" id="stkContentsTitle">Содержимое пака</div>
+      <div class="cc-grid" id="stkContents"></div>
+    </div>
+  </div>
   <script>
     // =====================================================================
     //  ЦВЕТОВЫЕ ХЕЛПЕРЫ
@@ -1030,7 +1077,6 @@
         return ((t ^ t >>> 14) >>> 0) / 4294967296;
       };
     }
-
     // =====================================================================
     //  ФОНЫ (как в Telegram NFT): c — центр, e — край, m — множитель цены
     //  Чёрные фоны — самые дорогие и редкие
@@ -1071,7 +1117,6 @@
       { n: 'Cappuccino',     c: '#c3a58d', e: '#6b4f3a', m: 1.0 },
       { n: 'Khaki Green',    c: '#b3b27a', e: '#5f5f2e', m: 1.0 }
     ];
-
     // =====================================================================
     //  МОДЕЛИ (от самых дешёвых к самым дорогим, последняя — Plush Pepe)
     //  c — основной цвет, a — акцент, d — тёмный, w — светлый
@@ -1081,14 +1126,12 @@
         <path d="M62 84V36Q62 18 48 18Q34 18 34 34" fill="none" stroke="${d}" stroke-width="15"/>
         <path d="M62 84V36Q62 18 48 18Q34 18 34 34" fill="none" stroke="${a}" stroke-width="11"/>
         <path d="M62 84V36Q62 18 48 18Q34 18 34 34" fill="none" stroke="${c}" stroke-width="11" stroke-dasharray="6 8" stroke-linecap="butt"/>` },
-
       { n: 'Lol Pop', c: '#ff5fa2', a: '#ffe3f1', draw: (c, a, d, w) => `
         <rect x="47.5" y="58" width="5" height="28" rx="2.5" fill="${a}"/>
         <circle cx="50" cy="38" r="26" fill="${c}"/>
         <circle cx="50" cy="38" r="18" fill="none" stroke="${a}" stroke-width="4"/>
         <circle cx="50" cy="38" r="9" fill="none" stroke="${a}" stroke-width="4"/>
         <circle cx="50" cy="38" r="2" fill="${a}" stroke="none"/>` },
-
       { n: 'Jack-in-the-Box', c: '#3d7bff', a: '#ffd54a', draw: (c, a, d, w) => `
         <path d="M40 56Q60 52 40 47Q60 43 40 39" fill="none" stroke="${w}" stroke-width="3"/>
         <circle cx="50" cy="26" r="13" fill="${a}"/>
@@ -1098,7 +1141,6 @@
         <rect x="22" y="56" width="56" height="30" rx="3" fill="${c}"/>
         <rect x="22" y="67" width="56" height="8" fill="${a}" stroke="none"/>
         <rect x="19" y="52" width="62" height="8" rx="3" fill="${a}"/>` },
-
       { n: 'Whip Cupcake', c: '#f27ab0', a: '#fff1c9', draw: (c, a, d, w) => `
         <path d="M28 60H72L66 86H34Z" fill="${c}"/>
         <ellipse cx="50" cy="58" rx="26" ry="10" fill="${a}"/>
@@ -1106,13 +1148,11 @@
         <ellipse cx="50" cy="35" rx="12" ry="8" fill="${a}"/>
         <circle cx="50" cy="24" r="5.5" fill="#e53935"/>
         <path d="M38 62L41 84M50 62V84M62 62L59 84" fill="none" stroke="${d}" stroke-width="1.2"/>` },
-
       { n: 'Cookie Heart', c: '#d79a58', a: '#fff4dc', draw: (c, a, d, w) => `
         <path d="M50 86C14 62 12 36 30 28C40 24 48 30 50 36C52 30 60 24 70 28C88 36 86 62 50 86Z" fill="${c}"/>
         <path d="M50 76C24 58 22 40 33 35C41 32 47 36 50 42C53 36 59 32 67 35C78 40 76 58 50 76Z" fill="none" stroke="${a}" stroke-width="3" stroke-dasharray="1 6"/>
         <circle cx="38" cy="46" r="3" fill="${d}" stroke="none"/><circle cx="60" cy="44" r="3" fill="${d}" stroke="none"/>
         <circle cx="50" cy="60" r="3" fill="${d}" stroke="none"/><circle cx="44" cy="36" r="2.4" fill="${d}" stroke="none"/>` },
-
       { n: 'B-Day Candle', c: '#6ec6ff', a: '#ffc83d', draw: (c, a, d, w) => `
         <ellipse cx="50" cy="85" rx="26" ry="6" fill="${a}"/>
         <rect x="41" y="38" width="18" height="46" rx="3" fill="${c}"/>
@@ -1120,7 +1160,6 @@
         <line x1="50" y1="38" x2="50" y2="31" stroke="${d}" stroke-width="2"/>
         <path d="M50 8Q64 24 50 34Q36 24 50 8Z" fill="${a}"/>
         <path d="M50 18Q56 26 50 31Q44 26 50 18Z" fill="${w}" stroke="none"/>` },
-
       { n: 'Homemade Cake', c: '#c4722f', a: '#fff0d6', draw: (c, a, d, w) => `
         <rect x="20" y="58" width="60" height="28" rx="4" fill="${c}"/>
         <rect x="28" y="42" width="44" height="18" rx="4" fill="${a}"/>
@@ -1128,7 +1167,6 @@
         <rect x="48" y="26" width="4" height="16" fill="${d}"/>
         <path d="M50 12Q57 20 50 26Q43 20 50 12Z" fill="#ffb300"/>
         <circle cx="36" cy="40" r="4" fill="#e53935"/><circle cx="64" cy="40" r="4" fill="#e53935"/>` },
-
       { n: 'Bunny Muffin', c: '#e9a35f', a: '#fff1e3', draw: (c, a, d, w) => `
         <ellipse cx="38" cy="22" rx="7" ry="16" fill="${a}" transform="rotate(-12 38 22)"/>
         <ellipse cx="62" cy="22" rx="7" ry="16" fill="${a}" transform="rotate(12 62 22)"/>
@@ -1137,40 +1175,34 @@
         <path d="M34 62L37 86M44 62L45 86M56 62L55 86M66 62L63 86" fill="none" stroke="${d}" stroke-width="1.2"/>
         <circle cx="42" cy="50" r="2.6" fill="${d}" stroke="none"/><circle cx="58" cy="50" r="2.6" fill="${d}" stroke="none"/>
         <path d="M46 57Q50 61 54 57" fill="none" stroke="${d}" stroke-width="1.6"/>` },
-
       { n: 'Evil Eye', c: '#2f6bff', a: '#18c1ff', draw: (c, a, d, w) => `
         <path d="M10 50Q50 12 90 50Q50 88 10 50Z" fill="${w}"/>
         <circle cx="50" cy="50" r="21" fill="${c}"/>
         <circle cx="50" cy="50" r="13" fill="${a}"/>
         <circle cx="50" cy="50" r="6" fill="${d}"/>
         <circle cx="44" cy="44" r="3" fill="${w}" stroke="none"/>` },
-
       { n: 'Jester Hat', c: '#8e44ff', a: '#ffd23f', draw: (c, a, d, w) => `
         <path d="M18 72Q8 38 22 20Q36 38 50 46Q64 38 78 20Q92 38 82 72Z" fill="${c}"/>
         <polygon points="50,52 56,62 50,72 44,62" fill="${a}" opacity=".85" stroke="none"/>
         <path d="M18 72Q50 84 82 72V62Q50 74 18 62Z" fill="${a}"/>
         <circle cx="22" cy="20" r="6" fill="${a}"/><circle cx="78" cy="20" r="6" fill="${a}"/><circle cx="50" cy="46" r="5" fill="${a}"/>` },
-
       { n: 'Hex Pot', c: '#5b4a7a', a: '#7dff6a', draw: (c, a, d, w) => `
         <circle cx="40" cy="30" r="6" fill="${a}"/><circle cx="58" cy="20" r="8" fill="${a}"/><circle cx="66" cy="38" r="4" fill="${a}"/>
         <path d="M26 82L22 93M74 82L78 93" fill="none" stroke="${d}" stroke-width="4"/>
         <path d="M16 50Q16 90 50 90Q84 90 84 50Z" fill="${c}"/>
         <ellipse cx="50" cy="50" rx="34" ry="9" fill="${d}"/>
         <ellipse cx="50" cy="50" rx="28" ry="6" fill="${a}" stroke="none"/>` },
-
       { n: 'Mad Pumpkin', c: '#ff8a1f', a: '#4caf50', draw: (c, a, d, w) => `
         <ellipse cx="32" cy="58" rx="18" ry="24" fill="${c}"/><ellipse cx="68" cy="58" rx="18" ry="24" fill="${c}"/>
         <ellipse cx="50" cy="58" rx="20" ry="26" fill="${c}"/>
         <rect x="46" y="16" width="8" height="13" rx="3" fill="${a}"/>
         <polygon points="33,52 45,52 39,42" fill="${d}" stroke="none"/><polygon points="55,52 67,52 61,42" fill="${d}" stroke="none"/>
         <path d="M34 68L41 63L46 70L50 63L54 70L59 63L66 68L63 77Q50 84 37 77Z" fill="${d}" stroke="none"/>` },
-
       { n: 'Spy Agaric', c: '#e5383b', a: '#f4ead5', draw: (c, a, d, w) => `
         <path d="M38 56V82Q50 90 62 82V56Z" fill="${a}"/>
         <path d="M12 58Q12 14 50 14Q88 14 88 58Z" fill="${c}"/>
         <circle cx="34" cy="38" r="7" fill="${w}" stroke="none"/><circle cx="62" cy="30" r="6" fill="${w}" stroke="none"/>
         <circle cx="74" cy="48" r="4.5" fill="${w}" stroke="none"/><circle cx="48" cy="48" r="4" fill="${w}" stroke="none"/>` },
-
       { n: 'Voodoo Doll', c: '#c8a06a', a: '#ff3b3b', draw: (c, a, d, w) => `
         <rect x="22" y="44" width="56" height="11" rx="5.5" fill="${c}"/>
         <rect x="36" y="40" width="28" height="32" rx="8" fill="${c}"/>
@@ -1180,14 +1212,12 @@
         <circle cx="44" cy="24" r="2.6" fill="${d}" stroke="none"/><circle cx="56" cy="24" r="2.6" fill="${d}" stroke="none"/>
         <path d="M44 33Q50 36 56 33" fill="none" stroke="${d}" stroke-width="1.5"/>
         <line x1="62" y1="52" x2="80" y2="34" stroke="${a}" stroke-width="2.4"/><circle cx="81" cy="33" r="4" fill="${a}"/>` },
-
       { n: 'Sharp Tongue', c: '#e63950', a: '#ff8aa0', draw: (c, a, d, w) => `
         <path d="M10 46Q30 24 50 38Q70 24 90 46Q70 78 50 78Q30 78 10 46Z" fill="${c}"/>
         <path d="M18 48Q50 62 82 48Q50 72 18 48Z" fill="${d}"/>
         <path d="M38 58Q50 92 62 58Z" fill="${a}"/>
         <path d="M50 60V74" fill="none" stroke="${d}" stroke-width="1.3"/>
         <polygon points="30,52 35,52 32.5,59" fill="${w}" stroke="none"/><polygon points="65,52 70,52 67.5,59" fill="${w}" stroke="none"/>` },
-
       { n: 'Genie Lamp', c: '#f0b429', a: '#6fe3ff', draw: (c, a, d, w) => `
         <path d="M50 42Q38 28 50 18Q60 12 52 6" fill="none" stroke="${a}" stroke-width="3" opacity=".8"/>
         <path d="M18 56Q8 52 10 66Q14 74 26 68" fill="none" stroke="${c}" stroke-width="5"/>
@@ -1196,7 +1226,6 @@
         <rect x="38" y="76" width="24" height="9" rx="3" fill="${d}"/>
         <circle cx="50" cy="42" r="5" fill="${a}"/>
         <path d="M28 54Q40 50 52 52" fill="none" stroke="${w}" stroke-width="2.5" opacity=".6"/>` },
-
       { n: 'Toy Bear', c: '#b9824f', a: '#f1d3ad', draw: (c, a, d, w) => `
         <circle cx="26" cy="30" r="12" fill="${c}"/><circle cx="26" cy="30" r="6" fill="${a}" stroke="none"/>
         <circle cx="74" cy="30" r="12" fill="${c}"/><circle cx="74" cy="30" r="6" fill="${a}" stroke="none"/>
@@ -1205,13 +1234,11 @@
         <ellipse cx="50" cy="60" rx="5" ry="3.5" fill="${d}" stroke="none"/>
         <circle cx="38" cy="46" r="3.5" fill="${d}" stroke="none"/><circle cx="62" cy="46" r="3.5" fill="${d}" stroke="none"/>
         <path d="M50 63V67M50 67Q45 71 42 68M50 67Q55 71 58 68" fill="none" stroke="${d}" stroke-width="1.5"/>` },
-
       { n: 'Top Hat', c: '#2b2f3a', a: '#e63946', draw: (c, a, d, w) => `
         <ellipse cx="50" cy="76" rx="40" ry="10" fill="${c}"/>
         <rect x="28" y="20" width="44" height="56" rx="3" fill="${c}"/>
         <rect x="28" y="58" width="44" height="12" fill="${a}"/>
         <ellipse cx="50" cy="20" rx="22" ry="5.5" fill="${w}" fill-opacity=".3"/>` },
-
       { n: 'Kissed Frog', c: '#6bcf5a', a: '#ffd23f', draw: (c, a, d, w) => `
         <ellipse cx="50" cy="66" rx="31" ry="22" fill="${c}"/>
         <circle cx="32" cy="44" r="13" fill="${c}"/><circle cx="68" cy="44" r="13" fill="${c}"/>
@@ -1219,7 +1246,6 @@
         <circle cx="34" cy="45" r="4" fill="${d}" stroke="none"/><circle cx="66" cy="45" r="4" fill="${d}" stroke="none"/>
         <path d="M30 70Q50 84 70 70" fill="none" stroke="${d}" stroke-width="2.5"/>
         <polygon points="41,32 42,14 46,23 50,10 54,23 58,14 59,32" fill="${a}"/>` },
-
       { n: 'Vintage Cigar', c: '#9a5b2b', a: '#ffcc33', draw: (c, a, d, w) => `
         <path d="M24 30Q14 20 24 12Q32 6 24 -2" fill="none" stroke="${w}" stroke-width="2" opacity=".5"/>
         <g transform="rotate(-28 50 52)">
@@ -1227,7 +1253,6 @@
           <rect x="58" y="44" width="10" height="16" fill="${a}"/>
           <rect x="10" y="45" width="13" height="14" rx="6" fill="${w}"/>
         </g>` },
-
       { n: 'Scared Cat', c: '#8d8d99', a: '#ffb3c1', draw: (c, a, d, w) => `
         <polygon points="22,42 26,12 46,28" fill="${c}"/><polygon points="78,42 74,12 54,28" fill="${c}"/>
         <polygon points="28,36 30,20 40,28" fill="${a}" stroke="none"/><polygon points="72,36 70,20 60,28" fill="${a}" stroke="none"/>
@@ -1237,7 +1262,6 @@
         <ellipse cx="50" cy="70" rx="5" ry="6" fill="${d}"/>
         <path d="M12 60L28 62M12 68L28 66M88 60L72 62M88 68L72 66" fill="none" stroke="${w}" stroke-width="1.5"/>
         <path d="M44 42L40 34M50 40V30M56 42L60 34" fill="none" stroke="${d}" stroke-width="1.6"/>` },
-
       { n: 'Electric Skull', c: '#e8e8f2', a: '#ffe066', draw: (c, a, d, w) => `
         <rect x="34" y="62" width="32" height="20" rx="6" fill="${c}"/>
         <circle cx="50" cy="44" r="29" fill="${c}"/>
@@ -1245,26 +1269,22 @@
         <path d="M50 56L45 65H55Z" fill="${d}"/>
         <path d="M42 72V82M50 72V82M58 72V82" fill="none" stroke="${d}" stroke-width="1.4"/>
         <polygon points="56,8 44,30 51,30 46,44 62,24 55,24 61,8" fill="${a}"/>` },
-
       { n: 'Diamond Ring', c: '#d9d9e3', a: '#7fe9ff', draw: (c, a, d, w) => `
         <circle cx="50" cy="66" r="20" fill="none" stroke="${d}" stroke-width="11"/>
         <circle cx="50" cy="66" r="20" fill="none" stroke="${c}" stroke-width="8"/>
         <polygon points="36,18 64,18 74,30 50,54 26,30" fill="${a}"/>
         <path d="M26 30H74M36 18L42 30L50 18L58 30L64 18M42 30L50 54L58 30" fill="none" stroke="${w}" stroke-width="1.1"/>` },
-
       { n: 'Ion Gem', c: '#2fa8ff', a: '#8af1ff', draw: (c, a, d, w) => `
         <polygon points="50,10 82,30 82,68 50,90 18,68 18,30" fill="${c}"/>
         <polygon points="50,26 68,37 68,61 50,72 32,61 32,37" fill="${a}"/>
         <path d="M50 10V26M82 30L68 37M82 68L68 61M50 90V72M18 68L32 61M18 30L32 37" fill="none" stroke="${d}" stroke-width="1.2"/>
         <polygon points="50,26 68,37 50,48 32,37" fill="${w}" fill-opacity=".5" stroke="none"/>` },
-
       { n: 'Signet Ring', c: '#e2b04a', a: '#fff0b8', draw: (c, a, d, w) => `
         <circle cx="50" cy="66" r="21" fill="none" stroke="${d}" stroke-width="12"/>
         <circle cx="50" cy="66" r="21" fill="none" stroke="${c}" stroke-width="9"/>
         <rect x="30" y="12" width="40" height="40" rx="8" fill="${c}"/>
         <rect x="36" y="18" width="28" height="28" rx="5" fill="${a}"/>
         <path d="M50 22L53 31L62 31L55 36L58 44L50 39L42 44L45 36L38 31L47 31Z" fill="${d}" stroke="none"/>` },
-
       { n: 'Light Sword', c: '#6b7280', a: '#50e3ff', draw: (c, a, d, w) => `
         <g transform="rotate(35 50 50)">
           <rect x="42" y="3" width="16" height="60" rx="8" fill="${a}" fill-opacity=".35" stroke="none"/>
@@ -1274,14 +1294,12 @@
           <rect x="46.5" y="69" width="7" height="15" rx="2" fill="${d}"/>
           <circle cx="50" cy="87" r="4.5" fill="${c}"/>
         </g>` },
-
       { n: 'Magic Potion', c: '#b24dff', a: '#e9c8ff', draw: (c, a, d, w) => `
         <path d="M42 16H58V36Q82 46 82 66Q82 90 50 90Q18 90 18 66Q18 46 42 36Z" fill="${w}" fill-opacity=".18"/>
         <path d="M21 64Q35 58 50 64Q65 70 79 64Q80 88 50 88Q20 88 21 64Z" fill="${c}"/>
         <rect x="40" y="8" width="20" height="11" rx="3" fill="${a}"/>
         <circle cx="40" cy="76" r="3" fill="${a}" stroke="none"/><circle cx="58" cy="72" r="2.2" fill="${a}" stroke="none"/><circle cx="52" cy="80" r="1.8" fill="${a}" stroke="none"/>
         <path d="M27 56Q25 66 29 74" fill="none" stroke="${w}" stroke-width="2.5" opacity=".6"/>` },
-
       { n: 'Perfume Bottle', c: '#f06ea9', a: '#ffe4a8', draw: (c, a, d, w) => `
         <rect x="38" y="30" width="24" height="12" rx="3" fill="${d}"/>
         <rect x="36" y="12" width="28" height="19" rx="5" fill="${a}"/>
@@ -1289,7 +1307,6 @@
         <rect x="34" y="54" width="32" height="19" rx="4" fill="${a}"/>
         <path d="M30 48V78" fill="none" stroke="${w}" stroke-width="3" opacity=".5"/>
         <circle cx="50" cy="63" r="3.5" fill="${d}" stroke="none"/>` },
-
       { n: 'Mini Oscar', c: '#f2c14e', a: '#fff0b8', draw: (c, a, d, w) => `
         <rect x="30" y="78" width="40" height="10" rx="2" fill="${d}"/>
         <rect x="38" y="70" width="24" height="9" rx="2" fill="${a}"/>
@@ -1297,7 +1314,6 @@
         <circle cx="50" cy="28" r="10" fill="${c}"/>
         <path d="M42 46Q34 42 38 34M58 46Q66 42 62 34" fill="none" stroke="${c}" stroke-width="5"/>
         <path d="M44 52Q50 56 56 52" fill="none" stroke="${a}" stroke-width="2"/>` },
-
       { n: 'Swiss Watch', c: '#c9ccd6', a: '#ffffff', draw: (c, a, d, w) => `
         <rect x="38" y="4" width="24" height="32" rx="6" fill="${d}"/>
         <rect x="38" y="64" width="24" height="32" rx="6" fill="${d}"/>
@@ -1307,21 +1323,18 @@
         <path d="M50 50V36M50 50L60 56" fill="none" stroke="${w}" stroke-width="2.6"/>
         <circle cx="50" cy="50" r="2.6" fill="${a}" stroke="none"/>
         <rect x="78" y="46" width="6" height="8" rx="2" fill="${c}"/>` },
-
       { n: 'Loot Bag', c: '#8b5a2b', a: '#ffd23f', draw: (c, a, d, w) => `
         <path d="M34 32Q16 54 18 72Q20 90 50 90Q80 90 82 72Q84 54 66 32Z" fill="${c}"/>
         <path d="M34 30Q40 12 50 22Q60 12 66 30Z" fill="${c}"/>
         <rect x="33" y="28" width="34" height="8" rx="4" fill="${a}"/>
         <circle cx="50" cy="63" r="13" fill="${a}"/>
         <text x="50" y="69" text-anchor="middle" font-size="16" font-weight="900" font-family="sans-serif" fill="${d}" stroke="none">$</text>` },
-
       { n: 'Eternal Rose', c: '#e0245e', a: '#3fb55a', draw: (c, a, d, w) => `
         <path d="M50 54Q54 72 48 92" fill="none" stroke="${a}" stroke-width="4"/>
         <ellipse cx="35" cy="74" rx="13" ry="5" fill="${a}" transform="rotate(-30 35 74)"/>
         <ellipse cx="63" cy="66" rx="13" ry="5" fill="${a}" transform="rotate(30 63 66)"/>
         <circle cx="50" cy="34" r="23" fill="${c}"/>
         <path d="M35 34Q35 19 50 19Q65 19 65 34Q65 48 50 48Q41 48 41 37Q41 28 50 28Q57 28 57 35" fill="none" stroke="${d}" stroke-width="2.2"/>` },
-
       { n: 'Nail Bracelet', c: '#b8bcc8', a: '#e9ecf5', draw: (c, a, d, w) => `
         ${Array.from({ length: 10 }, (_, i) => {
           const t = i / 10 * Math.PI * 2;
@@ -1332,7 +1345,6 @@
         }).join('')}
         <circle cx="50" cy="52" r="26" fill="none" stroke="${d}" stroke-width="13"/>
         <circle cx="50" cy="52" r="26" fill="none" stroke="${c}" stroke-width="10"/>` },
-
       { n: 'Astral Shard', c: '#6a5cff', a: '#c4bcff', draw: (c, a, d, w) => `
         <ellipse cx="50" cy="50" rx="43" ry="12" fill="none" stroke="${a}" stroke-width="2" transform="rotate(-25 50 50)" opacity=".8"/>
         <polygon points="50,8 72,38 62,88 38,88 28,38" fill="${c}"/>
@@ -1341,34 +1353,29 @@
         <polygon points="50,50 72,38 62,88" fill="${d}" fill-opacity=".45" stroke="none"/>
         <polygon points="50,50 28,38 38,88" fill="${w}" fill-opacity=".15" stroke="none"/>
         <path d="M28 38H72M50 50V88" fill="none" stroke="${w}" stroke-width="1" opacity=".5"/>` },
-
       { n: 'Heroic Helmet', c: '#b9c0cf', a: '#ff4d4d', draw: (c, a, d, w) => `
         <path d="M50 18C74 18 82 40 82 62V80H18V62C18 40 26 18 50 18Z" fill="${c}"/>
         <path d="M50 18C42 4 62 0 72 10C62 10 57 14 54 18Z" fill="${a}"/>
         <path d="M30 52H70V64Q70 70 62 70H38Q30 70 30 64Z" fill="${d}"/>
         <path d="M18 74H82V82H18Z" fill="${a}"/>
         <path d="M50 18V52" fill="none" stroke="${a}" stroke-width="3"/>` },
-
       { n: 'Precious Peach', c: '#ff9a76', a: '#5cc96a', draw: (c, a, d, w) => `
         <circle cx="41" cy="58" r="25" fill="${c}"/><circle cx="59" cy="58" r="25" fill="${c}"/>
         <path d="M50 34Q43 58 50 84" fill="none" stroke="${d}" stroke-width="2"/>
         <path d="M50 34Q50 26 54 20" fill="none" stroke="${d}" stroke-width="3"/>
         <ellipse cx="64" cy="22" rx="14" ry="7" fill="${a}" transform="rotate(-25 64 22)"/>
         <ellipse cx="33" cy="50" rx="5" ry="10" fill="${w}" fill-opacity=".4" stroke="none" transform="rotate(20 33 50)"/>` },
-
       { n: "Durov's Cap", c: '#d63031', a: '#f5f5f5', draw: (c, a, d, w) => `
         <path d="M14 64Q12 22 50 22Q88 22 86 64Z" fill="${c}"/>
         <path d="M50 24V62M32 30Q36 48 34 62M68 30Q64 48 66 62" fill="none" stroke="${d}" stroke-width="1.2" opacity=".6"/>
         <path d="M12 60H88V76Q50 84 12 76Z" fill="${a}"/>
         <path d="M14 70Q6 88 22 92Q32 88 28 74Z" fill="${a}"/><path d="M86 70Q94 88 78 92Q68 88 72 74Z" fill="${a}"/>
         <circle cx="50" cy="22" r="5" fill="${a}"/>` },
-
       { n: 'Heart Locket', c: '#e5b53f', a: '#ff4f81', draw: (c, a, d, w) => `
         <path d="M36 32Q50 2 64 32" fill="none" stroke="${c}" stroke-width="2.6"/>
         <path d="M50 90C16 66 10 44 26 32C38 24 47 30 50 38C53 30 62 24 74 32C90 44 84 66 50 90Z" fill="${c}"/>
         <path d="M50 76C28 60 26 48 36 42C43 38 48 42 50 47C52 42 57 38 64 42C74 48 72 60 50 76Z" fill="${a}"/>
         <circle cx="50" cy="58" r="5" fill="${w}" stroke="none"/>` },
-
       { n: 'Plush Pepe', c: '#4fb34f', a: '#e0414f', draw: (c, a, d, w) => `
         <ellipse cx="50" cy="62" rx="36" ry="25" fill="${c}"/>
         <circle cx="31" cy="40" r="15" fill="${c}"/><circle cx="69" cy="40" r="15" fill="${c}"/>
@@ -1379,9 +1386,7 @@
         <path d="M21 62Q50 76 79 62" fill="none" stroke="${d}" stroke-width="2.6"/>
         <ellipse cx="50" cy="62" rx="31" ry="21" fill="none" stroke="${w}" stroke-width="1" stroke-dasharray="3 3" opacity=".45"/>` }
     ];
-
     const PEPE_INDEX = MODELS.length - 1;
-
     // =====================================================================
     //  РЕНДЕР NFT-КАРТИНКИ: фон + узор + модель (+ MONO-метка, + номер топ-20)
     //  pfx — префикс id градиентов (для модального окна кейсов)
@@ -1390,7 +1395,6 @@
       const M = MODELS[item.mi];
       const B = BACKDROPS[item.bi];
       if (!M || !B) return '';
-
       let c, a;
       if (item.mono) {
         c = mixHex(B.c, '#ffffff', 0.22);
@@ -1401,7 +1405,6 @@
       const d = mixHex(c, '#000000', 0.5);
       const w = item.mono ? mixHex(c, '#ffffff', 0.7) : '#ffffff';
       const gid = 'bg_' + (pfx || '') + item.id;
-
       const kind = item.mi % 3;
       const sy = (x, y, s) => {
         x = Math.round(x * 10) / 10; y = Math.round(y * 10) / 10;
@@ -1420,22 +1423,18 @@
         pd += sy(50 + 31 * Math.cos(t), 50 + 31 * Math.sin(t), 2.3);
       }
       const patColor = mixHex(B.c, '#ffffff', 0.55);
-
       const top = item.rank && item.rank > 0;
       const border = top
         ? `stroke="#ffd54f" stroke-width="2.2"`
         : `stroke="rgba(255,255,255,0.14)" stroke-width="1"`;
-
       const monoTag = item.mono
         ? `<rect x="6" y="6" width="27" height="11" rx="5.5" fill="rgba(0,0,0,0.5)"/>
            <text x="19.5" y="14" text-anchor="middle" font-size="7" font-weight="800" font-family="sans-serif" fill="#ffffff">MONO</text>`
         : '';
-
       const rankBadge = top
         ? `<rect x="30" y="77" width="40" height="16" rx="8" fill="rgba(0,0,0,0.62)" stroke="#ffd54f" stroke-width="1.2"/>
            <text x="50" y="88.6" text-anchor="middle" font-size="11" font-weight="900" font-family="sans-serif" fill="#ffd54f">#${item.rank}</text>`
         : '';
-
       return `
         <svg viewBox="0 0 100 100">
           <defs>
@@ -1460,7 +1459,6 @@
         </svg>
       `;
     }
-
     const svgCache = {};
     function renderGiftSvg(item, pfx) {
       if (pfx) {
@@ -1469,52 +1467,53 @@
       }
       return buildGiftSvg(item, '');
     }
-
     // =====================================================================
-    //  БАЗА ПОДАРКОВ: модель × фон, цена = база модели × множитель фона
+    //  БАЗА ПОДАРКОВ (~700): модель × фон, цена = база модели × множитель фона
     //  Монохромные (модель в цвет фона) стоят в 4 раза дороже в своём сегменте
+    //  Проход 1 — исходный набор (топ-20 формируется ТОЛЬКО из него).
+    //  Проход 2 — дополнительные подарки, строго дешевле 20-го по цене.
+    //  upOnly — подарок не попадает в кейсы и паки (только апгрейд).
     // =====================================================================
     const ALL_GIFTS_DB = [];
     const GIFTS_BY_ID = {};
-
     (function generateAllGifts() {
       const pool = BACKDROPS.map((b, i) => ({ b, i }))
         .filter(o => !o.b.legend)
         .sort((x, y) => x.b.m - y.b.m);
-
       const forced = { 'Plush Pepe': 'Black', 'Heart Locket': 'Onyx Black', "Durov's Cap": 'Carbon Black' };
       const total = MODELS.length;
-
       function roundPrice(p) {
         if (p < 100) return Math.max(1, Math.round(p));
         return Number(p.toPrecision(3));
       }
-
+      function makeGift(mi, bi, mono, price) {
+        const M = MODELS[mi], B = BACKDROPS[bi];
+        return {
+          id: `n${mi}_${bi}${mono ? 'm' : ''}`,
+          name: mono ? `${M.n} · ${B.n} (Mono)` : `${M.n} · ${B.n}`,
+          price: roundPrice(price),
+          mi, bi, mono, rank: 0, upOnly: false
+        };
+      }
+      const states = [];
+      // ---------- Проход 1 (как раньше) ----------
       MODELS.forEach((M, mi) => {
         const rnd = mulberry32(mi * 7919 + 101);
         const base = Math.pow(5e8, mi / (total - 1)); // от 1 ₽ до 500 000 000 ₽
         const top = mi >= total - 5;                  // у топ-моделей меньше вариантов фона
         const n = top ? 4 : 7;
         const usedN = new Set(), usedM = new Set();
-
         const push = (bi, mono, exact) => {
           const B = BACKDROPS[bi];
           let price = base * B.m * (mono ? 4 : 1);
           if (!exact) price *= 0.85 + rnd() * 0.15;
-          ALL_GIFTS_DB.push({
-            id: `n${mi}_${bi}${mono ? 'm' : ''}`,
-            name: mono ? `${M.n} · ${B.n} (Mono)` : `${M.n} · ${B.n}`,
-            price: roundPrice(price),
-            mi, bi, mono, rank: 0
-          });
+          ALL_GIFTS_DB.push(makeGift(mi, bi, mono, price));
         };
-
         // чёрные фоны — только у самых дорогих моделей
         if (forced[M.n]) {
           const bi = BACKDROPS.findIndex(b => b.n === forced[M.n]);
           push(bi, false, true);
         }
-
         // обычные фоны: равномерно от самых частых до самых редких
         for (let j = 0; j < n; j++) {
           const k = Math.min(pool.length - 1, Math.floor((j + rnd()) / n * pool.length));
@@ -1527,7 +1526,6 @@
             break;
           }
         }
-
         // монохромные варианты
         const monoN = top ? 1 : 2;
         for (let j = 0; j < monoN; j++) {
@@ -1540,19 +1538,61 @@
             break;
           }
         }
+        states.push({ mi, base, top, usedN, usedM });
       });
-
+      // Порог: цена 20-го по дороговизне подарка из прохода 1
+      const prices = ALL_GIFTS_DB.map(g => g.price).sort((a, b) => b - a);
+      const thr = prices[Math.min(19, prices.length - 1)];
+      // ---------- Проход 2: больше подарков, но только дешевле порога ----------
+      states.forEach(st => {
+        const { mi, base, top, usedN, usedM } = st;
+        const M = MODELS[mi];
+        const rnd = mulberry32(mi * 104729 + 977);
+        const extra = top ? 6 : 9;
+        for (let j = 0; j < extra; j++) {
+          const k = Math.min(pool.length - 1, Math.floor((j + rnd()) / extra * pool.length));
+          const r = 0.85 + rnd() * 0.15;
+          let chosen = null;
+          for (let t = 0; t < pool.length; t++) {
+            const o = pool[(k + t) % pool.length];
+            if (usedN.has(o.i)) continue;
+            if (colorDist(M.c, o.b.c) < 80) continue;
+            chosen = o;
+            break;
+          }
+          if (!chosen) continue;
+          const price = base * chosen.b.m * r;
+          if (roundPrice(price) >= thr) continue;
+          usedN.add(chosen.i);
+          ALL_GIFTS_DB.push(makeGift(mi, chosen.i, false, price));
+        }
+        // ещё один Mono на модель
+        {
+          const k = Math.floor(rnd() * pool.length);
+          const r = 0.85 + rnd() * 0.15;
+          for (let t = 0; t < pool.length; t++) {
+            const o = pool[(k + t) % pool.length];
+            if (usedM.has(o.i)) continue;
+            const price = base * o.b.m * 4 * r;
+            if (roundPrice(price) >= thr) break;
+            usedM.add(o.i);
+            ALL_GIFTS_DB.push(makeGift(mi, o.i, true, price));
+            break;
+          }
+        }
+      });
       ALL_GIFTS_DB.sort((x, y) => (x.price - y.price) || (x.id < y.id ? -1 : 1));
-
       // ТОП-20: номер на модели (#1 — самый дорогой, Plush Pepe на чёрном фоне)
       const len = ALL_GIFTS_DB.length;
       for (let r = 1; r <= 20 && r <= len; r++) {
         ALL_GIFTS_DB[len - r].rank = r;
       }
-
-      ALL_GIFTS_DB.forEach(g => { GIFTS_BY_ID[g.id] = g; });
+      // только апгрейд: топ-20, все Mono и каждый четвёртый подарок
+      ALL_GIFTS_DB.forEach((g, idx) => {
+        g.upOnly = g.rank > 0 || g.mono || idx % 4 === 3;
+        GIFTS_BY_ID[g.id] = g;
+      });
     })();
-
     function nearestGift(price) {
       const p = Math.max(1, price);
       let best = ALL_GIFTS_DB[0], bd = Infinity;
@@ -1562,143 +1602,408 @@
       });
       return best;
     }
-
     // =====================================================================
-    //  КЕЙСЫ: 10 штук, по 15 NFT в каждом (топ-20 самых дорогих исключены)
-    //  Шансы подбираются так, чтобы средний возврат был ~86–91% от цены кейса:
-    //  можно и окупиться, и потерять часть потраченного
+    //  ПОДБОР ДРОПОВ ДЛЯ КЕЙСОВ И ПАКОВ
+    //  Веса — колокол вокруг цены (mu подбирается под нужный возврат),
+    //  у самых дешёвых и самых дорогих дропов остаётся только крошечный «хвост».
+    //  Итог: кейс либо слегка окупается, либо слегка сливает.
+    // =====================================================================
+    function niceRound(p) {
+      if (p < 100) return Math.max(1, Math.round(p));
+      return Number(p.toPrecision(2));
+    }
+    function buildDrops(price, mults, rtp, sigma, pool, used) {
+      const inSet = new Set();
+      const items = [];
+      mults.forEach(m => {
+        const target = price * m;
+        let best = null, bd = Infinity;
+        for (let i = 0; i < pool.length; i++) {
+          const g = pool[i];
+          if (inSet.has(g.id)) continue;
+          let d = Math.abs(Math.log(g.price / target));
+          if (used.has(g.id)) d += 0.6; // предпочитаем подарки, которых ещё нет в других кейсах
+          if (d < bd) { bd = d; best = g; }
+        }
+        if (best) {
+          inSet.add(best.id);
+          used.add(best.id);
+          items.push(best);
+        }
+      });
+      items.sort((a, b) => a.price - b.price);
+      const lr = items.map(g => Math.log(g.price / price));
+      const weights = (mu) => lr.map(x => Math.exp(-0.5 * Math.pow((x - mu) / sigma, 2)) + 0.0025);
+      const ev = (mu) => {
+        const w = weights(mu);
+        let sw = 0, se = 0;
+        w.forEach((v, i) => { sw += v; se += v * items[i].price; });
+        return se / sw / price;
+      };
+      let lo = -3, hi = 3;
+      for (let i = 0; i < 60; i++) {
+        const mid = (lo + hi) / 2;
+        if (ev(mid) < rtp) lo = mid; else hi = mid;
+      }
+      const w = weights((lo + hi) / 2);
+      const sw = w.reduce((a, b) => a + b, 0);
+      let acc = 0;
+      const drops = items.map((g, i) => {
+        const p = w[i] / sw;
+        acc += p;
+        return { g, p, cum: acc };
+      });
+      const profitChance = drops.filter(o => o.g.price >= price).reduce((s, o) => s + o.p, 0);
+      const maxMult = items[items.length - 1].price / price;
+      return { drops, profitChance, maxMult, rtp: ev((lo + hi) / 2) };
+    }
+    function rollDrop(def) {
+      const r = Math.random();
+      for (let i = 0; i < def.drops.length; i++) {
+        if (r <= def.drops[i].cum) return def.drops[i].g;
+      }
+      return def.drops[def.drops.length - 1].g;
+    }
+    function rollCase(c) { return rollDrop(c); }
+    // =====================================================================
+    //  КЕЙСЫ: 40 штук с растущей ценой
+    //  [название, цвет, акцент]; тип сундука (0–5) и талисман (0–19) назначаются по номеру
     // =====================================================================
     const CASE_DEFS = [
-      { id: 'c1',  name: 'Песочница',          price: 30,         color: '#8fd3f5' },
-      { id: 'c2',  name: 'Карамельный Бриз',   price: 200,        color: '#f7a1c4' },
-      { id: 'c3',  name: 'Ночной Дозор',       price: 1000,       color: '#6c7bff' },
-      { id: 'c4',  name: 'Лунный Сад',         price: 5000,       color: '#b061ff' },
-      { id: 'c5',  name: 'Огненный Шторм',     price: 15000,      color: '#ff6a3d' },
-      { id: 'c6',  name: 'Изумрудная Бездна',  price: 200000,     color: '#27c985' },
-      { id: 'c7',  name: 'Золотая Лихорадка',  price: 1000000,    color: '#f2c14e' },
-      { id: 'c8',  name: 'Королевский Сейф',   price: 3000000,    color: '#e8387a' },
-      { id: 'c9',  name: 'Квантовый Разлом',   price: 100000000,  color: '#37b4ff' },
-      { id: 'c10', name: 'Чёрная Дыра',        price: 400000000,  color: '#c9ccd6' }
-    ];
-
+      ['Первый Шаг',          '#8fd3f5', '#ffffff'],
+      ['Песочница',           '#e3c79a', '#ffb74d'],
+      ['Карамельный Бриз',    '#f7a1c4', '#fff1c9'],
+      ['Мятная Свежесть',     '#5fdcb0', '#d7fff0'],
+      ['Лимонад',             '#f5ec4c', '#ff9f1c'],
+      ['Клубничный Рай',      '#ff5c8a', '#ffd1dc'],
+      ['Весенний Луг',        '#8be04e', '#fff176'],
+      ['Лесная Сказка',       '#3f8f5a', '#c6ff9a'],
+      ['Морской Бриз',        '#2fb5d6', '#e0fbff'],
+      ['Ночной Дозор',        '#6c7bff', '#cfd4ff'],
+      ['Лунный Сад',          '#b061ff', '#f0d9ff'],
+      ['Пиратская Бухта',     '#c98a3b', '#ffe08a'],
+      ['Неон Сити',           '#ff2fd0', '#31f0ff'],
+      ['Огненный Шторм',      '#ff6a3d', '#ffd166'],
+      ['Ледяной Шёпот',       '#7fd8ff', '#ffffff'],
+      ['Грозовой Фронт',      '#5a6dff', '#ffe24a'],
+      ['Тёмный Лес',          '#2f7d4f', '#9dffb5'],
+      ['Вулкан',              '#e8402a', '#ffb02e'],
+      ['Изумрудная Бездна',   '#27c985', '#b8ffe3'],
+      ['Сапфировая Волна',    '#2f6bff', '#a8c8ff'],
+      ['Рубиновый Закат',     '#e0245e', '#ffb3c9'],
+      ['Золотая Лихорадка',   '#f2c14e', '#fff0b8'],
+      ['Королевский Сейф',    '#8e44ff', '#ffd23f'],
+      ['Драконье Логово',     '#d63a2f', '#ffcf4a'],
+      ['Кибер Панк',          '#19e6c1', '#ff3da6'],
+      ['Космический Рейс',    '#4b5cff', '#b9f1ff'],
+      ['Звёздная Туманность', '#9b5cff', '#ff9be6'],
+      ['Тёмная Магия',        '#7a3bd1', '#7dff6a'],
+      ['Мифический Храм',     '#d4a537', '#fff0b8'],
+      ['Алмазная Шахта',      '#6fe3ff', '#ffffff'],
+      ['Платиновый Клуб',     '#c9ccd6', '#7fe9ff'],
+      ['Эльфийский Дар',      '#5fe08a', '#ffe9a8'],
+      ['Хрустальный Дворец',  '#a9d8ff', '#ffd6f5'],
+      ['Золото Ацтеков',      '#e2a42e', '#2fd6a0'],
+      ['Кровавая Луна',       '#b3122e', '#ffb3b3'],
+      ['Квантовый Разлом',    '#37b4ff', '#ff5cf0'],
+      ['Небесный Трон',       '#ffe08a', '#8fd3ff'],
+      ['Бездна Времени',      '#3a3f9a', '#ffcf66'],
+      ['Легенда Века',        '#ff9a1f', '#fff3b0'],
+      ['Чёрная Дыра',         '#8a8fa3', '#b061ff']
+    ].map((a, i) => ({
+      id: 'c' + (i + 1), name: a[0], color: a[1], accent: a[2],
+      chest: i % 6, motif: (i * 7 + 3) % 20
+    }));
+    // =====================================================================
+    //  СТИКЕР-ПАКИ: 15 штук, 5 стикеров в каждом
+    // =====================================================================
+    const PACK_DEFS = [
+      ['Малыш',          '#8fd3f5', '#ffffff'],
+      ['Конфетти',       '#ff7ab8', '#ffe14a'],
+      ['Мятный Микс',    '#5fdcb0', '#ffffff'],
+      ['Лимонный Пак',   '#f5ec4c', '#ff9f1c'],
+      ['Клубничка',      '#ff5c8a', '#ffd1dc'],
+      ['Лесной Набор',   '#3f8f5a', '#c6ff9a'],
+      ['Звёздная Пыль',  '#6c7bff', '#ffe9a8'],
+      ['Пиратский Набор','#c98a3b', '#ffe08a'],
+      ['Неон Сити',      '#ff2fd0', '#31f0ff'],
+      ['Огненный Пак',   '#ff6a3d', '#ffd166'],
+      ['Драконий Сет',   '#d63a2f', '#ffcf4a'],
+      ['Кристалл',       '#6fe3ff', '#ffffff'],
+      ['Золотой Пак',    '#f2c14e', '#fff0b8'],
+      ['Тёмная Магия',   '#7a3bd1', '#7dff6a'],
+      ['Легенда',        '#ff9a1f', '#fff3b0']
+    ].map((a, i) => ({ id: 'p' + (i + 1), name: a[0], color: a[1], accent: a[2] }));
     const CASES = [];
-
-    (function buildCases() {
-      // в кейсах нет топ-20 самых дорогих NFT — они выбиваются только апгрейдом
-      const pool = ALL_GIFTS_DB.filter(g => !g.rank);
-      const grid = [0.25, 0.35, 0.5, 0.65, 0.8, 0.9, 1.0, 1.15, 1.4, 1.8, 2.5, 4, 7, 14, 30];
-      const usedGlobal = new Set();
-
+    const PACKS = [];
+    (function buildCasesAndPacks() {
+      // в кейсы и паки не попадают топ-20 и подарки «только апгрейд»
+      const pool = ALL_GIFTS_DB.filter(g => !g.upOnly);
+      const poolMax = Math.max.apply(null, pool.map(g => g.price));
+      const CASE_MULTS = [0.4, 0.58, 0.72, 0.84, 0.92, 1.0, 1.08, 1.18, 1.32, 1.7, 3, 9];
+      const PACK_MULTS = [0.35, 0.55, 0.7, 0.82, 0.92, 1.0, 1.1, 1.25, 1.5, 2.2, 5, 14];
+      const usedCases = new Set(), usedPacks = new Set();
+      const nC = CASE_DEFS.length;
       CASE_DEFS.forEach((def, idx) => {
-        const inCase = new Set();
-        const items = [];
-
-        grid.forEach(mult => {
-          const target = def.price * mult;
-          let best = null, bd = Infinity;
-          pool.forEach(g => {
-            if (inCase.has(g.id)) return;
-            let d = Math.abs(Math.log(g.price / target));
-            if (usedGlobal.has(g.id)) d += 0.6; // предпочитаем NFT, которых ещё нет в других кейсах
-            if (d < bd) { bd = d; best = g; }
-          });
-          if (best) {
-            inCase.add(best.id);
-            usedGlobal.add(best.id);
-            items.push(best);
-          }
-        });
-
-        items.sort((a, b) => a.price - b.price);
-
-        const rtp = 0.86 + idx * 0.006;
-        const ev = (alpha) => {
-          let sw = 0, se = 0;
-          items.forEach(it => {
-            const w = Math.pow(it.price / def.price, -alpha);
-            sw += w; se += w * it.price;
-          });
-          return se / sw / def.price;
-        };
-        let lo = 0, hi = 8;
-        for (let i = 0; i < 60; i++) {
-          const mid = (lo + hi) / 2;
-          if (ev(mid) > rtp) lo = mid; else hi = mid;
-        }
-        const alpha = (lo + hi) / 2;
-
-        let sw = 0;
-        items.forEach(it => { sw += Math.pow(it.price / def.price, -alpha); });
-        let acc = 0;
-        const drops = items.map(g => {
-          const p = Math.pow(g.price / def.price, -alpha) / sw;
-          acc += p;
-          return { g, p, cum: acc };
-        });
-
-        const profitChance = drops.filter(o => o.g.price >= def.price).reduce((s, o) => s + o.p, 0);
-        const maxMult = items[items.length - 1].price / def.price;
-
-        CASES.push({ ...def, idx, drops, profitChance, maxMult, rtp });
+        const lo = 15, hi = poolMax / 4;
+        const price = niceRound(lo * Math.pow(hi / lo, idx / (nC - 1)));
+        const r = buildDrops(price, CASE_MULTS, 0.90 + idx * 0.001, 0.3, pool, usedCases);
+        CASES.push({ ...def, idx, price, ...r });
+      });
+      const nP = PACK_DEFS.length;
+      PACK_DEFS.forEach((def, idx) => {
+        const lo = 20, hi = poolMax / 10;
+        const price = niceRound(lo * Math.pow(hi / lo, idx / (nP - 1)));
+        const r = buildDrops(price, PACK_MULTS, 0.90 + idx * 0.002, 0.34, pool, usedPacks);
+        PACKS.push({ ...def, idx, price, ...r });
       });
     })();
-
-    function rollCase(c) {
-      const r = Math.random();
-      for (let i = 0; i < c.drops.length; i++) {
-        if (r <= c.drops[i].cum) return c.drops[i].g;
-      }
-      return c.drops[c.drops.length - 1].g;
+    // =====================================================================
+    //  ДИЗАЙН КЕЙСОВ И ПАКОВ (SVG)
+    // =====================================================================
+    function star4(x, y, s, fill, op) {
+      return `<path d="M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}Z" fill="${fill}" opacity="${op}"/>`;
     }
-
-    // Картинка кейса (стеклянный куб)
+    // Талисманы (20 персонажей), рисуются в рамке 40×40, a — акцентный цвет кейса
+    const MOTIFS = [
+      // 0 Мишка
+      a => `<circle cx="9" cy="10" r="6" fill="#a8703c"/><circle cx="31" cy="10" r="6" fill="#a8703c"/><circle cx="20" cy="23" r="15" fill="#b9824f"/><ellipse cx="20" cy="28" rx="7" ry="5.5" fill="#f1d3ad"/><circle cx="14" cy="20" r="1.8" fill="#222"/><circle cx="26" cy="20" r="1.8" fill="#222"/><ellipse cx="20" cy="26" rx="2.4" ry="1.7" fill="#222"/><rect x="9" y="35" width="22" height="5" rx="2.5" fill="${a}"/>`,
+      // 1 Лис
+      a => `<polygon points="4,20 6,2 19,11" fill="#ff8a1f"/><polygon points="36,20 34,2 21,11" fill="#ff8a1f"/><path d="M3 22Q20 6 37 22Q34 38 20 39Q6 38 3 22Z" fill="#ff8a1f"/><path d="M5 27Q14 28 20 38Q26 28 35 27Q30 37 20 39Q10 37 5 27Z" fill="#fff4e6"/><circle cx="14" cy="22" r="1.8" fill="#222"/><circle cx="26" cy="22" r="1.8" fill="#222"/><ellipse cx="20" cy="33" rx="2.2" ry="1.6" fill="#222"/><path d="M17 12L20 17L23 12Z" fill="${a}"/>`,
+      // 2 Кот
+      a => `<polygon points="5,18 7,3 18,11" fill="#8d8d99"/><polygon points="35,18 33,3 22,11" fill="#8d8d99"/><circle cx="20" cy="23" r="15" fill="#8d8d99"/><ellipse cx="14" cy="21" rx="3" ry="3.6" fill="#fff"/><ellipse cx="26" cy="21" rx="3" ry="3.6" fill="#fff"/><ellipse cx="14" cy="21.5" rx="1.2" ry="3" fill="#222"/><ellipse cx="26" cy="21.5" rx="1.2" ry="3" fill="#222"/><path d="M18 28L22 28L20 30Z" fill="#ffb3c1"/><path d="M3 26L12 28M3 31L12 30M37 26L28 28M37 31L28 30" fill="none" stroke="#fff" stroke-width=".9"/><rect x="9" y="36" width="22" height="4" rx="2" fill="${a}"/>`,
+      // 3 Лягушка
+      a => `<ellipse cx="20" cy="26" rx="17" ry="13" fill="#6bcf5a"/><circle cx="10" cy="14" r="7" fill="#6bcf5a"/><circle cx="30" cy="14" r="7" fill="#6bcf5a"/><circle cx="10" cy="14" r="4.5" fill="#fff"/><circle cx="30" cy="14" r="4.5" fill="#fff"/><circle cx="11" cy="14.5" r="2.2" fill="#222"/><circle cx="29" cy="14.5" r="2.2" fill="#222"/><path d="M9 29Q20 37 31 29" fill="none" stroke="#1f5d1f" stroke-width="1.6"/><polygon points="13,8 14,0 17,5 20,-1 23,5 26,0 27,8" fill="${a}"/>`,
+      // 4 Сова
+      a => `<polygon points="7,12 9,2 17,9" fill="#8a5a2b"/><polygon points="33,12 31,2 23,9" fill="#8a5a2b"/><ellipse cx="20" cy="24" rx="15" ry="15" fill="#a56b34"/><ellipse cx="20" cy="30" rx="9" ry="8" fill="#e9c9a0"/><circle cx="13" cy="19" r="6" fill="#fff"/><circle cx="27" cy="19" r="6" fill="#fff"/><circle cx="13" cy="19" r="2.6" fill="#222"/><circle cx="27" cy="19" r="2.6" fill="#222"/><polygon points="17,23 23,23 20,29" fill="${a}"/>`,
+      // 5 Робот
+      a => `<line x1="20" y1="3" x2="20" y2="9" stroke="#9aa3b5" stroke-width="2"/><circle cx="20" cy="3" r="2.6" fill="${a}"/><rect x="5" y="9" width="30" height="27" rx="7" fill="#aab3c5"/><rect x="9" y="15" width="22" height="11" rx="4" fill="#222a38"/><circle cx="15" cy="20.5" r="3" fill="${a}"/><circle cx="25" cy="20.5" r="3" fill="${a}"/><rect x="12" y="29" width="16" height="3" rx="1.5" fill="#222a38"/><rect x="1" y="17" width="4" height="9" rx="2" fill="#7e889c"/><rect x="35" y="17" width="4" height="9" rx="2" fill="#7e889c"/>`,
+      // 6 Привидение
+      a => `<path d="M5 38V19Q5 3 20 3Q35 3 35 19V38L30 34L25 38L20 34L15 38L10 34Z" fill="#f4f6ff"/><circle cx="14" cy="18" r="3" fill="#222"/><circle cx="26" cy="18" r="3" fill="#222"/><ellipse cx="20" cy="27" rx="3.5" ry="4.5" fill="#222"/><circle cx="9" cy="24" r="2.4" fill="${a}" opacity=".7"/><circle cx="31" cy="24" r="2.4" fill="${a}" opacity=".7"/>`,
+      // 7 Пират-череп
+      a => `<circle cx="20" cy="21" r="15" fill="#f2efe6"/><rect x="13" y="29" width="14" height="9" rx="3" fill="#f2efe6"/><circle cx="14" cy="22" r="4" fill="#222"/><circle cx="26" cy="22" r="4" fill="#222"/><polygon points="20,26 18,30 22,30" fill="#222"/><path d="M16 33V38M20 33V38M24 33V38" stroke="#222" stroke-width="1" fill="none"/><path d="M4 14Q20 2 36 14L36 18Q20 8 4 18Z" fill="${a}"/><circle cx="30" cy="12" r="1.5" fill="#fff"/>`,
+      // 8 Волшебник
+      a => `<polygon points="20,-2 31,18 9,18" fill="${a}"/><ellipse cx="20" cy="18" rx="15" ry="3.5" fill="${a}"/><circle cx="20" cy="25" r="9" fill="#f1cfa8"/><path d="M11 27Q20 42 29 27Q20 33 11 27Z" fill="#f4f4f4"/><circle cx="16.5" cy="24" r="1.3" fill="#222"/><circle cx="23.5" cy="24" r="1.3" fill="#222"/><circle cx="20" cy="9" r="1.6" fill="#fff"/>`,
+      // 9 Дракончик
+      a => `<polygon points="9,14 4,2 15,9" fill="${a}"/><polygon points="31,14 36,2 25,9" fill="${a}"/><path d="M4 24Q4 8 20 8Q36 8 36 24Q36 38 20 38Q4 38 4 24Z" fill="#4caf50"/><ellipse cx="20" cy="30" rx="10" ry="7" fill="#8bd47a"/><circle cx="12" cy="20" r="3" fill="#fff"/><circle cx="28" cy="20" r="3" fill="#fff"/><circle cx="12.5" cy="20.5" r="1.4" fill="#222"/><circle cx="27.5" cy="20.5" r="1.4" fill="#222"/><circle cx="16" cy="29" r="1.2" fill="#2e6b30"/><circle cx="24" cy="29" r="1.2" fill="#2e6b30"/>`,
+      // 10 Пришелец
+      a => `<line x1="12" y1="10" x2="8" y2="2" stroke="#6bd46b" stroke-width="2"/><line x1="28" y1="10" x2="32" y2="2" stroke="#6bd46b" stroke-width="2"/><circle cx="8" cy="2" r="2.4" fill="${a}"/><circle cx="32" cy="2" r="2.4" fill="${a}"/><path d="M3 20Q3 7 20 7Q37 7 37 20Q37 38 20 39Q3 38 3 20Z" fill="#7fe07f"/><ellipse cx="12" cy="21" rx="5.5" ry="7" fill="#1a1a1a" transform="rotate(-18 12 21)"/><ellipse cx="28" cy="21" rx="5.5" ry="7" fill="#1a1a1a" transform="rotate(18 28 21)"/><path d="M16 32Q20 35 24 32" fill="none" stroke="#2f7a2f" stroke-width="1.4"/>`,
+      // 11 Панда
+      a => `<circle cx="8" cy="9" r="6" fill="#222"/><circle cx="32" cy="9" r="6" fill="#222"/><circle cx="20" cy="23" r="15" fill="#fff"/><ellipse cx="13" cy="21" rx="4" ry="5" fill="#222" transform="rotate(20 13 21)"/><ellipse cx="27" cy="21" rx="4" ry="5" fill="#222" transform="rotate(-20 27 21)"/><circle cx="13" cy="21" r="1.3" fill="#fff"/><circle cx="27" cy="21" r="1.3" fill="#fff"/><ellipse cx="20" cy="28" rx="2.6" ry="1.9" fill="#222"/><rect x="9" y="35" width="22" height="4" rx="2" fill="${a}"/>`,
+      // 12 Пингвин
+      a => `<ellipse cx="20" cy="22" rx="15" ry="17" fill="#2b2f3a"/><ellipse cx="20" cy="27" rx="10" ry="11" fill="#fff"/><circle cx="14" cy="17" r="3" fill="#fff"/><circle cx="26" cy="17" r="3" fill="#fff"/><circle cx="14" cy="17.5" r="1.4" fill="#222"/><circle cx="26" cy="17.5" r="1.4" fill="#222"/><polygon points="16,21 24,21 20,26" fill="#ff9a1f"/><path d="M6 32Q20 38 34 32L34 36Q20 42 6 36Z" fill="${a}"/>`,
+      // 13 Чертёнок
+      a => `<path d="M8 16Q4 4 12 2Q12 10 15 13Z" fill="#7a0f0f"/><path d="M32 16Q36 4 28 2Q28 10 25 13Z" fill="#7a0f0f"/><circle cx="20" cy="23" r="15" fill="#e5383b"/><path d="M10 19L17 22M30 19L23 22" stroke="#222" stroke-width="2" fill="none"/><circle cx="14" cy="23" r="1.8" fill="#ffe14a"/><circle cx="26" cy="23" r="1.8" fill="#ffe14a"/><path d="M11 30Q20 38 29 30Q20 33 11 30Z" fill="#222"/><polygon points="15,31 17,31 16,33.5" fill="#fff"/><polygon points="23,31 25,31 24,33.5" fill="#fff"/><circle cx="20" cy="12" r="2" fill="${a}"/>`,
+      // 14 Ниндзя
+      a => `<circle cx="20" cy="22" r="15" fill="#20232e"/><rect x="6" y="16" width="28" height="11" rx="5" fill="#f1cfa8"/><circle cx="14" cy="21.5" r="2" fill="#222"/><circle cx="26" cy="21.5" r="2" fill="#222"/><rect x="4" y="11" width="32" height="5" rx="2.5" fill="${a}"/><path d="M34 13Q40 11 39 19" fill="none" stroke="${a}" stroke-width="3"/>`,
+      // 15 Король
+      a => `<circle cx="20" cy="24" r="12" fill="#f1cfa8"/><path d="M9 27Q9 38 20 39Q31 38 31 27Q20 33 9 27Z" fill="#d8d8d8"/><circle cx="15" cy="23" r="1.6" fill="#222"/><circle cx="25" cy="23" r="1.6" fill="#222"/><polygon points="10,14 10,3 15,8 20,1 25,8 30,3 30,14" fill="${a}"/>`,
+      // 16 Космонавт
+      a => `<circle cx="20" cy="22" r="16" fill="#eef1f8"/><rect x="8" y="12" width="24" height="17" rx="8" fill="#1b2438"/><ellipse cx="15" cy="17" rx="4" ry="2.4" fill="#fff" opacity=".35"/><circle cx="20" cy="22" r="16" fill="none" stroke="${a}" stroke-width="2"/><rect x="17" y="35" width="6" height="4" rx="1" fill="#aab3c5"/>`,
+      // 17 Снеговик
+      a => `<circle cx="20" cy="30" r="10" fill="#fff"/><circle cx="20" cy="17" r="10" fill="#fff"/><circle cx="16.5" cy="15" r="1.5" fill="#222"/><circle cx="23.5" cy="15" r="1.5" fill="#222"/><polygon points="20,18 27,20 20,21" fill="#ff8a1f"/><rect x="9" y="8" width="22" height="3" rx="1.5" fill="#222"/><rect x="13" y="-2" width="14" height="11" rx="2" fill="${a}"/><circle cx="20" cy="30" r="1.4" fill="#222"/><circle cx="20" cy="34" r="1.4" fill="#222"/>`,
+      // 18 Вампир
+      a => `<circle cx="20" cy="23" r="14" fill="#e9e4ee"/><path d="M6 20Q6 4 20 4Q34 4 34 20Q27 12 20 15Q13 12 6 20Z" fill="#161820"/><circle cx="14" cy="23" r="1.8" fill="#c1121f"/><circle cx="26" cy="23" r="1.8" fill="#c1121f"/><path d="M14 30Q20 34 26 30" fill="none" stroke="#333" stroke-width="1.3"/><polygon points="16,31 18,31 17,35" fill="#fff"/><polygon points="22,31 24,31 23,35" fill="#fff"/><path d="M3 40L8 33L20 38L32 33L37 40Z" fill="${a}"/>`,
+      // 19 Тёмный монстр с языком
+      a => `<path d="M5 22Q5 4 20 4Q35 4 35 22Q35 38 20 39Q5 38 5 22Z" fill="#14141c"/><path d="M8 17Q11 9 17 15Q14 21 8 17Z" fill="#fff"/><path d="M32 17Q29 9 23 15Q26 21 32 17Z" fill="#fff"/><path d="M8 27Q20 40 32 27Q20 33 8 27Z" fill="#fff"/><path d="M17 31Q20 41 23 31Z" fill="${a}"/>`
+    ];
+    // Сундуки и ёмкости (6 стилей), рамка 60×44
+    function chestCols(col) {
+      return { dark: mixHex(col, '#000000', 0.55), mid: mixHex(col, '#000000', 0.25), light: mixHex(col, '#ffffff', 0.35) };
+    }
+    const CHEST_STYLES = [
+      // 0 Деревянный сундук
+      (col, acc) => { const k = chestCols(col); return `
+        <ellipse cx="30" cy="12" rx="22" ry="9" fill="${acc}" opacity=".5"/>
+        <ellipse cx="30" cy="43" rx="27" ry="3" fill="#000" opacity=".4"/>
+        <rect x="4" y="22" width="52" height="20" rx="3" fill="${k.mid}" stroke="${k.dark}" stroke-width="1.5"/>
+        <path d="M4 22Q4 7 30 7Q56 7 56 22Z" fill="${col}" stroke="${k.dark}" stroke-width="1.5"/>
+        <rect x="4" y="21" width="52" height="4" fill="${acc}"/>
+        <path d="M18 9V42M42 9V42" stroke="${k.dark}" stroke-width="2" opacity=".55" fill="none"/>
+        <rect x="26" y="20" width="8" height="11" rx="2" fill="${acc}" stroke="${k.dark}"/>
+        <circle cx="30" cy="26" r="1.6" fill="${k.dark}"/>`; },
+      // 1 Ящик
+      (col, acc) => { const k = chestCols(col); return `
+        <ellipse cx="30" cy="43" rx="27" ry="3" fill="#000" opacity=".4"/>
+        <rect x="6" y="10" width="48" height="32" rx="3" fill="${k.mid}" stroke="${k.dark}" stroke-width="1.5"/>
+        <path d="M6 10L54 42M54 10L6 42" stroke="${k.dark}" stroke-width="2.5" opacity=".6" fill="none"/>
+        <rect x="6" y="10" width="48" height="6" fill="${col}" stroke="${k.dark}"/>
+        <rect x="6" y="36" width="48" height="6" fill="${col}" stroke="${k.dark}"/>
+        <rect x="21" y="20" width="18" height="10" rx="2" fill="${acc}" stroke="${k.dark}"/>
+        <path d="M24 25H36" stroke="${k.dark}" stroke-width="1.6" fill="none"/>`; },
+      // 2 Котёл
+      (col, acc) => { const k = chestCols(col); return `
+        <ellipse cx="30" cy="43" rx="24" ry="3" fill="#000" opacity=".4"/>
+        <path d="M14 38L10 44M46 38L50 44" stroke="${k.dark}" stroke-width="4" fill="none"/>
+        <path d="M6 14Q4 42 30 42Q56 42 54 14Z" fill="${k.dark}" stroke="${k.mid}" stroke-width="1.5"/>
+        <path d="M10 22Q30 30 50 22" fill="none" stroke="${col}" stroke-width="3" opacity=".7"/>
+        <ellipse cx="30" cy="14" rx="24" ry="6" fill="${col}" stroke="${k.dark}" stroke-width="1.5"/>
+        <ellipse cx="30" cy="14" rx="19" ry="4" fill="${acc}"/>
+        <circle cx="22" cy="8" r="3" fill="${acc}" opacity=".85"/><circle cx="36" cy="5" r="4" fill="${acc}" opacity=".85"/><circle cx="43" cy="10" r="2" fill="${acc}" opacity=".85"/>`; },
+      // 3 Стеклянный куб
+      (col, acc) => { const k = chestCols(col); return `
+        <ellipse cx="30" cy="43" rx="26" ry="3" fill="#000" opacity=".4"/>
+        <polygon points="6,16 30,26 30,43 6,33" fill="${k.mid}" fill-opacity=".85" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="54,16 30,26 30,43 54,33" fill="${k.dark}" fill-opacity=".9" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="30,6 54,16 30,26 6,16" fill="${k.light}" fill-opacity=".75" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="30,11 41,16 30,21 19,16" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.2"/>
+        <polygon points="30,29 34,34 30,39 26,34" fill="${acc}"/>`; },
+      // 4 Чемодан
+      (col, acc) => { const k = chestCols(col); return `
+        <ellipse cx="30" cy="43" rx="27" ry="3" fill="#000" opacity=".4"/>
+        <path d="M22 11V7Q22 4 25 4H35Q38 4 38 7V11" fill="none" stroke="${k.dark}" stroke-width="3"/>
+        <rect x="4" y="10" width="52" height="32" rx="5" fill="${col}" stroke="${k.dark}" stroke-width="1.5"/>
+        <rect x="4" y="23" width="52" height="3" fill="${k.dark}" opacity=".6"/>
+        <rect x="11" y="19" width="6" height="10" rx="1.5" fill="${acc}"/>
+        <rect x="43" y="19" width="6" height="10" rx="1.5" fill="${acc}"/>
+        <rect x="25" y="20" width="10" height="8" rx="2" fill="${acc}" stroke="${k.dark}"/>`; },
+      // 5 Подарочная коробка
+      (col, acc) => { const k = chestCols(col); return `
+        <ellipse cx="30" cy="43" rx="27" ry="3" fill="#000" opacity=".4"/>
+        <rect x="6" y="19" width="48" height="23" rx="3" fill="${col}" stroke="${k.dark}" stroke-width="1.5"/>
+        <rect x="3" y="12" width="54" height="9" rx="3" fill="${k.light}" stroke="${k.dark}" stroke-width="1.5"/>
+        <rect x="26" y="12" width="8" height="30" fill="${acc}"/>
+        <path d="M30 12Q18 -2 14 8Q16 14 30 12Q44 14 46 8Q42 -2 30 12Z" fill="${acc}" stroke="${k.dark}" stroke-width="1.2"/>`; }
+    ];
+    // Подарок «выглядывает» из кейса: вложенный svg с полной картинкой NFT
+    function nestGift(g, pfx, slot) {
+      const s = renderGiftSvg(g, pfx);
+      return s.replace('<svg viewBox', `<svg x="${slot[0]}" y="${slot[1]}" width="${slot[2]}" height="${slot[2]}" viewBox`);
+    }
+    // Картинка кейса: тёмная карточка + талисман + сундук + подарки + искры
+    const caseSvgCache = {};
     function renderCaseSvg(c) {
-      const col = c.color;
-      const top = mixHex(col, '#ffffff', 0.45);
-      const left = mixHex(col, '#000000', 0.38);
-      const right = mixHex(col, '#000000', 0.62);
-      const pts = [[16, 18], [86, 14], [92, 54], [8, 56], [50, 6]];
-      const n = Math.min(5, 1 + Math.floor(c.idx / 2));
-      let spark = '';
-      for (let i = 0; i < n; i++) {
-        const x = pts[i][0], y = pts[i][1];
-        spark += `<path d="M${x} ${y - 4}Q${x} ${y} ${x + 4} ${y}Q${x} ${y} ${x} ${y + 4}Q${x} ${y} ${x - 4} ${y}Q${x} ${y} ${x} ${y - 4}Z" fill="#ffffff" opacity="0.85"/>`;
-      }
-      const st = `stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linejoin="round"`;
-      return `
+      if (caseSvgCache[c.id]) return caseSvgCache[c.id];
+      const col = c.color, acc = c.accent, gid = 'cs_' + c.id;
+      const best = c.drops.slice().sort((a, b) => b.g.price - a.g.price).slice(0, 3).map(o => o.g);
+      const slots = [[54, 4, 30], [72, 26, 24], [46, 32, 22]];
+      const gifts = best.map((g, i) => nestGift(g, 'cs', slots[i])).join('');
+      const sp = [[10, 10], [90, 14], [84, 52], [40, 8], [12, 54]];
+      const nSp = 2 + (c.idx % 4);
+      let sparks = '';
+      for (let i = 0; i < nSp; i++) sparks += star4(sp[i][0], sp[i][1], i % 2 ? 3 : 4, acc, 0.9);
+      const svg = `
         <svg viewBox="0 0 100 100">
-          <ellipse cx="50" cy="93" rx="30" ry="5" fill="${col}" opacity="0.35"/>
-          <polygon points="12,32 50,50 50,90 12,72" fill="${left}" ${st}/>
-          <polygon points="88,32 50,50 50,90 88,72" fill="${right}" ${st}/>
-          <polygon points="50,14 88,32 50,50 12,32" fill="${top}" ${st}/>
-          <polygon points="50,22 72,32 50,42 28,32" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.4" stroke-linejoin="round"/>
-          <path d="M12 52L50 70L88 52" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
-          <polygon points="50,58 55,66 50,74 45,66" fill="#ffffff" opacity="0.92"/>
-          ${spark}
-        </svg>
-      `;
+          <defs>
+            <radialGradient id="${gid}" cx="50%" cy="38%" r="75%">
+              <stop offset="0" stop-color="${mixHex(col, '#000000', 0.55)}"/>
+              <stop offset="1" stop-color="${mixHex(col, '#000000', 0.92)}"/>
+            </radialGradient>
+          </defs>
+          <rect x="1" y="1" width="98" height="98" rx="14" fill="url(#${gid})" stroke="${col}" stroke-opacity=".55" stroke-width="1.5"/>
+          <circle cx="60" cy="40" r="36" fill="${col}" opacity=".22"/>
+          <ellipse cx="50" cy="93" rx="38" ry="5" fill="#000" opacity=".45"/>
+          ${gifts}
+          <g transform="translate(2 14) scale(1.15)">${MOTIFS[c.motif](acc)}</g>
+          <g transform="translate(22 52)">${CHEST_STYLES[c.chest](col, acc)}</g>
+          ${sparks}
+        </svg>`;
+      return (caseSvgCache[c.id] = svg);
     }
-
+    // Мини-стикер с моделью подарка (для пака)
+    function miniModel(g, x, y, s, rot) {
+      const M = MODELS[g.mi], B = BACKDROPS[g.bi];
+      let c = M.c, a = M.a;
+      if (g.mono) { c = mixHex(B.c, '#ffffff', 0.22); a = mixHex(B.c, '#ffffff', 0.45); }
+      const d = mixHex(c, '#000000', 0.5);
+      const w = g.mono ? mixHex(c, '#ffffff', 0.7) : '#ffffff';
+      return `<g transform="translate(${x} ${y}) rotate(${rot || 0} ${s / 2} ${s / 2}) scale(${s / 100})">
+        <circle cx="50" cy="50" r="49" fill="#ffffff"/>
+        <circle cx="50" cy="50" r="44" fill="${B.c}"/>
+        <g transform="translate(11 11) scale(.78)"><g stroke="${d}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">${M.draw(c, a, d, w)}</g></g>
+      </g>`;
+    }
+    function starPoints(cx, cy, R, r) {
+      let pts = [];
+      for (let i = 0; i < 10; i++) {
+        const ang = -Math.PI / 2 + i * Math.PI / 5;
+        const rad = i % 2 ? r : R;
+        pts.push((cx + rad * Math.cos(ang)).toFixed(1) + ',' + (cy + rad * Math.sin(ang)).toFixed(1));
+      }
+      return pts.join(' ');
+    }
+    // Картинка стикер-пака: фольгированный пакет, стикеры выглядывают сверху
+    const packSvgCache = {};
+    function renderPackSvg(p) {
+      if (packSvgCache[p.id]) return packSvgCache[p.id];
+      const col = p.color, acc = p.accent, gid = 'pk_' + p.id;
+      const dark = mixHex(col, '#000000', 0.5), light = mixHex(col, '#ffffff', 0.4);
+      const best = p.drops.slice().sort((a, b) => b.g.price - a.g.price).slice(0, 3).map(o => o.g);
+      const stk = miniModel(best[0], 18, 6, 28, -12) + miniModel(best[1], 37, 2, 30, 4) + miniModel(best[2], 56, 7, 27, 14);
+      let zig1 = 'M24 28', zig2 = 'M24 90';
+      for (let i = 1; i <= 13; i++) {
+        zig1 += ` L${24 + 4 * i} ${i % 2 ? 24 : 28}`;
+        zig2 += ` L${24 + 4 * i} ${i % 2 ? 94 : 90}`;
+      }
+      zig1 += ' L76 36 L24 36Z';
+      zig2 += ' L76 82 L24 82Z';
+      const nStars = 1 + Math.floor(p.idx / 3);
+      let stars = '';
+      const startX = 50 - (nStars - 1) * 5;
+      for (let i = 0; i < nStars; i++) {
+        stars += `<polygon points="${starPoints(startX + i * 10, 76, 4, 1.8)}" fill="${acc}"/>`;
+      }
+      const svg = `
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <radialGradient id="${gid}_bg" cx="50%" cy="38%" r="75%">
+              <stop offset="0" stop-color="${mixHex(col, '#000000', 0.55)}"/>
+              <stop offset="1" stop-color="${mixHex(col, '#000000', 0.92)}"/>
+            </radialGradient>
+            <linearGradient id="${gid}_f" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="${light}"/>
+              <stop offset="0.45" stop-color="${col}"/>
+              <stop offset="1" stop-color="${dark}"/>
+            </linearGradient>
+          </defs>
+          <rect x="1" y="1" width="98" height="98" rx="14" fill="url(#${gid}_bg)" stroke="${col}" stroke-opacity=".55" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="38" fill="${col}" opacity=".2"/>
+          ${stk}
+          <g transform="rotate(-4 50 58)">
+            <rect x="24" y="30" width="52" height="56" fill="url(#${gid}_f)"/>
+            <path d="${zig1}" fill="${dark}"/>
+            <path d="${zig2}" fill="${dark}"/>
+            <polygon points="${starPoints(50, 56, 15, 6.5)}" fill="${acc}" stroke="${dark}" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M30 40Q34 56 30 74" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.4"/>
+            ${stars}
+          </g>
+          ${star4(10, 12, 4, acc, 0.9)}${star4(90, 60, 3.5, acc, 0.9)}${star4(12, 70, 3, acc, 0.8)}
+        </svg>`;
+      return (packSvgCache[p.id] = svg);
+    }
+    // Рубашка закрытого стикера
+    function stickerBackSvg(p) {
+      const col = p.color, acc = p.accent, gid = 'sb_' + p.id;
+      return `
+        <svg viewBox="0 0 90 120">
+          <defs>
+            <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="${mixHex(col, '#000000', 0.45)}"/>
+              <stop offset="1" stop-color="${mixHex(col, '#000000', 0.88)}"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="87" height="117" rx="13" fill="url(#${gid})" stroke="${col}" stroke-width="2"/>
+          <rect x="7" y="7" width="76" height="106" rx="9" fill="none" stroke="${acc}" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <circle cx="45" cy="60" r="28" fill="${col}" opacity=".22"/>
+          ${star4(18, 20, 5, acc, 0.85)}${star4(72, 24, 4, acc, 0.85)}${star4(20, 98, 4, acc, 0.7)}${star4(70, 96, 5, acc, 0.85)}
+          <text x="45" y="76" text-anchor="middle" font-size="48" font-weight="900" font-family="sans-serif" fill="${acc}">?</text>
+        </svg>`;
+    }
     // Игровое состояние
     let playerBalance = 100;
     let inventory = [];
     let nextUid = 1;
-
     let selectedMyGift = null;
     let selectedTargetGift = null;
-
     let currentChance = 50.0;
     let displayedChance = 50.0;
     let animFrameId = null;
-
     let currentNeedleRotation = 0;
     let isSpinning = false;
     let currentTab = 'inventory';
     let renderedCount = 30;
-
     let streakActive = false;
     let streakSavedGift = null;
-
     // Состояние кейсов
     let caseBusy = false;        // идёт открытие кейса
     let hiddenNftValue = 0;      // выпавшее, но ещё не показанное (чтобы не спойлерить индикатор «В NFT»)
@@ -1708,15 +2013,16 @@
     let lastDrops = [];
     const STRIP_N = 40;          // плиток в ленте
     const STRIP_WIN = 34;        // индекс выигрышной плитки
-
+    // Состояние стикер-паков
+    let currentPack = null;
+    let stk = null;              // {won, others, picked, order, phase}
+    let stkBusy = false;
     // СЕКРЕТНАЯ КОМБИНАЦИЯ: 75 -> 30 -> 20 -> 50 -> 10 => +15 000 000 ₽
     const CHEAT_SEQUENCE = [75, 30, 20, 50, 10];
     let cheatProgressIndex = 0;
-
     // ===================== СОХРАНЕНИЕ =====================
     const SAVE_KEY = 'nft_upgrader_save_v2';
     const OLD_SAVE_KEY = 'nft_upgrader_save_v1';
-
     // Компактная упаковка предмета (в облаке Telegram лимит 4096 символов)
     function packItem(it) {
       if (!it) return null;
@@ -1731,14 +2037,12 @@
       if (typeof it.mi === 'number') return it; // особый предмет (стрик выше максимума)
       return null;
     }
-
     // invOverride / streakGiftOverride — для фиксации результата ДО анимации (защита от F5)
     function saveProgress(invOverride, streakGiftOverride) {
       const inv = invOverride || inventory;
       const sg = (streakGiftOverride !== undefined)
         ? streakGiftOverride
         : ((streakActive && streakSavedGift) ? streakSavedGift : null);
-
       const data = JSON.stringify({
         playerBalance,
         inventory: inv.map(packItem),
@@ -1746,10 +2050,8 @@
         nextUid,
         ts: Date.now()
       });
-
       // 1) синхронно в localStorage — мгновенно, переживает F5
       try { localStorage.setItem(SAVE_KEY, data); } catch (e) {}
-
       // 2) в облако Telegram
       try {
         if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.CloudStorage) {
@@ -1757,14 +2059,12 @@
         }
       } catch (e) {}
     }
-
     async function readSave(key) {
       let local = null;
       try {
         const raw = localStorage.getItem(key);
         if (raw) local = JSON.parse(raw);
       } catch (e) {}
-
       const cloud = await new Promise((resolve) => {
         let done = false;
         const finish = (v) => { if (!done) { done = true; resolve(v); } };
@@ -1782,12 +2082,10 @@
           }
         } catch (e) { finish(null); }
       });
-
       // берём более свежее сохранение
       if (local && cloud) return ((local.ts || 0) >= (cloud.ts || 0)) ? local : cloud;
       return local || cloud || null;
     }
-
     // Цена предмета из старого каталога (по id вида g_123)
     function legacyPrice(id) {
       const n = parseInt(String(id).replace('g_', ''), 10);
@@ -1800,7 +2098,6 @@
       if (n <= 1001) return n === 1001 ? 1e7 : 1000000 + (n - 850) * 59600;
       return Math.pow(10, 7 + (n - 1001) / 10);
     }
-
     // Перенос старого сохранения: предмет заменяется ближайшим по цене новым NFT
     function migrateOldSave(old) {
       const conv = (it) => {
@@ -1816,7 +2113,6 @@
         ts: Date.now()
       };
     }
-
     async function loadProgress() {
       const cur = await readSave(SAVE_KEY);
       if (cur) return cur;
@@ -1824,28 +2120,23 @@
       if (old && typeof old.playerBalance === 'number') return migrateOldSave(old);
       return null;
     }
-
     window.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('tabBtnCases').innerText = `Кейсы (${CASES.length})`;
-
+      document.getElementById('tabBtnStickers').innerText = `Стикеры (${PACKS.length})`;
       if (window.Telegram && window.Telegram.WebApp) {
         window.Telegram.WebApp.expand();
         window.Telegram.WebApp.ready();
-
         const user = window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
         if (user && user.first_name) {
           document.getElementById('userNameLabel').innerText = user.first_name;
         }
       }
-
       const saved = await loadProgress();
       let resumeStreakGift = null;
-
       if (saved && typeof saved.playerBalance === 'number') {
         playerBalance = saved.playerBalance;
         inventory = Array.isArray(saved.inventory) ? saved.inventory.map(unpackItem).filter(Boolean) : [];
         resumeStreakGift = saved.streakGift ? unpackItem(saved.streakGift) : null;
-
         let maxUid = 0;
         inventory.forEach(i => { if (i.uid > maxUid) maxUid = i.uid; });
         if (resumeStreakGift && resumeStreakGift.uid > maxUid) maxUid = resumeStreakGift.uid;
@@ -1855,7 +2146,6 @@
         inventory = [{ ...nearestGift(30), uid: nextUid++ }];
       }
       saveProgress();
-
       if (resumeStreakGift) {
         // Страница обновлена посреди авто-стрика — стрик продолжается, обойти его нельзя
         streakActive = true;
@@ -1878,19 +2168,16 @@
           smoothTransitionChance(50.0);
         }
       }
-
       updateUI();
       renderCurrentCatalog();
-
       if (resumeStreakGift) {
         setTimeout(() => {
           if (streakActive && !isSpinning) startUpgrade();
         }, 1600);
       }
     });
-
     function resetBalanceTo100() {
-      if (isSpinning || streakActive || caseBusy) return;
+      if (isSpinning || streakActive || caseBusy || stkBusy) return;
       if (playerBalance < 100 && inventory.length === 0) {
         playerBalance = 100;
         saveProgress();
@@ -1898,30 +2185,27 @@
         renderCurrentCatalog();
       }
     }
-
     function switchTab(tab) {
-      if (caseBusy) return;
+      if (caseBusy || stkBusy) return;
       currentTab = tab;
       renderedCount = 30;
       document.getElementById('tabBtnInv').classList.toggle('active', tab === 'inventory');
       document.getElementById('tabBtnCases').classList.toggle('active', tab === 'cases');
+      document.getElementById('tabBtnStickers').classList.toggle('active', tab === 'stickers');
       document.getElementById('tabBtnTarget').classList.toggle('active', tab === 'target');
-
       document.getElementById('priceFilterBox').style.display = (tab === 'target') ? 'flex' : 'none';
       renderCurrentCatalog();
     }
-
     function handleFilterInput() {
       renderedCount = 30;
       renderCurrentCatalog();
     }
-
     function renderCurrentCatalog() {
       if (currentTab === 'inventory') renderInventory();
       else if (currentTab === 'cases') renderCases();
+      else if (currentTab === 'stickers') renderStickerList();
       else if (currentTab === 'target') renderTargetCatalog();
     }
-
     // Если выбранного подарка больше нет в инвентаре — выбираем другой
     function ensureSelection() {
       if (selectedMyGift && inventory.some(i => i.uid === selectedMyGift.uid)) return;
@@ -1934,18 +2218,15 @@
         selectedTargetGift = null;
       }
     }
-
     // 1. ИНВЕНТАРЬ
     function renderInventory() {
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
       document.getElementById('invCount').innerText = inventory.length;
-
       if (inventory.length === 0) {
-        grid.innerHTML = `<div class="empty-state">Инвентарь пуст. Открой кейс во вкладке «Кейсы»!</div>`;
+        grid.innerHTML = `<div class="empty-state">Инвентарь пуст. Открой кейс во вкладке «Кейсы» или пак во вкладке «Стикеры»!</div>`;
         return;
       }
-
       inventory.forEach(item => {
         const isSel = selectedMyGift && selectedMyGift.uid === item.uid;
         const card = document.createElement('div');
@@ -1962,40 +2243,33 @@
         grid.appendChild(card);
       });
     }
-
     function sellGift(uid, event) {
       event.stopPropagation();
-      if (isSpinning || caseBusy) return;
-
+      if (isSpinning || caseBusy || stkBusy) return;
       const item = inventory.find(i => i.uid === uid);
       if (!item) return;
-
       playerBalance += item.price;
       inventory = inventory.filter(i => i.uid !== uid);
-
       if (selectedMyGift && selectedMyGift.uid === uid) {
         selectedMyGift = inventory.length > 0 ? inventory[0] : null;
         if (selectedMyGift) autoPickTargetForChance(50);
         else selectedTargetGift = null;
       }
-
       saveProgress();
       updateUI();
       renderCurrentCatalog();
     }
-
     // 2. КЕЙСЫ (список)
     function renderCases() {
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
       const locked = streakActive || isSpinning;
-
       CASES.forEach(c => {
         const card = document.createElement('div');
         card.className = 'gift-card';
         card.onclick = () => openCaseModal(c.id);
         card.innerHTML = `
-          <div class="gift-card-icon">${renderCaseSvg(c)}</div>
+          <div class="gift-card-icon big">${renderCaseSvg(c)}</div>
           <div class="gift-card-name">${c.name}</div>
           <div class="gift-card-price">${formatRub(c.price)} ₽</div>
           <div class="case-card-sub">${c.drops.length} NFT · до ×${fmtMult(c.maxMult)}</div>
@@ -2006,20 +2280,17 @@
         grid.appendChild(card);
       });
     }
-
     function fmtMult(x) {
       if (x >= 100) return Math.round(x).toString();
       if (x >= 10) return (Math.round(x * 10) / 10).toString();
       return (Math.round(x * 100) / 100).toString();
     }
-
     function fmtChance(pct) {
       if (pct >= 10) return pct.toFixed(1) + '%';
       if (pct >= 1) return pct.toFixed(2) + '%';
       if (pct >= 0.01) return pct.toFixed(3) + '%';
       return '<0.01%';
     }
-
     function haptic(kind) {
       try {
         const h = window.Telegram.WebApp.HapticFeedback;
@@ -2027,31 +2298,26 @@
         else h.impactOccurred(kind || 'light');
       } catch (e) {}
     }
-
     // ===================== МОДАЛЬНОЕ ОКНО КЕЙСА =====================
     function openCaseModal(id) {
-      if (caseBusy || isSpinning || streakActive) return;
+      if (caseBusy || stkBusy || isSpinning || streakActive) return;
       const c = CASES.find(x => x.id === id);
       if (!c) return;
       currentCase = c;
       lastDrops = [];
-
       const modal = document.getElementById('caseModal');
       modal.classList.add('open');
       modal.scrollTop = 0;
       document.body.style.overflow = 'hidden';
-
       document.getElementById('caseModalTitle').innerText = `${c.name} · ${formatRub(c.price)} ₽`;
       document.getElementById('caseModalIcon').innerHTML = renderCaseSvg(c);
       document.getElementById('caseContentsTitle').innerText = `Содержимое кейса · ${c.drops.length} NFT`;
-
       renderCaseContents(c);
       syncCaseOptionButtons();
       hideCaseResults();
       buildStrips(null);
       refreshCaseControls();
     }
-
     function closeCaseModal() {
       if (caseBusy) return;
       document.getElementById('caseModal').classList.remove('open');
@@ -2064,7 +2330,6 @@
       updateUI();
       renderCurrentCatalog();
     }
-
     function renderCaseContents(c) {
       const list = [...c.drops].sort((a, b) => b.g.price - a.g.price);
       document.getElementById('caseContents').innerHTML = list.map(o => `
@@ -2075,7 +2340,6 @@
         </div>
       `).join('');
     }
-
     function syncCaseOptionButtons() {
       document.querySelectorAll('#caseQtyRow .btn-opt').forEach(b => {
         b.classList.toggle('active', parseInt(b.getAttribute('data-q'), 10) === caseQty);
@@ -2088,7 +2352,6 @@
       mn.disabled = caseBusy;
       mf.disabled = caseBusy;
     }
-
     function setCaseQty(n) {
       if (caseBusy || !currentCase) return;
       caseQty = n;
@@ -2098,47 +2361,39 @@
       buildStrips(null);
       refreshCaseControls();
     }
-
     function setCaseMode(fast) {
       if (caseBusy) return;
       caseFast = fast;
       syncCaseOptionButtons();
     }
-
     function refreshCaseControls() {
       if (!currentCase) return;
       const c = currentCase;
       const total = c.price * caseQty;
       const afford = playerBalance >= total;
-
       document.getElementById('caseModalSub').innerHTML =
         `Шанс окупиться: ${fmtChance(c.profitChance * 100)} · Макс. ×${fmtMult(c.maxMult)}<br>` +
         `Баланс: ${formatRub(playerBalance)} ₽`;
-
       const btn = document.getElementById('caseOpenBtn');
       btn.disabled = caseBusy || !afford;
       if (caseBusy) btn.innerText = 'Открываем...';
       else if (afford) btn.innerText = `Открыть ×${caseQty} · ${formatRub(total)} ₽`;
       else btn.innerText = `Не хватает ${formatRub(total - playerBalance)} ₽`;
-
       document.getElementById('caseCloseBtn').disabled = caseBusy;
       syncCaseOptionButtons();
     }
-
     // Строит ленты рулетки. drops == null — спокойное состояние без вращения
     function buildStrips(drops) {
       const wrap = document.getElementById('caseStrips');
       wrap.innerHTML = '';
       const tile = caseQty === 1 ? 104 : 78;
       wrap.style.setProperty('--tile', tile + 'px');
-
       const strips = [];
       for (let s = 0; s < caseQty; s++) {
         const strip = document.createElement('div');
         strip.className = 'case-strip';
         const track = document.createElement('div');
         track.className = 'strip-track';
-
         let html = '';
         for (let i = 0; i < STRIP_N; i++) {
           const g = (drops && i === STRIP_WIN)
@@ -2152,7 +2407,6 @@
         wrap.appendChild(strip);
         strips.push({ strip, track });
       }
-
       if (!drops) {
         strips.forEach(o => {
           const idx = 4 + Math.floor(Math.random() * 20);
@@ -2162,17 +2416,15 @@
       }
       return strips;
     }
-
     // ОТКРЫТИЕ КЕЙСОВ
     // Результат определяется, списывается и сохраняется СРАЗУ при нажатии (защита от F5),
     // анимация только показывает уже зафиксированный итог.
     function startOpenCase() {
-      if (caseBusy || isSpinning || streakActive || !currentCase) return;
+      if (caseBusy || stkBusy || isSpinning || streakActive || !currentCase) return;
       const c = currentCase;
       const qty = caseQty;
       const total = c.price * qty;
       if (playerBalance < total) return;
-
       const drops = [];
       let sum = 0;
       for (let i = 0; i < qty; i++) {
@@ -2180,23 +2432,19 @@
         drops.push(d);
         sum += d.price;
       }
-
       playerBalance -= total;
       inventory.push(...drops);
       hiddenNftValue = sum;      // индикатор «В NFT» обновится после показа результата
       caseBusy = true;
       saveProgress();            // фиксируем результат ДО анимации
-
       hideCaseResults();
       lastDrops = [];
       updateUI();
-
       const strips = buildStrips(drops);
       const fast = caseFast;
       const ease = fast ? 'cubic-bezier(0.15, 0.7, 0.15, 1)' : 'cubic-bezier(0.08, 0.62, 0.12, 1)';
       const durOf = (i) => fast ? 1300 + i * 100 : 5200 + i * 350;
       const maxDur = durOf(qty - 1);
-
       requestAnimationFrame(() => requestAnimationFrame(() => {
         const tileW = strips[0].track.children[0].offsetWidth;
         strips.forEach((o, i) => {
@@ -2214,10 +2462,8 @@
           }, dur + 60);
         });
       }));
-
       setTimeout(() => finishOpenCase(drops, total, sum), maxDur + 450);
     }
-
     function finishOpenCase(drops, total, sum) {
       caseBusy = false;
       hiddenNftValue = 0;
@@ -2227,7 +2473,6 @@
       showCaseResults(drops, total, sum);
       haptic(sum >= total ? 'success' : 'warning');
     }
-
     function showCaseResults(drops, total, sum) {
       const diff = sum - total;
       const cls = diff > 0 ? 'plus' : (diff < 0 ? 'minus' : 'zero');
@@ -2253,13 +2498,11 @@
       el.classList.add('show');
       try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
     }
-
     function hideCaseResults() {
       const el = document.getElementById('caseResults');
       el.classList.remove('show');
       el.innerHTML = '';
     }
-
     function sellCaseDrops() {
       if (caseBusy || !lastDrops.length) return;
       let gain = 0;
@@ -2271,37 +2514,29 @@
         }
       });
       if (!uids.size) return;
-
       playerBalance += gain;
       inventory = inventory.filter(i => !uids.has(i.uid));
       lastDrops = [];
       ensureSelection();
       saveProgress();
       updateUI();
-
       const b = document.getElementById('resSellBtn');
       if (b) { b.disabled = true; b.innerText = `Продано за ${formatRub(gain)} ₽`; }
       const note = document.querySelector('#caseResults .res-note');
       if (note) note.innerText = 'Подарки проданы, ₽ зачислены на баланс';
     }
-
     // 3. ЖЕЛАЕМЫЙ NFT
     function renderTargetCatalog() {
       const grid = document.getElementById('catalogGrid');
       grid.innerHTML = '';
-
       const minVal = parseFloat(document.getElementById('filterPriceMin').value) || 0;
       const maxVal = parseFloat(document.getElementById('filterPriceMax').value) || Infinity;
-
       const filtered = ALL_GIFTS_DB.filter(s => s.price >= minVal && s.price <= maxVal);
-
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="empty-state">Подарков в этом диапазоне не найдено.</div>`;
         return;
       }
-
       const slice = filtered.slice(0, renderedCount);
-
       slice.forEach(item => {
         const isSel = selectedTargetGift && selectedTargetGift.id === item.id;
         const card = document.createElement('div');
@@ -2311,10 +2546,10 @@
           <div class="gift-card-icon">${renderGiftSvg(item)}</div>
           <div class="gift-card-name">${item.name}</div>
           <div class="gift-card-price">${formatRub(item.price)} ₽</div>
+          ${item.upOnly ? '<div class="up-tag">🔒 только апгрейд</div>' : ''}
         `;
         grid.appendChild(card);
       });
-
       if (filtered.length > renderedCount) {
         const btn = document.createElement('button');
         btn.className = 'load-more-btn';
@@ -2326,11 +2561,9 @@
         grid.appendChild(btn);
       }
     }
-
     function selectMyGift(gift) {
-      if (isSpinning || streakActive || caseBusy) return;
+      if (isSpinning || streakActive || caseBusy || stkBusy) return;
       selectedMyGift = gift;
-
       const activeBtn = document.querySelector('.btn-pct.active');
       if (activeBtn) {
         const pct = parseFloat(activeBtn.getAttribute('data-pct'));
@@ -2341,26 +2574,20 @@
       updateUI();
       renderCurrentCatalog();
     }
-
     function handlePresetClick(pct) {
       if (isSpinning || streakActive) return;
-
       document.querySelectorAll('.btn-pct').forEach(b => b.classList.remove('active'));
       const btn = document.querySelector(`.btn-pct[data-pct="${pct}"]`);
       if (btn) btn.classList.add('active');
-
       autoPickTargetForChance(pct);
       updateUI();
     }
-
     function autoPickTargetForChance(pct) {
       if (!selectedMyGift) return;
       currentChance = Math.min(pct, 80.0);
-
       const idealPrice = selectedMyGift.price / (currentChance / 100);
       let closest = null;
       let minDiff = Infinity;
-
       ALL_GIFTS_DB.forEach(s => {
         if (s.price > selectedMyGift.price) {
           const diff = Math.abs(s.price - idealPrice);
@@ -2370,25 +2597,20 @@
           }
         }
       });
-
       // Если дороже подарка нет (например, у тебя самый дорогой в базе) — цель не выбрана
       selectedTargetGift = closest;
       smoothTransitionChance(currentChance);
     }
-
     function selectTargetGiftManually(targetGift) {
       if (isSpinning || streakActive) return;
       selectedTargetGift = targetGift;
-
       document.querySelectorAll('.btn-pct').forEach(b => b.classList.remove('active'));
       calculateRealCustomChance();
       updateUI();
       renderCurrentCatalog();
     }
-
     function calculateRealCustomChance() {
       if (!selectedMyGift || !selectedTargetGift) return;
-
       if (selectedTargetGift.price <= selectedMyGift.price) {
         currentChance = 80.0;
       } else {
@@ -2399,10 +2621,8 @@
       }
       smoothTransitionChance(currentChance);
     }
-
     function smoothTransitionChance(target) {
       if (animFrameId) cancelAnimationFrame(animFrameId);
-
       function step() {
         const diff = target - displayedChance;
         if (Math.abs(diff) > 0.01) {
@@ -2419,7 +2639,6 @@
       }
       step();
     }
-
     function renderChanceNumbers(val) {
       let txt = '';
       if (val < 0.01) txt = val.toFixed(4) + '%';
@@ -2427,7 +2646,6 @@
       else txt = val.toFixed(2) + '%';
       document.getElementById('chanceDisplay').innerText = txt;
     }
-
     // Сколько ₽ лежит в NFT (инвентарь + подарок, удерживаемый стриком)
     function calcNftValue() {
       let s = 0;
@@ -2435,18 +2653,15 @@
       if (streakActive && streakSavedGift) s += streakSavedGift.price;
       return s;
     }
-
     function updateUI() {
       document.getElementById('playerBalance').innerText = `${formatRub(playerBalance)} ₽`;
       document.getElementById('nftBalance').innerText = `${formatRub(Math.max(0, calcNftValue() - hiddenNftValue))} ₽`;
-
       const resetBtn = document.getElementById('btnResetBalance');
-      if (playerBalance < 100 && inventory.length === 0 && !streakActive && !caseBusy) {
+      if (playerBalance < 100 && inventory.length === 0 && !streakActive && !caseBusy && !stkBusy) {
         resetBtn.style.display = 'block';
       } else {
         resetBtn.style.display = 'none';
       }
-
       if (selectedMyGift) {
         document.getElementById('mySlotIcon').innerHTML = renderGiftSvg(selectedMyGift);
         document.getElementById('mySlotName').innerText = selectedMyGift.name;
@@ -2456,7 +2671,6 @@
         document.getElementById('mySlotName').innerText = 'Выбери подарок';
         document.getElementById('mySlotPrice').innerText = '0 ₽';
       }
-
       if (selectedTargetGift) {
         document.getElementById('targetSlotIcon').innerHTML = renderGiftSvg(selectedTargetGift);
         document.getElementById('targetSlotName').innerText = selectedTargetGift.name;
@@ -2466,71 +2680,56 @@
         document.getElementById('targetSlotName').innerText = 'Выбери цель';
         document.getElementById('targetSlotPrice').innerText = '0 ₽';
       }
-
       if (selectedMyGift && selectedTargetGift && selectedMyGift.price > 0) {
         const mult = (selectedTargetGift.price / selectedMyGift.price).toFixed(2);
         document.getElementById('multiplierDisplay').innerText = `x${mult}`;
       } else {
         document.getElementById('multiplierDisplay').innerText = `x${(100 / currentChance).toFixed(2)}`;
       }
-
       const btn = document.getElementById('btnUpgrade');
-      btn.disabled = isSpinning || caseBusy || !selectedMyGift || !selectedTargetGift;
+      btn.disabled = isSpinning || caseBusy || stkBusy || !selectedMyGift || !selectedTargetGift;
       btn.innerText = streakActive ? '⚡ АВТО-СТРИК КРУТИТ...' : 'Крутить апгрейд';
-
       refreshCaseControls();
+      refreshStickerControls();
     }
-
     function drawBottomGaugeArc(chance) {
       const arcPath = document.getElementById('gaugeArc');
       const cx = 130, cy = 130, r = 105;
-
       let angleSpan = (chance / 100) * 360;
       if (angleSpan < 1.5) angleSpan = 1.5;
-
       const centerAngle = 90;
       const startAngle = centerAngle - (angleSpan / 2);
       const endAngle = centerAngle + (angleSpan / 2);
-
       const rad = Math.PI / 180;
       const x1 = cx + r * Math.cos(startAngle * rad);
       const y1 = cy + r * Math.sin(startAngle * rad);
       const x2 = cx + r * Math.cos(endAngle * rad);
       const y2 = cy + r * Math.sin(endAngle * rad);
-
       const largeArc = angleSpan > 180 ? 1 : 0;
       arcPath.setAttribute('d', `M ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2}`);
     }
-
     // ЗАПУСК АПГРЕЙДА
     // Результат определяется и сохраняется СРАЗУ при нажатии (защита от F5),
     // анимация только показывает уже зафиксированный итог.
     function startUpgrade() {
-      if (isSpinning || caseBusy || !selectedMyGift || !selectedTargetGift) return;
-
+      if (isSpinning || caseBusy || stkBusy || !selectedMyGift || !selectedTargetGift) return;
       isSpinning = true;
       updateUI();
-
       const arc = document.getElementById('gaugeArc');
       arc.classList.remove('win', 'fail');
-
       const bottomAngle = 180;
       const lightningHalfSpan = 9;
       const halfSpan = (currentChance / 100) * 180;
-
       const streakWas = streakActive;
       const roll = Math.random() * 100;
       const hitLightningSector = (!streakWas && roll < 5.0);
       const isWin = hitLightningSector || (roll < currentChance);
-
       // ===== ФИКСИРУЕМ РЕЗУЛЬТАТ СРАЗУ =====
       const spentGift = selectedMyGift;
       const outcomeGift = isWin ? { ...selectedTargetGift, uid: nextUid++ } : null;
       const baseInv = inventory.filter(i => i.uid !== spentGift.uid);
-
       let persistInv;
       let persistStreak = null;
-
       if (streakWas) {
         if (isWin) {
           persistInv = baseInv;
@@ -2548,9 +2747,7 @@
       }
       saveProgress(persistInv, persistStreak);
       // =====================================
-
       let finalAngle = 0;
-
       if (hitLightningSector) {
         finalAngle = bottomAngle + (Math.random() * (lightningHalfSpan * 2) - lightningHalfSpan);
       } else if (isWin) {
@@ -2564,25 +2761,19 @@
         const deadZoneEnd = bottomAngle - halfSpan - 8 + 360;
         finalAngle = deadZoneStart + Math.random() * (deadZoneEnd - deadZoneStart);
       }
-
       finalAngle = (finalAngle % 360 + 360) % 360;
       const fullSpins = 5 + Math.floor(Math.random() * 2);
       const targetRotation = currentNeedleRotation + (360 - (currentNeedleRotation % 360)) + (fullSpins * 360) + finalAngle;
-
       const spinner = document.getElementById('needleSpinner');
       spinner.style.transition = 'transform 3.8s cubic-bezier(0.12, 0.8, 0.15, 1)';
       spinner.style.transform = `rotate(${targetRotation}deg)`;
       currentNeedleRotation = targetRotation;
-
       // Фиксируем сыгранный процент
       const playedChance = Math.round(currentChance);
-
       setTimeout(() => {
         isSpinning = false;
-
         if (isWin) {
           arc.classList.add('win');
-
           if (hitLightningSector) {
             triggerSkinBroStreak(outcomeGift);
           } else if (streakWas) {
@@ -2592,14 +2783,12 @@
           }
         } else {
           arc.classList.add('fail');
-
           if (streakWas) {
             handleStreakFailWithSave();
           } else {
             handleNormalFail();
           }
         }
-
         // ПРОВЕРКА СЕКРЕТНОГО КОДА (после применения итога): 75 -> 30 -> 20 -> 50 -> 10
         if (!streakWas) {
           if (playedChance === CHEAT_SEQUENCE[cheatProgressIndex]) {
@@ -2614,37 +2803,30 @@
         }
       }, 3850);
     }
-
     // АКТИВАЦИЯ ПАСХАЛКИ (+15КК)
     function triggerCheatActivation() {
       playerBalance += 15000000;
       saveProgress();
       updateUI();
-
       const banner = document.getElementById('cheatBanner');
       banner.style.display = 'block';
-
       // Авто-скрытие баннера через 5 сек
       setTimeout(() => {
         banner.style.display = 'none';
       }, 5000);
     }
-
     function handleNormalWin(wonGift) {
       inventory = inventory.filter(i => i.uid !== selectedMyGift.uid);
       inventory.push(wonGift);
-
       selectedMyGift = wonGift;
       autoPickTargetForChance(50);
       saveProgress();
       updateUI();
       renderCurrentCatalog();
     }
-
     function handleNormalFail() {
       inventory = inventory.filter(i => i.uid !== selectedMyGift.uid);
       selectedMyGift = inventory.length > 0 ? inventory[0] : null;
-
       if (selectedMyGift) {
         autoPickTargetForChance(50);
       } else {
@@ -2654,47 +2836,38 @@
       updateUI();
       renderCurrentCatalog();
     }
-
     function triggerSkinBroStreak(firstGift) {
       streakActive = true;
       inventory = inventory.filter(i => i.uid !== selectedMyGift.uid);
       streakSavedGift = firstGift;
       selectedMyGift = streakSavedGift;
-
       currentChance = 50.0;
       smoothTransitionChance(50.0);
       document.querySelectorAll('.btn-pct').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-pct') === '50');
       });
-
       const banner = document.getElementById('streakBanner');
       banner.style.display = 'block';
       document.getElementById('streakPriceText').innerText = `${formatRub(streakSavedGift.price)} ₽`;
-
       prepareNextStreakTarget();
       saveProgress();
       updateUI();
       renderCurrentCatalog();
-
       setTimeout(() => {
         if (streakActive) startUpgrade();
       }, 1600);
     }
-
     function handleStreakSuccessStep(nextGift) {
       streakSavedGift = nextGift;
       selectedMyGift = streakSavedGift;
-
       document.getElementById('streakPriceText').innerText = `${formatRub(streakSavedGift.price)} ₽`;
       prepareNextStreakTarget();
       saveProgress();
       updateUI();
-
       setTimeout(() => {
         if (streakActive) startUpgrade();
       }, 1600);
     }
-
     function prepareNextStreakTarget() {
       const doublePrice = selectedMyGift.price * 2;
       let nextTarget = ALL_GIFTS_DB.find(s => s.price >= doublePrice);
@@ -2712,22 +2885,240 @@
       }
       selectedTargetGift = nextTarget;
     }
-
     function handleStreakFailWithSave() {
       streakActive = false;
       document.getElementById('streakBanner').style.display = 'none';
-
       inventory.push(streakSavedGift);
       selectedMyGift = streakSavedGift;
-
       autoPickTargetForChance(50);
       saveProgress();
       updateUI();
       renderCurrentCatalog();
     }
-
     function formatRub(num) {
       return num.toLocaleString('ru-RU');
+    }
+    // =====================================================================
+    //  СТИКЕР-ПАКИ
+    //  Результат определяется, списывается и сохраняется СРАЗУ при открытии
+    //  (защита от F5). Подарок уже лежит в инвентаре; выбор карточки лишь
+    //  «подставляет» его на выбранную позицию, остальные 4 — то, что могло выпасть.
+    // =====================================================================
+    function shuffleArr(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+      }
+      return arr;
+    }
+    // 4 «альтернативных» стикера: по тем же шансам пака, без повторов и без выигранного
+    function pickOthers(p, won, n) {
+      const bag = p.drops.filter(o => o.g.id !== won.id).map(o => ({ g: o.g, w: o.p }));
+      const res = [];
+      for (let k = 0; k < n && bag.length; k++) {
+        const sum = bag.reduce((s, o) => s + o.w, 0);
+        let r = Math.random() * sum, i = 0;
+        for (; i < bag.length; i++) { r -= bag[i].w; if (r <= 0) break; }
+        if (i >= bag.length) i = bag.length - 1;
+        res.push(bag.splice(i, 1)[0].g);
+      }
+      return res;
+    }
+    function renderStickerList() {
+      const grid = document.getElementById('catalogGrid');
+      grid.innerHTML = '';
+      const locked = streakActive || isSpinning;
+      PACKS.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'gift-card';
+        card.onclick = () => openStickerModal(p.id);
+        card.innerHTML = `
+          <div class="gift-card-icon big">${renderPackSvg(p)}</div>
+          <div class="gift-card-name">${p.name}</div>
+          <div class="gift-card-price">${formatRub(p.price)} ₽</div>
+          <div class="case-card-sub">5 стикеров · до ×${fmtMult(p.maxMult)}</div>
+          <button class="card-action-btn btn-buy-act" ${locked ? 'disabled' : ''}>
+            ${streakActive ? 'Идёт стрик' : 'Открыть'}
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+    function openStickerModal(id) {
+      if (caseBusy || stkBusy || isSpinning || streakActive) return;
+      const p = PACKS.find(x => x.id === id);
+      if (!p) return;
+      currentPack = p;
+      stk = null;
+      const modal = document.getElementById('stickerModal');
+      modal.classList.add('open');
+      modal.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+      document.getElementById('stkTitle').innerText = `${p.name} · ${formatRub(p.price)} ₽`;
+      document.getElementById('stkIcon').innerHTML = renderPackSvg(p);
+      document.getElementById('stkContentsTitle').innerText = `Содержимое пака · ${p.drops.length} NFT`;
+      const list = [...p.drops].sort((a, b) => b.g.price - a.g.price);
+      document.getElementById('stkContents').innerHTML = list.map(o => `
+        <div class="cc-item ${o.g.price >= p.price ? 'up' : ''}">
+          <div class="res-ico">${renderGiftSvg(o.g, 'm')}</div>
+          <div class="cc-price">${formatRub(o.g.price)} ₽</div>
+          <div class="cc-chance">${fmtChance(o.p * 100)}</div>
+        </div>
+      `).join('');
+      hideStickerResults();
+      showStickerIdle();
+      refreshStickerControls();
+    }
+    function showStickerIdle() {
+      document.getElementById('stkStage').innerHTML = `
+        <div class="stk-idle">
+          <div class="stk-idle-ico">${renderPackSvg(currentPack)}</div>
+          <div class="stk-idle-txt">В паке 5 закрытых стикеров.<br>Выбери один — он и достанется тебе.<br>Потом откроются остальные, чтобы ты увидел, что мог выбить.</div>
+        </div>`;
+    }
+    function closeStickerModal() {
+      if (stkBusy) return;
+      document.getElementById('stickerModal').classList.remove('open');
+      document.body.style.overflow = '';
+      document.getElementById('stkStage').innerHTML = '';
+      document.getElementById('stkContents').innerHTML = '';
+      hideStickerResults();
+      currentPack = null;
+      stk = null;
+      updateUI();
+      renderCurrentCatalog();
+    }
+    function stkFill() {
+      const back = stickerBackSvg(currentPack);
+      let h = '<div class="stk-grid">';
+      for (let i = 0; i < 5; i++) {
+        h += `<div class="stk-card" id="stkCard${i}" onclick="pickSticker(${i})">
+          <div class="stk-inner">
+            <div class="stk-face">${back}</div>
+            <div class="stk-face stk-rev" id="stkRev${i}"></div>
+          </div>
+        </div>`;
+      }
+      h += '</div>';
+      document.getElementById('stkStage').innerHTML = h;
+    }
+    function stickerFaceHtml(g) {
+      const o = currentPack.drops.find(x => x.g.id === g.id);
+      const ch = o ? fmtChance(o.p * 100) : '';
+      return `<div class="stk-ico">${renderGiftSvg(g, 'k')}</div>
+        <div class="stk-nm">${g.name}</div>
+        <div class="stk-pr">${formatRub(g.price)} ₽</div>
+        <div class="stk-ch">${ch}</div>`;
+    }
+    function openStickerPack() {
+      if (stkBusy || caseBusy || isSpinning || streakActive || !currentPack) return;
+      const p = currentPack;
+      if (playerBalance < p.price) return;
+      const won = { ...rollDrop(p), uid: nextUid++ };
+      const others = pickOthers(p, won, 4);
+      playerBalance -= p.price;
+      inventory.push(won);
+      hiddenNftValue = won.price;
+      stkBusy = true;
+      stk = { won, others, picked: -1, order: null, phase: 'pick' };
+      saveProgress();            // фиксируем результат ДО выбора
+      hideStickerResults();
+      stkFill();
+      updateUI();
+      try { document.getElementById('stkStage').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+    }
+    function pickSticker(i) {
+      if (!stk || stk.phase !== 'pick') return;
+      stk.phase = 'reveal';
+      stk.picked = i;
+      const order = new Array(5);
+      order[i] = stk.won;
+      const rest = shuffleArr(stk.others.slice());
+      let k = 0;
+      for (let j = 0; j < 5; j++) if (j !== i) order[j] = rest[k++];
+      stk.order = order;
+      for (let j = 0; j < 5; j++) {
+        document.getElementById('stkRev' + j).innerHTML = stickerFaceHtml(order[j]);
+      }
+      haptic('medium');
+      const chosenCard = document.getElementById('stkCard' + i);
+      chosenCard.classList.add('flip', 'chosen');
+      refreshStickerControls();
+      const others = [0, 1, 2, 3, 4].filter(j => j !== i);
+      others.forEach((j, n) => {
+        setTimeout(() => {
+          const el = document.getElementById('stkCard' + j);
+          if (el) { el.classList.add('flip', 'dim'); haptic('light'); }
+        }, 1000 + n * 220);
+      });
+      setTimeout(finishSticker, 1000 + others.length * 220 + 700);
+    }
+    function finishSticker() {
+      if (!stk) return;
+      stkBusy = false;
+      hiddenNftValue = 0;
+      stk.phase = 'done';
+      ensureSelection();
+      updateUI();
+      showStickerResults();
+      haptic(stk.won.price >= currentPack.price ? 'success' : 'warning');
+    }
+    function showStickerResults() {
+      const p = currentPack, w = stk.won;
+      const diff = w.price - p.price;
+      const cls = diff > 0 ? 'plus' : (diff < 0 ? 'minus' : 'zero');
+      const sign = diff > 0 ? '+' : (diff < 0 ? '−' : '');
+      const el = document.getElementById('stkResults');
+      el.innerHTML = `
+        <div class="res-total ${cls}">${sign}${formatRub(Math.abs(diff))} ₽</div>
+        <div class="res-sub">Потрачено ${formatRub(p.price)} ₽ · Тебе достался стикер на ${formatRub(w.price)} ₽</div>
+        <button class="card-action-btn btn-sell-act res-sell" id="stkSellBtn" onclick="sellStickerGift()">
+          Продать за ${formatRub(w.price)} ₽
+        </button>
+        <div class="res-note" id="stkNote">Подарок уже добавлен в инвентарь</div>
+      `;
+      el.classList.add('show');
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+    }
+    function hideStickerResults() {
+      const el = document.getElementById('stkResults');
+      el.classList.remove('show');
+      el.innerHTML = '';
+    }
+    function sellStickerGift() {
+      if (stkBusy || !stk || !stk.won) return;
+      const w = stk.won;
+      if (!inventory.some(i => i.uid === w.uid)) return;
+      playerBalance += w.price;
+      inventory = inventory.filter(i => i.uid !== w.uid);
+      ensureSelection();
+      saveProgress();
+      updateUI();
+      const b = document.getElementById('stkSellBtn');
+      if (b) { b.disabled = true; b.innerText = `Продано за ${formatRub(w.price)} ₽`; }
+      const note = document.getElementById('stkNote');
+      if (note) note.innerText = 'Подарок продан, ₽ зачислены на баланс';
+    }
+    function refreshStickerControls() {
+      if (!currentPack) return;
+      const p = currentPack;
+      const afford = playerBalance >= p.price;
+      const sub = document.getElementById('stkSub');
+      if (stk && stk.phase === 'pick') {
+        sub.innerHTML = `Выбери один из 5 стикеров<br>Баланс: ${formatRub(playerBalance)} ₽`;
+      } else {
+        sub.innerHTML = `Шанс окупиться: ${fmtChance(p.profitChance * 100)} · Макс. ×${fmtMult(p.maxMult)}<br>Баланс: ${formatRub(playerBalance)} ₽`;
+      }
+      const btn = document.getElementById('stkOpenBtn');
+      if (stkBusy) {
+        btn.disabled = true;
+        btn.innerText = (stk && stk.phase === 'pick') ? 'Выбери стикер ☝️' : 'Открываем...';
+      } else {
+        btn.disabled = !afford;
+        if (afford) btn.innerText = `${stk ? 'Открыть ещё' : 'Открыть пак'} · ${formatRub(p.price)} ₽`;
+        else btn.innerText = `Не хватает ${formatRub(p.price - playerBalance)} ₽`;
+      }
+      document.getElementById('stkCloseBtn').disabled = stkBusy;
     }
   </script>
 </body>
