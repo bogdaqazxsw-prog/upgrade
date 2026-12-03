@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
   <style>
+    :root { --needle: #bdbdbd; }
     * {
       box-sizing: border-box;
       margin: 0;
@@ -262,6 +263,18 @@
       height: 100%;
       filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8));
     }
+    /* Несколько подарков в апгрейде: сетка по 3 в ряд */
+    .slot-icon-wrap.multi {
+      width: 100%;
+      height: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 42px);
+      gap: 4px;
+      justify-content: center;
+      margin: 4px 0;
+    }
+    .multi-cell { width: 42px; height: 42px; }
+    .multi-cell svg { filter: drop-shadow(0 2px 4px rgba(0,0,0,0.7)); }
     .slot-name {
       font-size: 11px;
       font-weight: 700;
@@ -377,6 +390,88 @@
       height: 100%;
       overflow: visible;
     }
+    /* Кнопка выбора цвета стрелки */
+    .needle-ui {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 30;
+    }
+    .needle-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14), 0 4px 14px rgba(0, 0, 0, 0.5);
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .needle-btn:active { transform: scale(0.9); }
+    .needle-btn.open { border-color: #ffffff; }
+    .needle-btn svg { width: 20px; height: 20px; display: block; overflow: visible; }
+    .needle-pop {
+      display: none;
+      position: absolute;
+      top: 42px;
+      right: 0;
+      width: 178px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(18, 18, 24, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    }
+    .needle-pop.open { display: block; animation: resIn 0.2s ease; }
+    .needle-pop-title {
+      font-size: 9px;
+      color: #718096;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 9px;
+    }
+    .needle-swatches {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px 6px;
+      justify-items: center;
+    }
+    .needle-sw {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .needle-sw:active { transform: scale(0.88); }
+    .needle-sw.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22);
+    }
+    .needle-sw.custom {
+      background: conic-gradient(#ff4d4d, #ffe14a, #00e676, #31f0ff, #4d8dff, #b061ff, #ff4d4d);
+    }
+    .needle-sw.custom input {
+      position: absolute;
+      top: -6px; left: -6px;
+      width: 40px;
+      height: 40px;
+      opacity: 0;
+      cursor: pointer;
+    }
     /* Инфо по центру */
     .wheel-center-info {
       position: absolute;
@@ -393,6 +488,11 @@
       color: #ffffff;
       letter-spacing: -0.5px;
       text-shadow: 0 2px 14px rgba(0,0,0,0.9);
+    }
+    .chance-number.streak {
+      color: #00e676;
+      font-size: 44px;
+      text-shadow: 0 0 18px rgba(0, 230, 118, 0.7), 0 2px 14px rgba(0,0,0,0.9);
     }
     .chance-multiplier {
       font-size: 13px;
@@ -512,6 +612,15 @@
     .filter-input:focus {
       border-color: rgba(255, 255, 255, 0.35);
     }
+    /* Сортировка инвентаря (только во вкладке «Инвентарь») */
+    .inv-sort-box {
+      width: 100%;
+      max-width: 440px;
+      padding: 10px 16px 0;
+      display: flex;
+      gap: 6px;
+    }
+    .inv-sort-box .btn-opt { font-size: 11px; padding: 8px 0; }
     /* СЕТКА ПОДАРКОВ (СТРОГО 2 В РЯД) */
     .catalog-grid {
       width: 100%;
@@ -520,6 +629,14 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
       padding: 10px 16px;
+    }
+    .inv-hint {
+      grid-column: span 2;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #718096;
+      line-height: 1.4;
     }
     .gift-card {
       background: rgba(255, 255, 255, 0.02);
@@ -541,6 +658,23 @@
     .gift-card.selected {
       border-color: #ffffff;
       box-shadow: 0 0 16px rgba(255, 255, 255, 0.15);
+    }
+    .sel-badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #000000;
+      font-size: 10px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
     }
     .gift-card-icon {
       width: 76px;
@@ -657,6 +791,26 @@
       padding: 30px 10px;
       font-weight: 600;
     }
+    /* Всплывающая подсказка */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(20, 20, 26, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 9px 14px;
+      border-radius: 12px;
+      z-index: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     /* ===================== КЕЙСЫ (модальное окно) ===================== */
     .case-modal {
       display: none;
@@ -939,7 +1093,6 @@
       position: relative;
       width: calc((100% - 16px) / 3);
       aspect-ratio: 3 / 4;
-      perspective: 800px;
       cursor: pointer;
       animation: stkIn 0.4s ease backwards;
     }
@@ -951,32 +1104,31 @@
       from { opacity: 0; transform: translateY(14px) scale(0.9); }
       to { opacity: 1; transform: none; }
     }
+    /* Переворот без 3D (в 3D на части устройств обратная сторона рисовалась пустой) */
     .stk-inner {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
-      transform-style: preserve-3d;
-      transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.4s ease;
+      transition: transform 0.19s ease, opacity 0.4s ease;
     }
-    .stk-card.flip .stk-inner { transform: rotateY(180deg); }
+    .stk-card.flipping .stk-inner { transform: scaleX(0); }
     .stk-card.dim .stk-inner { opacity: 0.55; }
     .stk-face {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
       border-radius: 14px;
       overflow: hidden;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
     }
     .stk-face > svg { width: 100%; height: 100%; display: block; }
+    .stk-card.flip .stk-front { display: none; }
     .stk-rev {
-      transform: rotateY(180deg);
+      display: none;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex;
       flex-direction: column;
       align-items: center;
       padding: 6px 4px;
     }
+    .stk-card.flip .stk-rev { display: flex; }
     .stk-card.chosen .stk-rev {
       border-color: #ffffff;
       box-shadow: 0 0 18px rgba(255, 255, 255, 0.45);
@@ -1025,16 +1177,16 @@
   </div>
   <!-- Баннер секретного кода -->
   <div class="cheat-banner" id="cheatBanner">
-    💎 СЕКРЕТНЫЙ КОД АКТИВИРОВАН! +100 000 000 ₽
+    💎 СЕКРЕТНЫЙ КОД АКТИВИРОВАН! +10 000 000 000 ₽
   </div>
   <!-- Баннер авто-стрика -->
   <div class="streak-banner" id="streakBanner">
-    ⚡ СТРИК Х2 АКТИВЕН! ТЕКУЩИЙ ПОДАРОК: <span id="streakPriceText">0 ₽</span>
+    ⚡ СТРИК <span id="streakLvlText">X2</span> АКТИВЕН! ТЕКУЩИЙ ПОДАРОК: <span id="streakPriceText">0 ₽</span>
   </div>
   <!-- Блок слотов (VS) -->
   <div class="versus-container">
     <div class="slot-card" id="mySlotCard">
-      <span class="slot-title">Твой подарок</span>
+      <span class="slot-title" id="mySlotTitle">Твой подарок</span>
       <div class="slot-icon-wrap" id="mySlotIcon"></div>
       <div class="slot-name" id="mySlotName">Выбери подарок</div>
       <div class="slot-price" id="mySlotPrice">0 ₽</div>
@@ -1092,12 +1244,25 @@
         <path d="M7 2v11h3v9l7-12h-4l4-8z"/>
       </svg>
     </div>
-    <!-- Стрелка: ярко-серая, все края скруглены, в 2 раза шире.
-         Целиком внутри полосы линии (r 97…113): кончик на r=113, основание на r=97 -->
+    <!-- Стрелка: все края скруглены, целиком внутри полосы линии (r 97…113).
+         Цвет меняется кнопкой справа сверху -->
     <div class="needle-container" id="needleSpinner">
       <svg class="needle-svg" viewBox="0 0 260 260">
-        <polygon points="130,20 137.4,30 122.6,30" fill="#bdbdbd" stroke="#bdbdbd" stroke-width="6" stroke-linejoin="round"/>
+        <polygon id="needlePoly" points="130,20 137.4,30 122.6,30" fill="#bdbdbd" stroke="#bdbdbd" stroke-width="6" stroke-linejoin="round"/>
       </svg>
+    </div>
+    <!-- Кнопка смены цвета стрелки -->
+    <div class="needle-ui" id="needleUi">
+      <button class="needle-btn" id="needleBtn" onclick="toggleNeedlePop(event)" title="Цвет стрелки">
+        <svg viewBox="0 0 24 24">
+          <path d="M5.5 17.5A8 8 0 0 0 18.5 17.5" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/>
+          <polygon points="12,4.5 15.6,11.5 8.4,11.5" style="fill:var(--needle);stroke:var(--needle)" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="needle-pop" id="needlePop">
+        <div class="needle-pop-title">Цвет стрелки</div>
+        <div class="needle-swatches" id="needleSwatches"></div>
+      </div>
     </div>
     <!-- Инфо по центру -->
     <div class="wheel-center-info">
@@ -1124,6 +1289,11 @@
     <button class="tab-btn" id="tabBtnStickers" onclick="switchTab('stickers')">Стикеры</button>
     <button class="tab-btn" id="tabBtnTarget" onclick="switchTab('target')">Желаемый NFT</button>
   </div>
+  <!-- Сортировка инвентаря (видна только в «Инвентаре») -->
+  <div class="inv-sort-box" id="invSortBox">
+    <button class="btn-opt active" id="sortDescBtn" onclick="setInvSort(true)">↓ Дороже → дешевле</button>
+    <button class="btn-opt" id="sortAscBtn" onclick="setInvSort(false)">↑ Дешевле → дороже</button>
+  </div>
   <!-- Фильтр цен -->
   <div class="filter-price-box" id="priceFilterBox" style="display: none;">
     <input type="number" class="filter-input" id="filterPriceMin" placeholder="От (₽)" oninput="handleFilterInput()">
@@ -1131,6 +1301,7 @@
   </div>
   <!-- Каталог предметов (СТРОГО 2 В РЯД) -->
   <div class="catalog-grid" id="catalogGrid"></div>
+  <div class="toast" id="toast"></div>
   <!-- ===================== МОДАЛЬНОЕ ОКНО КЕЙСА ===================== -->
   <div class="case-modal" id="caseModal">
     <div class="case-modal-inner">
@@ -1177,6 +1348,14 @@
       </div>
       <div id="stkStage"></div>
       <div class="case-results" id="stkResults"></div>
+      <div class="case-opt-label">Сколько стикеров забрать из 5 (цена × число)</div>
+      <div class="case-opt-row" id="stkQtyRow">
+        <button class="btn-opt active" data-q="1" onclick="setStickerQty(1)">×1</button>
+        <button class="btn-opt" data-q="2" onclick="setStickerQty(2)">×2</button>
+        <button class="btn-opt" data-q="3" onclick="setStickerQty(3)">×3</button>
+        <button class="btn-opt" data-q="4" onclick="setStickerQty(4)">×4</button>
+        <button class="btn-opt" data-q="5" onclick="setStickerQty(5)">×5</button>
+      </div>
       <div class="case-open-wrap">
         <button class="btn-upgrade" id="stkOpenBtn" onclick="openStickerPack()">Открыть пак</button>
       </div>
@@ -2078,7 +2257,7 @@
       const col = p.color, acc = p.accent, gid = 'pk_' + p.id;
       const dark = mixHex(col, '#000000', 0.5), light = mixHex(col, '#ffffff', 0.4);
       const best = p.drops.slice().sort((a, b) => b.g.price - a.g.price).slice(0, 3).map(o => o.g);
-      const stk = miniModel(best[0], 18, 6, 28, -12) + miniModel(best[1], 37, 2, 30, 4) + miniModel(best[2], 56, 7, 27, 14);
+      const stkImg = miniModel(best[0], 18, 6, 28, -12) + miniModel(best[1], 37, 2, 30, 4) + miniModel(best[2], 56, 7, 27, 14);
       let zig1 = 'M24 28', zig2 = 'M24 90';
       for (let i = 1; i <= 13; i++) {
         zig1 += ` L${24 + 4 * i} ${i % 2 ? 24 : 28}`;
@@ -2107,7 +2286,7 @@
           </defs>
           <rect x="1" y="1" width="98" height="98" rx="14" fill="url(#${gid}_bg)" stroke="${col}" stroke-opacity=".55" stroke-width="1.5"/>
           <circle cx="50" cy="50" r="38" fill="${col}" opacity=".2"/>
-          ${stk}
+          ${stkImg}
           <g transform="rotate(-4 50 58)">
             <rect x="24" y="30" width="52" height="56" fill="url(#${gid}_f)"/>
             <path d="${zig1}" fill="${dark}"/>
@@ -2120,9 +2299,9 @@
         </svg>`;
       return (packSvgCache[p.id] = svg);
     }
-    // Рубашка закрытого стикера
-    function stickerBackSvg(p) {
-      const col = p.color, acc = p.accent, gid = 'sb_' + p.id;
+    // Рубашка закрытого стикера (sfx — уникальный суффикс id градиента для каждой карточки)
+    function stickerBackSvg(p, sfx) {
+      const col = p.color, acc = p.accent, gid = 'sb_' + p.id + (sfx || '');
       return `
         <svg viewBox="0 0 90 120">
           <defs>
@@ -2138,11 +2317,14 @@
           <text x="45" y="76" text-anchor="middle" font-size="48" font-weight="900" font-family="sans-serif" fill="${acc}">?</text>
         </svg>`;
     }
-    // Игровое состояние
+    // =====================================================================
+    //  Игровое состояние
+    // =====================================================================
+    const MAX_UP_ITEMS = 6;          // максимум NFT в одном апгрейде
     let playerBalance = 100;
     let inventory = [];
     let nextUid = 1;
-    let selectedMyGift = null;
+    let selectedMyGifts = [];        // выбранные для апгрейда NFT (до 6), сумма цен суммируется
     let selectedTargetGift = null;
     let currentChance = 50.0;
     let displayedChance = 50.0;
@@ -2153,6 +2335,8 @@
     let renderedCount = 30;
     let streakActive = false;
     let streakSavedGift = null;
+    let streakLevel = 2;             // «иксы» стрика: x2, x3, x4 ...
+    let invSortDesc = true;          // сортировка инвентаря: true — дороже → дешевле
     // Стикеры у ника: 5 ячеек, в каждой приклеенный NFT (объект с uid) или null
     let nickStickers = [null, null, null, null, null];
     let nickSlot = -1;           // какая ячейка открыта в окне выбора
@@ -2167,12 +2351,129 @@
     const STRIP_WIN = 34;        // индекс выигрышной плитки
     // Состояние стикер-паков
     let currentPack = null;
-    let stk = null;              // {won, others, picked, order, phase}
+    let stk = null;              // {wons, others, slots, picked, phase}
     let stkBusy = false;
-    // СЕКРЕТНАЯ КОМБИНАЦИЯ: 10 -> 50 -> 20 -> 75 -> 30 => +100 000 000 ₽
+    let stkQty = 1;              // сколько стикеров из 5 забираем (1–5), цена = цена пака × число
+    // СЕКРЕТНАЯ КОМБИНАЦИЯ: 10 -> 50 -> 20 -> 75 -> 30 => +10 000 000 000 ₽ (10ккк)
     const CHEAT_SEQUENCE = [10, 50, 20, 75, 30];
-    const CHEAT_REWARD = 100000000;
+    const CHEAT_REWARD = 10000000000;
     let cheatProgressIndex = 0;
+    // ===================== НАСТРОЙКИ ИНТЕРФЕЙСА (цвет стрелки, сортировка) =====================
+    // Хранятся отдельно от игрового сохранения, чтобы смена цвета не могла затронуть баланс/инвентарь
+    const UI_KEY = 'nft_upgrader_ui_v1';
+    const DEFAULT_NEEDLE = '#bdbdbd';
+    const NEEDLE_COLORS = ['#bdbdbd', '#ffffff', '#ff5252', '#ff9f1c', '#ffe14a', '#00e676', '#31f0ff', '#4d8dff', '#b061ff'];
+    let needleColor = DEFAULT_NEEDLE;
+    function validColor(c) { return typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c); }
+    function applyNeedleColor() {
+      const poly = document.getElementById('needlePoly');
+      if (poly) { poly.setAttribute('fill', needleColor); poly.setAttribute('stroke', needleColor); }
+      document.documentElement.style.setProperty('--needle', needleColor);
+      let isPreset = false;
+      document.querySelectorAll('.needle-sw[data-c]').forEach(b => {
+        const on = b.getAttribute('data-c').toLowerCase() === needleColor.toLowerCase();
+        if (on) isPreset = true;
+        b.classList.toggle('active', on);
+      });
+      const cu = document.getElementById('needleCustomSw');
+      if (cu) cu.classList.toggle('active', !isPreset);
+    }
+    function saveUiPrefs() {
+      const data = JSON.stringify({ needle: needleColor, invDesc: invSortDesc, ts: Date.now() });
+      try { localStorage.setItem(UI_KEY, data); } catch (e) {}
+      try {
+        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.CloudStorage) {
+          window.Telegram.WebApp.CloudStorage.setItem(UI_KEY, data, () => {});
+        }
+      } catch (e) {}
+    }
+    function applyUiPrefs(o) {
+      if (!o) return;
+      if (validColor(o.needle)) needleColor = o.needle;
+      if (typeof o.invDesc === 'boolean') invSortDesc = o.invDesc;
+      applyNeedleColor();
+      syncSortButtons();
+    }
+    function loadUiPrefs() {
+      let local = null;
+      try {
+        const raw = localStorage.getItem(UI_KEY);
+        if (raw) local = JSON.parse(raw);
+      } catch (e) {}
+      if (local) applyUiPrefs(local);
+      try {
+        if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.CloudStorage) {
+          window.Telegram.WebApp.CloudStorage.getItem(UI_KEY, (err, val) => {
+            if (err || !val) return;
+            try {
+              const c = JSON.parse(val);
+              if (!local || (c.ts || 0) > (local.ts || 0)) {
+                applyUiPrefs(c);
+                if (currentTab === 'inventory') renderCurrentCatalog();
+              }
+            } catch (e) {}
+          });
+        }
+      } catch (e) {}
+    }
+    function buildNeedlePop() {
+      const box = document.getElementById('needleSwatches');
+      let h = '';
+      NEEDLE_COLORS.forEach(c => {
+        h += `<button class="needle-sw" data-c="${c}" style="background:${c}" onclick="setNeedleColor('${c}')"></button>`;
+      });
+      h += `<label class="needle-sw custom" id="needleCustomSw" title="Свой цвет">
+              <input type="color" id="needleCustomInput" value="${needleColor}" oninput="setNeedleColor(this.value, true)">
+            </label>`;
+      box.innerHTML = h;
+      applyNeedleColor();
+    }
+    function setNeedleColor(c, keepOpen) {
+      if (!validColor(c)) return;
+      needleColor = c;
+      const inp = document.getElementById('needleCustomInput');
+      if (inp) inp.value = c;
+      applyNeedleColor();
+      saveUiPrefs();
+      haptic('light');
+      if (!keepOpen) closeNeedlePop();
+    }
+    function toggleNeedlePop(e) {
+      if (e) e.stopPropagation();
+      const pop = document.getElementById('needlePop');
+      const open = !pop.classList.contains('open');
+      pop.classList.toggle('open', open);
+      document.getElementById('needleBtn').classList.toggle('open', open);
+    }
+    function closeNeedlePop() {
+      document.getElementById('needlePop').classList.remove('open');
+      document.getElementById('needleBtn').classList.remove('open');
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest || !e.target.closest('#needleUi')) closeNeedlePop();
+    });
+    // Сортировка инвентаря
+    function syncSortButtons() {
+      const d = document.getElementById('sortDescBtn');
+      const a = document.getElementById('sortAscBtn');
+      if (d) d.classList.toggle('active', invSortDesc);
+      if (a) a.classList.toggle('active', !invSortDesc);
+    }
+    function setInvSort(desc) {
+      invSortDesc = !!desc;
+      syncSortButtons();
+      saveUiPrefs();
+      if (currentTab === 'inventory') renderInventory();
+    }
+    // Всплывающая подсказка
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.innerText = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    }
     // ===================== СОХРАНЕНИЕ =====================
     // v3 — полный сброс: все игроки начинают с чистого аккаунта.
     // Старые сохранения (v1, v2) больше НЕ переносятся и удаляются.
@@ -2203,16 +2504,20 @@
       if (typeof it.mi === 'number') return it; // особый предмет (стрик выше максимума)
       return null;
     }
-    // invOverride / streakGiftOverride — для фиксации результата ДО анимации (защита от F5)
-    function saveProgress(invOverride, streakGiftOverride) {
+    // invOverride / streakGiftOverride / streakLevelOverride — для фиксации результата ДО анимации (защита от F5)
+    function saveProgress(invOverride, streakGiftOverride, streakLevelOverride) {
       const inv = invOverride || inventory;
       const sg = (streakGiftOverride !== undefined)
         ? streakGiftOverride
         : ((streakActive && streakSavedGift) ? streakSavedGift : null);
+      const sl = (streakLevelOverride !== undefined)
+        ? streakLevelOverride
+        : ((streakActive && streakSavedGift) ? streakLevel : 0);
       const data = JSON.stringify({
         playerBalance,
         inventory: inv.map(packItem),
         streakGift: sg ? packItem(sg) : null,
+        streakLevel: sl,
         stickers: nickStickers.map(packItem),
         nextUid,
         ts: Date.now()
@@ -2260,6 +2565,8 @@
     window.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('tabBtnCases').innerText = `Кейсы (${CASES.length})`;
       document.getElementById('tabBtnStickers').innerText = `Стикеры (${PACKS.length})`;
+      buildNeedlePop();
+      loadUiPrefs();
       if (window.Telegram && window.Telegram.WebApp) {
         window.Telegram.WebApp.expand();
         window.Telegram.WebApp.ready();
@@ -2271,11 +2578,13 @@
       purgeLegacySaves();
       const saved = await loadProgress();
       let resumeStreakGift = null;
+      let resumeStreakLevel = 2;
       nickStickers = [null, null, null, null, null];
       if (saved && typeof saved.playerBalance === 'number') {
         playerBalance = saved.playerBalance;
         inventory = Array.isArray(saved.inventory) ? saved.inventory.map(unpackItem).filter(Boolean) : [];
         resumeStreakGift = saved.streakGift ? unpackItem(saved.streakGift) : null;
+        if (typeof saved.streakLevel === 'number' && saved.streakLevel >= 2) resumeStreakLevel = Math.floor(saved.streakLevel);
         // стикеры у ника (поле необязательное)
         const stSaved = Array.isArray(saved.stickers) ? saved.stickers : [];
         for (let i = 0; i < 5; i++) nickStickers[i] = unpackItem(stSaved[i]) || null;
@@ -2296,25 +2605,27 @@
       if (resumeStreakGift) {
         // Страница обновлена посреди авто-стрика — стрик продолжается, обойти его нельзя
         streakActive = true;
+        streakLevel = resumeStreakLevel;
         streakSavedGift = resumeStreakGift;
-        selectedMyGift = resumeStreakGift;
+        selectedMyGifts = [resumeStreakGift];
         currentChance = 50.0;
         document.querySelectorAll('.btn-pct').forEach(b => {
           b.classList.toggle('active', b.getAttribute('data-pct') === '50');
         });
         document.getElementById('streakBanner').style.display = 'block';
-        document.getElementById('streakPriceText').innerText = `${formatRub(streakSavedGift.price)} ₽`;
+        updateStreakBanner();
         prepareNextStreakTarget();
         smoothTransitionChance(50.0);
       } else {
-        selectedMyGift = inventory.length > 0 ? inventory[0] : null;
-        if (selectedMyGift) {
+        selectedMyGifts = inventory.length > 0 ? [inventory[0]] : [];
+        if (selectedMyGifts.length) {
           autoPickTargetForChance(50);
         } else {
           selectedTargetGift = ALL_GIFTS_DB[49];
           smoothTransitionChance(50.0);
         }
       }
+      syncSortButtons();
       updateUI();
       renderCurrentCatalog();
       if (resumeStreakGift) {
@@ -2341,6 +2652,7 @@
       document.getElementById('tabBtnStickers').classList.toggle('active', tab === 'stickers');
       document.getElementById('tabBtnTarget').classList.toggle('active', tab === 'target');
       document.getElementById('priceFilterBox').style.display = (tab === 'target') ? 'flex' : 'none';
+      document.getElementById('invSortBox').style.display = (tab === 'inventory') ? 'flex' : 'none';
       renderCurrentCatalog();
     }
     function handleFilterInput() {
@@ -2353,17 +2665,35 @@
       else if (currentTab === 'stickers') renderStickerList();
       else if (currentTab === 'target') renderTargetCatalog();
     }
-    // Если выбранного подарка больше нет в инвентаре — выбираем другой
+    // Сумма цен выбранных для апгрейда NFT
+    function mySum() {
+      return selectedMyGifts.reduce((s, i) => s + i.price, 0);
+    }
+    // Если часть выбранных NFT исчезла из инвентаря — убираем их; если выбора нет — берём первый
     function ensureSelection() {
-      if (selectedMyGift && inventory.some(i => i.uid === selectedMyGift.uid)) return;
-      selectedMyGift = inventory.length > 0 ? inventory[0] : null;
-      if (selectedMyGift) {
-        const activeBtn = document.querySelector('.btn-pct.active');
-        const pct = activeBtn ? parseFloat(activeBtn.getAttribute('data-pct')) : 50;
-        autoPickTargetForChance(pct);
-      } else {
-        selectedTargetGift = null;
+      if (streakActive) return;
+      const kept = selectedMyGifts.filter(s => inventory.some(i => i.uid === s.uid));
+      const changed = kept.length !== selectedMyGifts.length;
+      selectedMyGifts = kept;
+      if (!selectedMyGifts.length) {
+        if (inventory.length) {
+          selectedMyGifts = [inventory[0]];
+        } else {
+          selectedTargetGift = null;
+          return;
+        }
+      } else if (!changed) {
+        return;
       }
+      repickTarget();
+    }
+    // Пересчитать цель под текущий выбор (по активной кнопке процента, иначе по выбранной цели)
+    function repickTarget() {
+      if (!selectedMyGifts.length) return;
+      const activeBtn = document.querySelector('.btn-pct.active');
+      if (activeBtn) autoPickTargetForChance(parseFloat(activeBtn.getAttribute('data-pct')));
+      else if (selectedTargetGift) calculateRealCustomChance();
+      else autoPickTargetForChance(50);
     }
     // Копия списка, отсортированная по цене от дорогих к дешёвым
     function sortedByPriceDesc(list) {
@@ -2378,12 +2708,19 @@
         grid.innerHTML = `<div class="empty-state">Инвентарь пуст. Открой кейс во вкладке «Кейсы» или пак во вкладке «Стикеры»!</div>`;
         return;
       }
-      sortedByPriceDesc(inventory).forEach(item => {
-        const isSel = selectedMyGift && selectedMyGift.uid === item.uid;
+      const hint = document.createElement('div');
+      hint.className = 'inv-hint';
+      hint.innerText = `Нажми на NFT, чтобы добавить в апгрейд (до ${MAX_UP_ITEMS} за раз)`;
+      grid.appendChild(hint);
+      const list = [...inventory].sort((a, b) =>
+        invSortDesc ? (b.price - a.price) || (b.uid - a.uid) : (a.price - b.price) || (a.uid - b.uid));
+      list.forEach(item => {
+        const selIdx = selectedMyGifts.findIndex(s => s.uid === item.uid);
         const card = document.createElement('div');
-        card.className = `gift-card ${isSel ? 'selected' : ''}`;
+        card.className = `gift-card ${selIdx >= 0 ? 'selected' : ''}`;
         card.onclick = () => selectMyGift(item);
         card.innerHTML = `
+          ${selIdx >= 0 ? `<div class="sel-badge">${selIdx + 1}</div>` : ''}
           <div class="gift-card-icon">${renderGiftSvg(item)}</div>
           <div class="gift-card-name">${item.name}</div>
           <div class="gift-card-price">${formatRub(item.price)} ₽</div>
@@ -2396,16 +2733,12 @@
     }
     function sellGift(uid, event) {
       event.stopPropagation();
-      if (isSpinning || caseBusy || stkBusy) return;
+      if (isSpinning || caseBusy || stkBusy || streakActive) return;
       const item = inventory.find(i => i.uid === uid);
       if (!item) return;
       playerBalance += item.price;
       inventory = inventory.filter(i => i.uid !== uid);
-      if (selectedMyGift && selectedMyGift.uid === uid) {
-        selectedMyGift = inventory.length > 0 ? inventory[0] : null;
-        if (selectedMyGift) autoPickTargetForChance(50);
-        else selectedTargetGift = null;
-      }
+      ensureSelection();
       saveProgress();
       updateUI();
       renderCurrentCatalog();
@@ -2712,16 +3045,22 @@
         grid.appendChild(btn);
       }
     }
+    // Нажатие на NFT в инвентаре: добавить в апгрейд / убрать (максимум 6)
     function selectMyGift(gift) {
       if (isSpinning || streakActive || caseBusy || stkBusy) return;
-      selectedMyGift = gift;
-      const activeBtn = document.querySelector('.btn-pct.active');
-      if (activeBtn) {
-        const pct = parseFloat(activeBtn.getAttribute('data-pct'));
-        autoPickTargetForChance(pct);
-      } else if (selectedTargetGift) {
-        calculateRealCustomChance();
+      const idx = selectedMyGifts.findIndex(s => s.uid === gift.uid);
+      if (idx >= 0) {
+        selectedMyGifts.splice(idx, 1);
+      } else {
+        if (selectedMyGifts.length >= MAX_UP_ITEMS) {
+          haptic('warning');
+          toast(`Максимум ${MAX_UP_ITEMS} NFT за один апгрейд`);
+          return;
+        }
+        selectedMyGifts.push(gift);
       }
+      haptic('light');
+      repickTarget();
       updateUI();
       renderCurrentCatalog();
     }
@@ -2734,13 +3073,14 @@
       updateUI();
     }
     function autoPickTargetForChance(pct) {
-      if (!selectedMyGift) return;
+      if (!selectedMyGifts.length) return;
+      const sum = mySum();
       currentChance = Math.min(pct, 80.0);
-      const idealPrice = selectedMyGift.price / (currentChance / 100);
+      const idealPrice = sum / (currentChance / 100);
       let closest = null;
       let minDiff = Infinity;
       ALL_GIFTS_DB.forEach(s => {
-        if (s.price > selectedMyGift.price) {
+        if (s.price > sum) {
           const diff = Math.abs(s.price - idealPrice);
           if (diff < minDiff) {
             minDiff = diff;
@@ -2761,11 +3101,12 @@
       renderCurrentCatalog();
     }
     function calculateRealCustomChance() {
-      if (!selectedMyGift || !selectedTargetGift) return;
-      if (selectedTargetGift.price <= selectedMyGift.price) {
+      const sum = mySum();
+      if (!sum || !selectedTargetGift) return;
+      if (selectedTargetGift.price <= sum) {
         currentChance = 80.0;
       } else {
-        let calc = (selectedMyGift.price / selectedTargetGift.price) * 100;
+        let calc = (sum / selectedTargetGift.price) * 100;
         if (calc > 80.0) calc = 80.0;
         if (calc < 0.001) calc = 0.001;
         currentChance = calc;
@@ -2790,12 +3131,20 @@
       }
       step();
     }
+    // В центре колеса: проценты, а пока идёт стрик — «иксы» (x2, x3, x4 ...)
     function renderChanceNumbers(val) {
+      const el = document.getElementById('chanceDisplay');
+      if (streakActive) {
+        el.innerText = 'x' + streakLevel;
+        el.classList.add('streak');
+        return;
+      }
+      el.classList.remove('streak');
       let txt = '';
       if (val < 0.01) txt = val.toFixed(4) + '%';
       else if (val < 1) txt = val.toFixed(3) + '%';
       else txt = val.toFixed(2) + '%';
-      document.getElementById('chanceDisplay').innerText = txt;
+      el.innerText = txt;
     }
     // Сколько ₽ лежит в NFT (инвентарь + приклеенные стикеры + подарок, удерживаемый стриком)
     function calcNftValue() {
@@ -2904,6 +3253,13 @@
       updateUI();
       renderCurrentCatalog();
     }
+    function pluralGifts(n) {
+      return (n >= 2 && n <= 4) ? 'подарка' : 'подарков';
+    }
+    function updateStreakBanner() {
+      document.getElementById('streakLvlText').innerText = 'X' + streakLevel;
+      document.getElementById('streakPriceText').innerText = streakSavedGift ? `${formatRub(streakSavedGift.price)} ₽` : '0 ₽';
+    }
     function updateUI() {
       document.getElementById('playerBalance').innerText = `${formatRub(playerBalance)} ₽`;
       document.getElementById('nftBalance').innerText = `${formatRub(Math.max(0, calcNftValue() - hiddenNftValue))} ₽`;
@@ -2914,14 +3270,26 @@
       } else {
         resetBtn.style.display = 'none';
       }
-      if (selectedMyGift) {
-        document.getElementById('mySlotIcon').innerHTML = renderGiftSvg(selectedMyGift);
-        document.getElementById('mySlotName').innerText = selectedMyGift.name;
-        document.getElementById('mySlotPrice').innerText = `${formatRub(selectedMyGift.price)} ₽`;
-      } else {
-        document.getElementById('mySlotIcon').innerHTML = '';
+      // Слот «Твой подарок»: один — крупно, несколько — сеткой по 3 в ряд
+      const n = selectedMyGifts.length;
+      const myIcon = document.getElementById('mySlotIcon');
+      myIcon.classList.toggle('multi', n > 1);
+      if (n === 0) {
+        document.getElementById('mySlotTitle').innerText = 'Твой подарок';
+        myIcon.innerHTML = '';
         document.getElementById('mySlotName').innerText = 'Выбери подарок';
         document.getElementById('mySlotPrice').innerText = '0 ₽';
+      } else if (n === 1) {
+        document.getElementById('mySlotTitle').innerText = 'Твой подарок';
+        myIcon.innerHTML = renderGiftSvg(selectedMyGifts[0]);
+        document.getElementById('mySlotName').innerText = selectedMyGifts[0].name;
+        document.getElementById('mySlotPrice').innerText = `${formatRub(selectedMyGifts[0].price)} ₽`;
+      } else {
+        document.getElementById('mySlotTitle').innerText = `Твои подарки · ${n}/${MAX_UP_ITEMS}`;
+        myIcon.innerHTML = selectedMyGifts.map((it, k) =>
+          `<div class="multi-cell">${renderGiftSvg(it, 'u' + k)}</div>`).join('');
+        document.getElementById('mySlotName').innerText = `${n} ${pluralGifts(n)}`;
+        document.getElementById('mySlotPrice').innerText = `${formatRub(mySum())} ₽`;
       }
       if (selectedTargetGift) {
         document.getElementById('targetSlotIcon').innerHTML = renderGiftSvg(selectedTargetGift);
@@ -2932,15 +3300,18 @@
         document.getElementById('targetSlotName').innerText = 'Выбери цель';
         document.getElementById('targetSlotPrice').innerText = '0 ₽';
       }
-      if (selectedMyGift && selectedTargetGift && selectedMyGift.price > 0) {
-        const mult = (selectedTargetGift.price / selectedMyGift.price).toFixed(2);
+      if (streakActive) {
+        document.getElementById('multiplierDisplay').innerText = 'СТРИК';
+      } else if (n > 0 && selectedTargetGift && mySum() > 0) {
+        const mult = (selectedTargetGift.price / mySum()).toFixed(2);
         document.getElementById('multiplierDisplay').innerText = `x${mult}`;
       } else {
         document.getElementById('multiplierDisplay').innerText = `x${(100 / currentChance).toFixed(2)}`;
       }
       const btn = document.getElementById('btnUpgrade');
-      btn.disabled = isSpinning || caseBusy || stkBusy || !selectedMyGift || !selectedTargetGift;
+      btn.disabled = isSpinning || caseBusy || stkBusy || !n || !selectedTargetGift;
       btn.innerText = streakActive ? '⚡ АВТО-СТРИК КРУТИТ...' : 'Крутить апгрейд';
+      renderChanceNumbers(displayedChance);
       refreshCaseControls();
       refreshStickerControls();
     }
@@ -2964,8 +3335,9 @@
     // Результат определяется и сохраняется СРАЗУ при нажатии (защита от F5),
     // анимация только показывает уже зафиксированный итог.
     function startUpgrade() {
-      if (isSpinning || caseBusy || stkBusy || !selectedMyGift || !selectedTargetGift) return;
+      if (isSpinning || caseBusy || stkBusy || !selectedMyGifts.length || !selectedTargetGift) return;
       isSpinning = true;
+      closeNeedlePop();
       updateUI();
       const arc = document.getElementById('gaugeArc');
       arc.classList.remove('win', 'fail');
@@ -2977,27 +3349,31 @@
       const hitLightningSector = (!streakWas && roll < 5.0);
       const isWin = hitLightningSector || (roll < currentChance);
       // ===== ФИКСИРУЕМ РЕЗУЛЬТАТ СРАЗУ =====
-      const spentGift = selectedMyGift;
+      const spent = selectedMyGifts.slice();                     // все выбранные NFT сгорают
+      const spentUids = new Set(spent.map(s => s.uid));
       const outcomeGift = isWin ? { ...selectedTargetGift, uid: nextUid++ } : null;
-      const baseInv = inventory.filter(i => i.uid !== spentGift.uid);
+      const baseInv = inventory.filter(i => !spentUids.has(i.uid));
       let persistInv;
       let persistStreak = null;
+      let persistLevel = 0;
       if (streakWas) {
         if (isWin) {
           persistInv = baseInv;
           persistStreak = outcomeGift;
+          persistLevel = streakLevel + 1;
         } else {
           persistInv = [...baseInv, streakSavedGift];
         }
       } else if (hitLightningSector) {
         persistInv = baseInv;
         persistStreak = outcomeGift;
+        persistLevel = 2;
       } else if (isWin) {
         persistInv = [...baseInv, outcomeGift];
       } else {
         persistInv = baseInv;
       }
-      saveProgress(persistInv, persistStreak);
+      saveProgress(persistInv, persistStreak, persistLevel);
       // =====================================
       let finalAngle = 0;
       if (hitLightningSector) {
@@ -3027,18 +3403,18 @@
         if (isWin) {
           arc.classList.add('win');
           if (hitLightningSector) {
-            triggerSkinBroStreak(outcomeGift);
+            triggerSkinBroStreak(outcomeGift, spent);
           } else if (streakWas) {
             handleStreakSuccessStep(outcomeGift);
           } else {
-            handleNormalWin(outcomeGift);
+            handleNormalWin(outcomeGift, spent);
           }
         } else {
           arc.classList.add('fail');
           if (streakWas) {
             handleStreakFailWithSave();
           } else {
-            handleNormalFail();
+            handleNormalFail(spent);
           }
         }
         // ПРОВЕРКА СЕКРЕТНОГО КОДА (после применения итога): 10 -> 50 -> 20 -> 75 -> 30
@@ -3055,7 +3431,7 @@
         }
       }, 3850);
     }
-    // АКТИВАЦИЯ ПАСХАЛКИ (+100КК)
+    // АКТИВАЦИЯ ПАСХАЛКИ (+10ккк)
     function triggerCheatActivation() {
       playerBalance += CHEAT_REWARD;
       saveProgress();
@@ -3067,19 +3443,23 @@
         banner.style.display = 'none';
       }, 5000);
     }
-    function handleNormalWin(wonGift) {
-      inventory = inventory.filter(i => i.uid !== selectedMyGift.uid);
+    function removeSpentFromInventory(spent) {
+      const uids = new Set(spent.map(s => s.uid));
+      inventory = inventory.filter(i => !uids.has(i.uid));
+    }
+    function handleNormalWin(wonGift, spent) {
+      removeSpentFromInventory(spent);
       inventory.push(wonGift);
-      selectedMyGift = wonGift;
+      selectedMyGifts = [wonGift];
       autoPickTargetForChance(50);
       saveProgress();
       updateUI();
       renderCurrentCatalog();
     }
-    function handleNormalFail() {
-      inventory = inventory.filter(i => i.uid !== selectedMyGift.uid);
-      selectedMyGift = inventory.length > 0 ? inventory[0] : null;
-      if (selectedMyGift) {
+    function handleNormalFail(spent) {
+      removeSpentFromInventory(spent);
+      selectedMyGifts = inventory.length > 0 ? [inventory[0]] : [];
+      if (selectedMyGifts.length) {
         autoPickTargetForChance(50);
       } else {
         selectedTargetGift = null;
@@ -3088,19 +3468,19 @@
       updateUI();
       renderCurrentCatalog();
     }
-    function triggerSkinBroStreak(firstGift) {
+    function triggerSkinBroStreak(firstGift, spent) {
       streakActive = true;
-      inventory = inventory.filter(i => i.uid !== selectedMyGift.uid);
+      streakLevel = 2;
+      removeSpentFromInventory(spent);
       streakSavedGift = firstGift;
-      selectedMyGift = streakSavedGift;
+      selectedMyGifts = [streakSavedGift];
       currentChance = 50.0;
       smoothTransitionChance(50.0);
       document.querySelectorAll('.btn-pct').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-pct') === '50');
       });
-      const banner = document.getElementById('streakBanner');
-      banner.style.display = 'block';
-      document.getElementById('streakPriceText').innerText = `${formatRub(streakSavedGift.price)} ₽`;
+      document.getElementById('streakBanner').style.display = 'block';
+      updateStreakBanner();
       prepareNextStreakTarget();
       saveProgress();
       updateUI();
@@ -3110,9 +3490,10 @@
       }, 1600);
     }
     function handleStreakSuccessStep(nextGift) {
+      streakLevel++;
       streakSavedGift = nextGift;
-      selectedMyGift = streakSavedGift;
-      document.getElementById('streakPriceText').innerText = `${formatRub(streakSavedGift.price)} ₽`;
+      selectedMyGifts = [streakSavedGift];
+      updateStreakBanner();
       prepareNextStreakTarget();
       saveProgress();
       updateUI();
@@ -3121,7 +3502,7 @@
       }, 1600);
     }
     function prepareNextStreakTarget() {
-      const doublePrice = selectedMyGift.price * 2;
+      const doublePrice = mySum() * 2;
       let nextTarget = ALL_GIFTS_DB.find(s => s.price >= doublePrice);
       if (!nextTarget) {
         // выше самого дорогого NFT в базе — особый Plush Pepe на чёрном фоне
@@ -3139,9 +3520,10 @@
     }
     function handleStreakFailWithSave() {
       streakActive = false;
+      streakLevel = 2;
       document.getElementById('streakBanner').style.display = 'none';
       inventory.push(streakSavedGift);
-      selectedMyGift = streakSavedGift;
+      selectedMyGifts = [streakSavedGift];
       autoPickTargetForChance(50);
       saveProgress();
       updateUI();
@@ -3152,9 +3534,10 @@
     }
     // =====================================================================
     //  СТИКЕР-ПАКИ
+    //  Выбираешь, сколько стикеров из 5 заберёшь (1–5), цена = цена пака × число.
     //  Результат определяется, списывается и сохраняется СРАЗУ при открытии
-    //  (защита от F5). Подарок уже лежит в инвентаре; выбор карточки лишь
-    //  «подставляет» его на выбранную позицию, остальные 4 — то, что могло выпасть.
+    //  (защита от F5). Подарки уже лежат в инвентаре; тапы по карточкам лишь
+    //  «подставляют» их на выбранные позиции, остальные карточки — то, что могло выпасть.
     // =====================================================================
     function shuffleArr(arr) {
       for (let i = arr.length - 1; i > 0; i--) {
@@ -3163,9 +3546,10 @@
       }
       return arr;
     }
-    // 4 «альтернативных» стикера: по тем же шансам пака, без повторов и без выигранного
-    function pickOthers(p, won, n) {
-      const bag = p.drops.filter(o => o.g.id !== won.id).map(o => ({ g: o.g, w: o.p }));
+    // «Альтернативные» стикеры: по тем же шансам пака, без повторов и без выпавших
+    function drawOthers(p, wons, n) {
+      const wonIds = new Set(wons.map(w => w.id));
+      const bag = p.drops.filter(o => !wonIds.has(o.g.id)).map(o => ({ g: o.g, w: o.p }));
       const res = [];
       for (let k = 0; k < n && bag.length; k++) {
         const sum = bag.reduce((s, o) => s + o.w, 0);
@@ -3219,13 +3603,14 @@
       `).join('');
       hideStickerResults();
       showStickerIdle();
+      syncStkQty();
       refreshStickerControls();
     }
     function showStickerIdle() {
       document.getElementById('stkStage').innerHTML = `
         <div class="stk-idle">
           <div class="stk-idle-ico">${renderPackSvg(currentPack)}</div>
-          <div class="stk-idle-txt">В паке 5 закрытых стикеров.<br>Выбери один — он и достанется тебе.<br>Потом откроются остальные, чтобы ты увидел, что мог выбить.</div>
+          <div class="stk-idle-txt">В паке 5 закрытых стикеров.<br>Выбери количество (от 1 до 5) — столько стикеров ты заберёшь.<br>Сейчас выбрано: ${stkQty}. Остальные откроются потом, чтобы ты увидел, что мог выбить.</div>
         </div>`;
     }
     function closeStickerModal() {
@@ -3240,13 +3625,29 @@
       updateUI();
       renderCurrentCatalog();
     }
+    function syncStkQty() {
+      document.querySelectorAll('#stkQtyRow .btn-opt').forEach(b => {
+        b.classList.toggle('active', parseInt(b.getAttribute('data-q'), 10) === stkQty);
+        b.disabled = stkBusy;
+      });
+    }
+    function setStickerQty(n) {
+      if (stkBusy || !currentPack) return;
+      stkQty = n;
+      if (stk) {
+        stk = null;
+        hideStickerResults();
+      }
+      showStickerIdle();
+      syncStkQty();
+      refreshStickerControls();
+    }
     function stkFill() {
-      const back = stickerBackSvg(currentPack);
       let h = '<div class="stk-grid">';
       for (let i = 0; i < 5; i++) {
         h += `<div class="stk-card" id="stkCard${i}" onclick="pickSticker(${i})">
           <div class="stk-inner">
-            <div class="stk-face">${back}</div>
+            <div class="stk-face stk-front">${stickerBackSvg(currentPack, '_' + i)}</div>
             <div class="stk-face stk-rev" id="stkRev${i}"></div>
           </div>
         </div>`;
@@ -3254,53 +3655,78 @@
       h += '</div>';
       document.getElementById('stkStage').innerHTML = h;
     }
-    function stickerFaceHtml(g) {
-      return `<div class="stk-ico">${renderGiftSvg(g, 'k')}</div>
+    // Лицевая сторона открытой карточки: NFT, имя и цена (у каждой карточки свои id градиентов)
+    function stickerFaceHtml(g, i) {
+      return `<div class="stk-ico">${renderGiftSvg(g, 'k' + i)}</div>
         <div class="stk-nm">${g.name}</div>
         <div class="stk-pr">${formatRub(g.price)} ₽</div>`;
+    }
+    // Переворот карточки (без 3D): сжали → сменили сторону → развернули
+    function flipCard(el, extraCls) {
+      if (!el) return;
+      el.classList.add('flipping');
+      setTimeout(() => {
+        el.classList.add('flip');
+        if (extraCls) el.classList.add(extraCls);
+        el.classList.remove('flipping');
+      }, 190);
     }
     function openStickerPack() {
       if (stkBusy || caseBusy || isSpinning || streakActive || !currentPack) return;
       const p = currentPack;
-      if (playerBalance < p.price) return;
-      const won = { ...rollDrop(p), uid: nextUid++ };
-      const others = pickOthers(p, won, 4);
-      playerBalance -= p.price;
-      inventory.push(won);
-      hiddenNftValue = won.price;
+      const n = stkQty;
+      const total = p.price * n;
+      if (playerBalance < total) return;
+      const wons = [];
+      let sum = 0;
+      for (let i = 0; i < n; i++) {
+        const w = { ...rollDrop(p), uid: nextUid++ };
+        wons.push(w);
+        sum += w.price;
+      }
+      const others = drawOthers(p, wons, 5 - n);
+      playerBalance -= total;
+      inventory.push(...wons);
+      hiddenNftValue = sum;
       stkBusy = true;
-      stk = { won, others, picked: -1, order: null, phase: 'pick' };
+      stk = { wons, others, total, sum, slots: [null, null, null, null, null], picked: [], phase: 'pick' };
       saveProgress();            // фиксируем результат ДО выбора
       hideStickerResults();
       stkFill();
+      syncStkQty();
       updateUI();
       try { document.getElementById('stkStage').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
     }
     function pickSticker(i) {
       if (!stk || stk.phase !== 'pick') return;
-      stk.phase = 'reveal';
-      stk.picked = i;
-      const order = new Array(5);
-      order[i] = stk.won;
-      const rest = shuffleArr(stk.others.slice());
-      let k = 0;
-      for (let j = 0; j < 5; j++) if (j !== i) order[j] = rest[k++];
-      stk.order = order;
-      for (let j = 0; j < 5; j++) {
-        document.getElementById('stkRev' + j).innerHTML = stickerFaceHtml(order[j]);
-      }
+      if (stk.slots[i]) return;                       // карточка уже открыта
+      const g = stk.wons[stk.picked.length];
+      stk.slots[i] = g;
+      stk.picked.push(i);
+      document.getElementById('stkRev' + i).innerHTML = stickerFaceHtml(g, i);
+      flipCard(document.getElementById('stkCard' + i), 'chosen');
       haptic('medium');
-      const chosenCard = document.getElementById('stkCard' + i);
-      chosenCard.classList.add('flip', 'chosen');
       refreshStickerControls();
-      const others = [0, 1, 2, 3, 4].filter(j => j !== i);
-      others.forEach((j, n) => {
-        setTimeout(() => {
-          const el = document.getElementById('stkCard' + j);
-          if (el) { el.classList.add('flip', 'dim'); haptic('light'); }
-        }, 1000 + n * 220);
+      if (stk.picked.length >= stk.wons.length) startStickerReveal();
+    }
+    // Все нужные карточки выбраны — открываем остальные, чтобы показать, что там было
+    function startStickerReveal() {
+      stk.phase = 'reveal';
+      const rest = shuffleArr(stk.others.slice());
+      const restIdx = [0, 1, 2, 3, 4].filter(j => !stk.slots[j]);
+      restIdx.forEach((j, k) => {
+        const g = rest[k];
+        stk.slots[j] = g;
+        document.getElementById('stkRev' + j).innerHTML = stickerFaceHtml(g, j);
       });
-      setTimeout(finishSticker, 1000 + others.length * 220 + 700);
+      refreshStickerControls();
+      restIdx.forEach((j, k) => {
+        setTimeout(() => {
+          flipCard(document.getElementById('stkCard' + j), 'dim');
+          haptic('light');
+        }, 900 + k * 220);
+      });
+      setTimeout(finishSticker, 900 + restIdx.length * 220 + 750);
     }
     function finishSticker() {
       if (!stk) return;
@@ -3308,23 +3734,32 @@
       hiddenNftValue = 0;
       stk.phase = 'done';
       ensureSelection();
+      syncStkQty();
       updateUI();
       showStickerResults();
-      haptic(stk.won.price >= currentPack.price ? 'success' : 'warning');
+      haptic(stk.sum >= stk.total ? 'success' : 'warning');
     }
     function showStickerResults() {
-      const p = currentPack, w = stk.won;
-      const diff = w.price - p.price;
+      const diff = stk.sum - stk.total;
       const cls = diff > 0 ? 'plus' : (diff < 0 ? 'minus' : 'zero');
       const sign = diff > 0 ? '+' : (diff < 0 ? '−' : '');
       const el = document.getElementById('stkResults');
       el.innerHTML = `
         <div class="res-total ${cls}">${sign}${formatRub(Math.abs(diff))} ₽</div>
-        <div class="res-sub">Потрачено ${formatRub(p.price)} ₽ · Тебе достался стикер на ${formatRub(w.price)} ₽</div>
-        <button class="card-action-btn btn-sell-act res-sell" id="stkSellBtn" onclick="sellStickerGift()">
-          Продать за ${formatRub(w.price)} ₽
+        <div class="res-sub">Потрачено ${formatRub(stk.total)} ₽ · Тебе достал${stk.wons.length === 1 ? 'ся' : 'ись'} ${stk.wons.length} ст. на ${formatRub(stk.sum)} ₽</div>
+        <div class="res-grid">
+          ${stk.wons.map((d, k) => `
+            <div class="res-item">
+              <div class="res-ico">${renderGiftSvg(d, 'r' + k)}</div>
+              <div class="res-item-name">${d.name}</div>
+              <div class="res-item-price">${formatRub(d.price)} ₽</div>
+            </div>
+          `).join('')}
+        </div>
+        <button class="card-action-btn btn-sell-act res-sell" id="stkSellBtn" onclick="sellStickerGifts()">
+          Продать ${stk.wons.length === 1 ? '' : 'всё '}за ${formatRub(stk.sum)} ₽
         </button>
-        <div class="res-note" id="stkNote">Подарок уже добавлен в инвентарь</div>
+        <div class="res-note" id="stkNote">Подарки уже добавлены в инвентарь</div>
       `;
       el.classList.add('show');
       try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
@@ -3334,40 +3769,56 @@
       el.classList.remove('show');
       el.innerHTML = '';
     }
-    function sellStickerGift() {
-      if (stkBusy || !stk || !stk.won) return;
-      const w = stk.won;
-      if (!inventory.some(i => i.uid === w.uid)) return;
-      playerBalance += w.price;
-      inventory = inventory.filter(i => i.uid !== w.uid);
+    function sellStickerGifts() {
+      if (stkBusy || !stk || !stk.wons) return;
+      let gain = 0;
+      const uids = new Set();
+      stk.wons.forEach(w => {
+        if (inventory.some(i => i.uid === w.uid)) {
+          gain += w.price;
+          uids.add(w.uid);
+        }
+      });
+      if (!uids.size) return;
+      playerBalance += gain;
+      inventory = inventory.filter(i => !uids.has(i.uid));
       ensureSelection();
       saveProgress();
       updateUI();
       const b = document.getElementById('stkSellBtn');
-      if (b) { b.disabled = true; b.innerText = `Продано за ${formatRub(w.price)} ₽`; }
+      if (b) { b.disabled = true; b.innerText = `Продано за ${formatRub(gain)} ₽`; }
       const note = document.getElementById('stkNote');
-      if (note) note.innerText = 'Подарок продан, ₽ зачислены на баланс';
+      if (note) note.innerText = 'Подарки проданы, ₽ зачислены на баланс';
     }
     function refreshStickerControls() {
       if (!currentPack) return;
       const p = currentPack;
-      const afford = playerBalance >= p.price;
+      const n = stkQty;
+      const total = p.price * n;
+      const afford = playerBalance >= total;
       const sub = document.getElementById('stkSub');
       if (stk && stk.phase === 'pick') {
-        sub.innerHTML = `Выбери один из 5 стикеров<br>Баланс: ${formatRub(playerBalance)} ₽`;
+        const left = stk.wons.length - stk.picked.length;
+        sub.innerHTML = `Выбери ещё ${left} из 5 стикеров<br>Баланс: ${formatRub(playerBalance)} ₽`;
       } else {
-        sub.innerHTML = `Шанс окупиться: ${fmtChance(p.profitChance * 100)} · Макс. ×${fmtMult(p.maxMult)}<br>Баланс: ${formatRub(playerBalance)} ₽`;
+        sub.innerHTML = `Шанс окупиться (за 1 стикер): ${fmtChance(p.profitChance * 100)} · Макс. ×${fmtMult(p.maxMult)}<br>Баланс: ${formatRub(playerBalance)} ₽`;
       }
       const btn = document.getElementById('stkOpenBtn');
       if (stkBusy) {
         btn.disabled = true;
-        btn.innerText = (stk && stk.phase === 'pick') ? 'Выбери стикер ☝️' : 'Открываем...';
+        if (stk && stk.phase === 'pick') {
+          const left = stk.wons.length - stk.picked.length;
+          btn.innerText = `Выбери стикер ☝️ (ещё ${left})`;
+        } else {
+          btn.innerText = 'Открываем...';
+        }
       } else {
         btn.disabled = !afford;
-        if (afford) btn.innerText = `${stk ? 'Открыть ещё' : 'Открыть пак'} · ${formatRub(p.price)} ₽`;
-        else btn.innerText = `Не хватает ${formatRub(p.price - playerBalance)} ₽`;
+        if (afford) btn.innerText = `${stk ? 'Открыть ещё' : 'Открыть пак'} ×${n} · ${formatRub(total)} ₽`;
+        else btn.innerText = `Не хватает ${formatRub(total - playerBalance)} ₽`;
       }
       document.getElementById('stkCloseBtn').disabled = stkBusy;
+      syncStkQty();
     }
   </script>
 </body>
